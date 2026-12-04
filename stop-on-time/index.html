@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Stop On Time — Daily Timing Challenge</title>
+<meta name="description" content="Stop the clock right on today's iconic target, or test your nerve in 10.00s Blind Mode. Free daily timing game.">
+<meta name="author" content="찬양">
+<link rel="canonical" href="https://chanyang87.github.io/stop-on-time/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="찬양의 미니 웹게임 아케이드">
+<meta property="og:title" content="Stop On Time — Daily Timing Challenge">
+<meta property="og:description" content="Stop the clock right on today's iconic target, or test your nerve in 10.00s Blind Mode. Free daily timing game.">
+<meta property="og:url" content="https://chanyang87.github.io/stop-on-time/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stop On Time — Daily Timing Challenge">
+<meta name="twitter:description" content="Stop the clock on today's target, or feel ten seconds in Blind Mode. Free daily timing game.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525254978873378" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Stop On Time",
+  "alternateName": "딱! 그 시간",
+  "url": "https://chanyang87.github.io/stop-on-time/",
+  "description": "Stop the clock right on today's iconic target, or test your nerve in 10.00s Blind Mode. Free daily timing game.",
+  "genre": "타이밍 게임",
+  "gamePlatform": "웹 브라우저",
+  "applicationCategory": "Game",
+  "operatingSystem": "웹 브라우저 (모바일·PC)",
+  "inLanguage": ["ko", "en"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+  :root{
+    --bg:#0b0d13;
+    --bg2:#161d2c;
+    --card:#151a24;
+    --card2:#1b2230;
+    --well:rgba(0,0,0,.22);
+    --line:rgba(255,255,255,.09);
+    --line2:rgba(255,255,255,.18);
+    --text:#eef1f8;
+    --dim:#9aa4bb;
+    --dim2:#6d768c;
+    --gold:#ffc043;
+    --gold2:#ffe6a1;
+    --gold-soft:rgba(255,192,67,.14);
+    --pad-glow:rgba(255,192,67,.16);
+    --mint:#46d6a0;
+    --sky:#63b3ff;
+    --rose:#ff7d8d;
+    --violet:#b28bff;
+    --shadow:0 20px 50px rgba(0,0,0,.45);
+    --r:20px;
+    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans:"Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f7f5f0;
+      --bg2:#efe7d8;
+      --card:#ffffff;
+      --card2:#faf7f1;
+      --well:rgba(20,26,40,.05);
+      --line:rgba(20,26,40,.10);
+      --line2:rgba(20,26,40,.20);
+      --text:#141926;
+      --dim:#5c6578;
+      --dim2:#8b93a4;
+      --gold:#b8730a;
+      --gold2:#8a5400;
+      --gold-soft:rgba(196,122,0,.10);
+      --pad-glow:rgba(255,176,32,.24);
+      --mint:#0f8f68;
+      --sky:#1f6fd0;
+      --rose:#d13c50;
+      --violet:#7b4bd6;
+      --shadow:0 18px 40px rgba(40,44,60,.12);
+    }
+  }
+
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden]{ display:none !important; }
+  html{ min-height:100%; }
+  body{ min-height:100%; margin:0; }
+  body{
+    background-color:var(--bg);
+    background-image:radial-gradient(100% 62% at 50% -12%, var(--bg2) 0%, var(--bg) 62%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    background-size:100% 100vh;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.4;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior-y:none;
+    -webkit-user-select:none; user-select:none;
+    -webkit-touch-callout:none;
+    touch-action:manipulation;
+  }
+  button{ font-family:inherit; color:inherit; }
+
+  body.is-locked{ overflow:hidden; }
+  #app.locked{ height:100vh; height:100dvh; min-height:0; overflow:hidden; }
+
+  #app{
+    position:relative;
+    min-height:100vh; min-height:100dvh;
+    flex:0 0 auto;
+    display:flex; flex-direction:column;
+    padding:
+      calc(10px + env(safe-area-inset-top))
+      calc(14px + env(safe-area-inset-right))
+      calc(10px + env(safe-area-inset-bottom))
+      calc(14px + env(safe-area-inset-left));
+  }
+
+  /* ---------- header ---------- */
+  .top{ flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 2px 8px; }
+  .brand{ display:flex; align-items:center; gap:7px; font-size:14.5px; font-weight:800; letter-spacing:-.01em; opacity:.92; }
+  .brand .logo{ font-size:17px; line-height:1; }
+  .tools{ display:flex; gap:7px; }
+  .pill{
+    height:34px; min-width:40px; padding:0 11px;
+    border-radius:999px; border:1px solid var(--line);
+    background:transparent; color:var(--dim);
+    font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:.02em;
+    cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+    transition:background .15s, color .15s, transform .1s;
+  }
+  .pill:active{ transform:scale(.95); background:var(--gold-soft); color:var(--text); }
+  .pill.off{ opacity:.6; }
+
+  /* ---------- screens ---------- */
+  .screen{ display:none; flex:1 1 auto; min-height:0; flex-direction:column; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .screen.on{ display:flex; }
+  .screen::-webkit-scrollbar{ width:0; height:0; }
+
+  /* ---------- home ---------- */
+  .home-grid{
+    width:100%; max-width:940px; margin:auto auto;
+    display:grid; grid-template-columns:1fr; gap:13px; padding:4px 0 10px;
+  }
+  @media (min-width:720px){
+    .home-grid{ grid-template-columns:1.06fr .94fr; gap:16px; align-items:start; padding-top:8px; }
+  }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+    padding:16px; display:flex; flex-direction:column; gap:12px;
+    box-shadow:var(--shadow);
+  }
+  .card.daily{
+    background:linear-gradient(180deg, var(--gold-soft), transparent 46%), var(--card);
+    border-color:color-mix(in srgb, var(--gold) 30%, transparent);
+  }
+  .card.blind{
+    background:linear-gradient(180deg, color-mix(in srgb, var(--violet) 12%, transparent), transparent 46%), var(--card);
+    border-color:color-mix(in srgb, var(--violet) 34%, transparent);
+  }
+  .card.blind .tag{ color:var(--violet); }
+  .card.blind .target-big b{
+    background:linear-gradient(180deg, color-mix(in srgb, var(--violet) 42%, #fff), var(--violet));
+    -webkit-background-clip:text; background-clip:text;
+  }
+  .cta.blind-cta{
+    background:linear-gradient(180deg, #cbb2ff, #9a72f0); color:#150e28;
+    box-shadow:0 8px 22px rgba(154,114,240,.30);
+  }
+  .card-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tag{ font-size:11.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--gold); }
+  .tag.dim{ color:var(--dim); }
+  .date{ font-family:var(--mono); font-size:12.5px; color:var(--dim); letter-spacing:.02em; }
+
+  .target-big{ display:flex; align-items:baseline; gap:5px; font-family:var(--mono); margin:-2px 0 0; }
+  .target-big b{
+    font-size:clamp(46px, 13.5vw, 64px); font-weight:700; letter-spacing:-.035em; line-height:1;
+    background:linear-gradient(180deg, var(--gold2), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    font-variant-numeric:tabular-nums;
+  }
+  .target-big small{ font-family:var(--sans); font-size:15px; font-weight:600; color:var(--dim); }
+  .target-nick{
+    align-self:flex-start; display:inline-flex; align-items:center; max-width:100%;
+    margin-top:3px; padding:3px 9px 3px 8px; border-radius:999px;
+    background:var(--gold-soft); border:1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+    color:var(--gold2); font-size:11.5px; font-weight:800; letter-spacing:-.01em;
+    line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .target-nick[hidden]{ display:none; }
+  .note{ margin:0; color:var(--dim); font-size:12.5px; line-height:1.45; }
+
+  .stats{ display:flex; gap:8px; }
+  .stat{
+    flex:1 1 0; min-width:0; background:var(--card2); border:1px solid var(--line);
+    border-radius:14px; padding:9px 10px; display:flex; flex-direction:column; gap:2px;
+  }
+  .stat b{ font-family:var(--mono); font-size:15px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stat span{ font-size:11px; color:var(--dim); font-weight:600; white-space:nowrap; }
+
+  .cta{
+    width:100%; min-height:50px; padding:0 16px; border:0; border-radius:16px;
+    background:linear-gradient(180deg, #ffd166, #ffb020);
+    color:#20160a; font-size:16px; font-weight:800; letter-spacing:-.01em;
+    cursor:pointer; box-shadow:0 8px 22px rgba(255,176,32,.28);
+    transition:transform .1s, filter .15s;
+  }
+  .cta:active{ transform:translateY(1px) scale(.995); filter:brightness(.96); }
+  .cta.ghost{ background:transparent; border:1px solid var(--line2); color:var(--text); box-shadow:none; }
+  .cta.ghost:active{ background:var(--well); }
+
+  .field{ display:flex; flex-direction:column; gap:7px; }
+  .field .lab{ font-size:11.5px; color:var(--dim); font-weight:700; letter-spacing:.02em; }
+  .chips{ display:flex; gap:7px; }
+  .chip{
+    flex:1 1 0; min-width:0; min-height:44px; padding:7px 5px;
+    border-radius:12px; border:1px solid var(--line); background:var(--card2);
+    color:var(--dim); font-size:12.5px; font-weight:700; line-height:1.2;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:2px;
+    text-align:center; word-break:keep-all; transition:background .15s, color .15s, border-color .15s;
+  }
+  @media (max-width:400px){
+    .chip{ font-size:11.5px; padding:7px 3px; }
+    .chip b{ font-size:12.5px; }
+  }
+  .chip b{ font-family:var(--mono); font-size:13.5px; font-weight:700; }
+  .chip[aria-pressed="true"]{
+    border-color:var(--gold); color:var(--text); background:var(--gold-soft);
+    box-shadow:inset 0 0 0 1px var(--gold);
+  }
+  .chip:active{ transform:scale(.985); }
+
+  .prac-line{ font-size:12px; color:var(--dim); font-family:var(--mono); letter-spacing:-.01em; min-height:16px; }
+
+  .foot{
+    width:100%; max-width:940px; margin:0 auto; padding:0 6px 8px;
+    color:var(--dim2); font-size:11.5px; line-height:1.5; text-align:center;
+  }
+  .foot-link{
+    display:block; width:100%; max-width:940px; margin:0 auto 6px;
+    padding:6px; text-align:center; font-size:11.5px; font-weight:700;
+    color:var(--dim2); text-decoration:underline; text-underline-offset:3px;
+    text-decoration-color:var(--line2);
+  }
+  .foot-link:active{ color:var(--text); }
+
+  /* ---------- site footer (web deployment) ---------- */
+  #site-footer{
+    position:relative; flex:0 0 auto;
+    border-top:1px solid var(--line);
+    background:linear-gradient(180deg, transparent, var(--well) 140%);
+    padding:30px 18px calc(26px + env(safe-area-inset-bottom));
+    color:var(--dim); font-size:13px; line-height:1.7;
+    -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+  }
+  .footer-inner{ max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:22px; }
+  .footer-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .footer-brand{ display:flex; flex-direction:column; gap:2px; }
+  .footer-brand strong{ color:var(--text); font-size:16px; font-weight:800; letter-spacing:-.01em; }
+  .footer-brand span{ font-size:12.5px; color:var(--dim2); }
+  .footer-back{ font-size:12.5px; font-weight:700; color:var(--gold); text-decoration:none; white-space:nowrap; }
+  .footer-grid{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media (min-width:760px){ .footer-grid{ grid-template-columns:1fr 1fr 1.25fr; gap:28px; } }
+  .footer-inner h2{ margin:0 0 8px; font-size:13px; font-weight:800; letter-spacing:.02em; color:var(--text); }
+  .footer-inner p{ margin:0 0 8px; }
+  .footer-inner p:last-child{ margin-bottom:0; }
+  .footer-inner ul{ margin:0; padding-left:16px; display:flex; flex-direction:column; gap:4px; }
+  .footer-inner li::marker{ color:var(--dim2); }
+  .footer-inner a{ color:var(--gold2); text-decoration:underline; text-underline-offset:2px; }
+  .footer-inner code{ background:var(--well); border:1px solid var(--line); border-radius:5px; padding:0 4px; font-size:.92em; }
+  .footer-inner .kbd{ font-family:var(--mono); font-size:11px; border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
+  .footer-note{ border-top:1px solid var(--line); padding-top:16px; font-size:11.5px; color:var(--dim2); }
+  .footer-note a{ color:var(--dim); }
+  .foot-ko,.foot-en{ display:flex; flex-direction:column; gap:22px; }
+  html[data-lang="ko"] .foot-en{ display:none; }
+  html[data-lang="en"] .foot-ko{ display:none; }
+
+  /* ---------- play ---------- */
+  #scrPlay{ overflow:hidden; justify-content:space-between; }
+  .play-top{ flex:0 0 auto; text-align:center; padding:4px 0 0; }
+  .mode-label{ font-size:11.5px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:var(--gold); }
+  .target-line{
+    margin-top:5px; display:flex; align-items:baseline; justify-content:center; gap:6px;
+    color:var(--dim); font-size:13px; font-weight:600;
+  }
+  .target-line b{
+    font-family:var(--mono); font-size:clamp(26px, 7.6vw, 34px); font-weight:700; letter-spacing:-.03em;
+    color:var(--text); font-variant-numeric:tabular-nums;
+  }
+  .target-line .u{ font-size:13px; color:var(--dim); }
+  .target-line .nick{
+    font-family:var(--sans); font-size:11.5px; font-weight:700; color:var(--gold);
+    letter-spacing:-.01em; max-width:40vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+
+  .stage{ flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; padding:8px 0; }
+
+  .pad{
+    position:relative;
+    width:min(76vw, 44vh, 380px);
+    aspect-ratio:1 / 1;
+    border-radius:50%;
+    border:1px solid var(--line2);
+    background:
+      radial-gradient(120% 120% at 50% -10%, var(--pad-glow), transparent 62%),
+      var(--card);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+    padding:0; cursor:pointer; touch-action:none; -webkit-user-select:none; user-select:none;
+    transition:transform .08s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .pad::before{
+    content:""; position:absolute; inset:9px; border-radius:50%;
+    border:1px dashed var(--line);
+    pointer-events:none;
+  }
+  .pad:active{ transform:scale(.985); }
+  .pad.run{
+    border-color:var(--gold);
+    animation:padGlow 1.8s ease-in-out infinite;
+  }
+  @keyframes padGlow{
+    0%,100%{ box-shadow:0 0 0 2px rgba(255,192,67,.14), 0 0 40px rgba(255,192,67,.10), var(--shadow); }
+    50%    { box-shadow:0 0 0 3px rgba(255,192,67,.30), 0 0 70px rgba(255,192,67,.22), var(--shadow); }
+  }
+
+  .pad-time{
+    font-family:var(--mono); font-weight:700; line-height:1;
+    font-size:clamp(42px, 13.5vw, 70px);
+    letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+    color:var(--text);
+  }
+  .pad.blind .pad-time{ color:var(--dim2); letter-spacing:.02em; }
+  .pad-hint{ font-size:12.5px; font-weight:700; color:var(--dim); letter-spacing:.01em; }
+  .pad.blind .pad-hint{ color:var(--gold); }
+  .pad.run.blind{
+    border-color:var(--violet);
+    animation:blindBeat 1.05s ease-in-out infinite;
+  }
+  @keyframes blindBeat{
+    0%,100%{ box-shadow:0 0 0 2px rgba(178,139,255,.14), 0 0 38px rgba(178,139,255,.12), var(--shadow); }
+    16%    { box-shadow:0 0 0 5px rgba(178,139,255,.36), 0 0 72px rgba(178,139,255,.28), var(--shadow); }
+    34%    { box-shadow:0 0 0 2px rgba(178,139,255,.16), 0 0 40px rgba(178,139,255,.13), var(--shadow); }
+  }
+  .pad.blind::before{ border-color:color-mix(in srgb, var(--violet) 46%, transparent); }
+  .pad.run.blind .pad-time{ animation:blindBreath 1.05s ease-in-out infinite; }
+  @keyframes blindBreath{
+    0%,100%{ opacity:.34; }
+    16%    { opacity:.85; }
+    40%    { opacity:.48; }
+  }
+
+  .play-bottom{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom:calc(2px + env(safe-area-inset-bottom));
+  }
+  .kbd{
+    font-family:var(--mono); font-size:11px; color:var(--dim2);
+    border:1px solid var(--line); border-radius:7px; padding:3px 8px;
+  }
+  .linkbtn{
+    background:none; border:0; padding:10px 6px; color:var(--dim);
+    font-size:13px; font-weight:700; cursor:pointer;
+    text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line2);
+  }
+  .linkbtn:active{ color:var(--text); }
+
+  /* ---------- result ---------- */
+  .res{
+    position:relative;
+    width:100%; max-width:560px; margin:auto auto; padding:2px 0 12px;
+    display:flex; flex-direction:column; align-items:center; gap:13px; text-align:center;
+  }
+  @media (min-width:900px){ .res{ max-width:620px; gap:15px; } }
+
+  /* blind reveal: the hidden number pops out of the dark */
+  .res.pop .res-time{ animation:revealPop .62s cubic-bezier(.18,.9,.22,1) both; }
+  .res.pop .err, .res.pop .grade, .res.pop .blind-line{ animation:revealFade .52s ease both .1s; }
+  .res.pop .rarity{ animation:revealFade .5s ease both .06s; }
+  .res.pop .res-stats, .res.pop .share, .res.pop #btnHome{ animation:revealFade .52s ease both .2s; }
+  @keyframes revealPop{
+    0%  { opacity:0; transform:scale(.82) translateY(8px); filter:blur(8px); }
+    55% { opacity:1; transform:scale(1.06); filter:blur(0); }
+    100%{ opacity:1; transform:scale(1); }
+  }
+  @keyframes revealFade{
+    from{ opacity:0; transform:translateY(8px); }
+    to  { opacity:1; transform:none; }
+  }
+  .res.celebrate .res-time{
+    filter:drop-shadow(0 0 18px rgba(255,192,67,.55)) drop-shadow(0 0 46px rgba(255,192,67,.30));
+  }
+  .blind-line{ font-size:13.5px; font-weight:800; letter-spacing:-.01em; color:var(--violet); margin-top:-3px; }
+  .blind-line[hidden]{ display:none; }
+  .blind-line.hot{ color:var(--gold); }
+  @media (prefers-reduced-motion: reduce){
+    .pad.run.blind, .pad.run.blind .pad-time,
+    .res.pop .res-time, .res.pop .err, .res.pop .grade, .res.pop .blind-line,
+    .res.pop .res-stats, .res.pop .share, .res.pop #btnHome, .res.pop .rarity{ animation:none; }
+  }
+
+  .res-mode{ display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap; font-size:12.5px; color:var(--dim); font-weight:600; }
+  .res-mode .dot{ opacity:.5; }
+
+  /* rarity banner: the flex of the screenshot */
+  .rarity{
+    --rc:var(--gold);
+    width:100%; display:flex; align-items:center; justify-content:center; gap:9px;
+    padding:10px 14px; border-radius:16px; position:relative; overflow:hidden;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--rc) 14%, transparent), transparent 78%), var(--card2);
+    border:1px solid color-mix(in srgb, var(--rc) 38%, transparent);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .rarity[hidden]{ display:none; }
+  .rarity[data-tier="atomic"]{ --rc:var(--violet); }
+  .rarity[data-tier="godlike"]{ --rc:#ff8a4c; }
+  .rarity[data-tier="master"]{ --rc:var(--gold); }
+  .rarity[data-tier="sharp"]{ --rc:var(--sky); }
+  .rarity[data-tier="solid"]{ --rc:var(--mint); }
+  .rarity[data-tier="none"]{ --rc:var(--dim2); }
+  .rarity .rar-emoji{ font-size:21px; line-height:1; flex:0 0 auto; }
+  .rarity .rar-body{ min-width:0; text-align:left; }
+  .rarity b{ display:block; font-size:14px; font-weight:800; letter-spacing:-.015em; line-height:1.3; color:var(--rc); }
+  .rarity .rar-try{ display:block; font-style:normal; font-size:11.5px; font-weight:700; color:var(--dim); margin-top:2px; }
+  .rarity .rar-try[hidden]{ display:none; }
+  .rarity[data-tier="atomic"], .rarity[data-tier="godlike"]{
+    animation:rarGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes rarGlow{
+    0%,100%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 0 0 rgba(0,0,0,0); }
+    50%    { box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 0 26px color-mix(in srgb, var(--rc) 32%, transparent); }
+  }
+
+  .res-time{
+    font-family:var(--mono); font-weight:700; line-height:1;
+    font-size:clamp(54px, 17.5vw, 86px); letter-spacing:-.045em;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg, var(--text) 15%, var(--dim) 130%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    display:flex; align-items:baseline; gap:4px;
+  }
+  .res-time .u{ font-family:var(--sans); font-size:clamp(16px,5vw,22px); font-weight:700; color:var(--dim); -webkit-text-fill-color:var(--dim); }
+
+  .err{ display:flex; flex-direction:column; gap:3px; margin-top:-4px; }
+  .err-main{ font-family:var(--mono); font-size:20px; font-weight:700; letter-spacing:-.02em; color:var(--text); }
+  .err-main .u{ font-family:var(--sans); font-size:13px; color:var(--dim); margin-left:1px; }
+  .err-sub{ font-size:12px; color:var(--dim); font-family:var(--mono); }
+  .err[data-dir="early"] .err-main{ color:var(--sky); }
+  .err[data-dir="late"]  .err-main{ color:var(--rose); }
+  .err[data-dir="zero"]  .err-main{ color:var(--mint); }
+
+  .grade{
+    width:100%; display:flex; align-items:center; justify-content:center; gap:11px;
+    padding:13px 14px; border-radius:var(--r);
+    background:var(--card); border:1px solid var(--line);
+    box-shadow:0 0 34px -14px var(--gc, transparent);
+    --gc:var(--dim);
+  }
+  .grade[data-g="perfect"]{ --gc:var(--violet); }
+  .grade[data-g="godlike"]{ --gc:#ff8a4c; }
+  .grade[data-g="expert"]{ --gc:var(--gold); }
+  .grade[data-g="good"]{ --gc:var(--mint); }
+  .grade[data-g="close"]{ --gc:var(--sky); }
+  .grade[data-g="miss"]{ --gc:var(--dim2); }
+  .grade .ge{ font-size:28px; line-height:1; }
+  .grade .gt{ display:flex; flex-direction:column; align-items:flex-start; gap:1px; }
+  .grade .gn{ font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--gc); line-height:1.15; }
+  .grade .gs{ font-size:11.5px; color:var(--dim); font-style:normal; font-family:var(--mono); }
+  .newbest{
+    font-size:10.5px; font-weight:800; letter-spacing:.06em;
+    color:#20160a; background:linear-gradient(180deg,#ffd166,#ffb020);
+    border-radius:999px; padding:4px 9px; white-space:nowrap;
+  }
+
+  .res-stats{ width:100%; }
+
+  .share{
+    width:100%; display:flex; flex-direction:column; gap:9px; text-align:left;
+    background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px;
+  }
+  .share-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--dim); }
+  .mini{
+    background:none; border:1px solid var(--line); border-radius:999px;
+    padding:5px 10px; font-size:11px; font-weight:700; color:var(--dim); cursor:pointer;
+  }
+  .mini:active{ background:var(--well); color:var(--text); }
+  .share-text{
+    font-size:13px; line-height:1.6; color:var(--text); word-break:break-word; white-space:pre-line;
+    background:var(--well); border:1px solid var(--line); border-radius:12px; padding:10px 11px;
+    -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; cursor:text;
+  }
+  .share-hint{ font-size:10.5px; line-height:1.35; color:var(--dim2); text-align:center; margin-top:-2px; }
+  .share-actions{ display:flex; gap:8px; }
+  .share-actions .cta{ min-height:46px; font-size:14.5px; }
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 16px);
+    max-width:86vw; padding:11px 16px; border-radius:14px;
+    background:#232a3b; color:#fff; font-size:12.5px; font-weight:600; line-height:1.4; text-align:center;
+    box-shadow:0 12px 34px rgba(0,0,0,.4);
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:90;
+  }
+  #toast.on{ opacity:1; transform:translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">⏱️</span><span data-i18n="brand">딱! 그 시간</span></div>
+    <div class="tools">
+      <button id="btnLang" class="pill" type="button" aria-label="English">EN</button>
+      <button id="btnSound" class="pill" type="button" aria-label="Sound">🔊</button>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <main id="scrHome" class="screen on">
+    <div class="home-grid">
+      <section class="card daily">
+        <div class="card-head">
+          <span class="tag" data-i18n="dailyTag">오늘의 챌린지</span>
+          <span class="date" id="dailyDate">--/--</span>
+        </div>
+        <div class="target-big"><b id="dailyTarget">0.00</b><small data-i18n="unit">초</small></div>
+        <div class="target-nick" id="dailyNick" hidden></div>
+        <p class="note" data-i18n="dailyNote">숫자를 보고 목표에 딱 맞춰 멈추세요!</p>
+        <div class="stats">
+          <div class="stat"><b id="dailyBest">—</b><span data-i18n="bestLabel">오늘 최고</span></div>
+          <div class="stat"><b id="dailyPlays">0</b><span data-i18n="triesLabel">도전</span></div>
+          <div class="stat" id="streakCell" hidden><b id="dailyStreak">0</b><span data-i18n="streakLabel">연속</span></div>
+        </div>
+        <button class="cta" id="btnDaily" type="button" data-i18n="startDaily">도전하기</button>
+      </section>
+
+      <section class="card blind">
+        <div class="card-head">
+          <span class="tag" data-i18n="blindTag">블라인드 모드</span>
+          <span class="date" data-i18n="blindFixed">고정 10.00초</span>
+        </div>
+        <div class="target-big"><b>10.00</b><small data-i18n="unit">초</small></div>
+        <p class="note" data-i18n="blindNote">시작하면 숫자가 완전히 사라져요 · 감으로 10초</p>
+        <div class="stats">
+          <div class="stat"><b id="blindBest">—</b><span data-i18n="bestErrLabel">최고 오차</span></div>
+          <div class="stat"><b id="blindPlays">0</b><span data-i18n="triesLabel">도전</span></div>
+        </div>
+        <button class="cta blind-cta" id="btnBlind" type="button" data-i18n="startBlind">블라인드 도전</button>
+      </section>
+
+      <section class="card practice">
+        <div class="card-head">
+          <span class="tag dim" data-i18n="practiceTag">연습 모드</span>
+        </div>
+        <div class="field">
+          <span class="lab" data-i18n="targetLabel">목표 시간</span>
+          <div class="chips" id="chipsTarget" role="group" aria-label="target time">
+            <button class="chip" type="button" data-target="500" aria-pressed="false"><b>5.00</b><span data-i18n="unit">초</span></button>
+            <button class="chip" type="button" data-target="1000" aria-pressed="false"><b>10.00</b><span data-i18n="unit">초</span></button>
+            <button class="chip" type="button" data-target="1500" aria-pressed="false"><b>15.00</b><span data-i18n="unit">초</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab" data-i18n="hideLabel">숫자 표시</span>
+          <div class="chips" id="chipsHide" role="group" aria-label="number display">
+            <button class="chip" type="button" data-hide="0" aria-pressed="false" data-i18n="hide0">보임</button>
+            <button class="chip" type="button" data-hide="1" aria-pressed="false" data-i18n="hide1">30% 뒤 숨김</button>
+            <button class="chip" type="button" data-hide="2" aria-pressed="false" data-i18n="hide2">처음부터 숨김</button>
+          </div>
+        </div>
+        <div class="prac-line" id="pracLine">—</div>
+        <button class="cta ghost" id="btnPractice" type="button" data-i18n="startPractice">연습하기</button>
+      </section>
+    </div>
+    <p class="foot" data-i18n="foot">숫자가 사라지면 몸으로 세어 보세요. 정답은 오직 당신의 감각.</p>
+    <a class="foot-link" href="#site-footer" data-i18n="footerLink">게임 소개 · 플레이 방법 · 개인정보처리방침</a>
+  </main>
+
+  <!-- ============ PLAY ============ -->
+  <main id="scrPlay" class="screen">
+    <div class="play-top">
+      <div class="mode-label" id="playMode">오늘의 챌린지</div>
+      <div class="target-line">
+        <span data-i18n="targetWord">목표</span><b id="playTarget">0.00</b><span class="u" data-i18n="unit">초</span><span class="nick" id="playNick"></span>
+      </div>
+    </div>
+    <div class="stage">
+      <button id="pad" class="pad" type="button" aria-label="start">
+        <span class="pad-time" id="padTime">0.00</span>
+        <span class="pad-hint" id="padHint">탭하여 시작</span>
+      </button>
+    </div>
+    <div class="play-bottom">
+      <span class="kbd" id="kbdHint">Space / Enter</span>
+      <button id="btnQuit" class="linkbtn" type="button" data-i18n="quit">그만두기</button>
+    </div>
+  </main>
+
+  <!-- ============ RESULT ============ -->
+  <main id="scrResult" class="screen">
+    <div class="res" id="resWrap">
+      <div class="res-mode"><span id="resMode">오늘의 챌린지</span><span class="dot">·</span><span id="resTarget">목표 0.00초</span></div>
+      <div class="rarity" id="resRarity" data-tier="solid">
+        <span class="rar-emoji" id="rarEmoji">👍</span>
+        <span class="rar-body"><b id="rarLabel">상위 30% · 준수한 감각!</b><i class="rar-try" id="rarTry" hidden></i></span>
+      </div>
+      <div class="res-time"><span id="resTime">0.00</span><span class="u" data-i18n="unit">초</span></div>
+      <div class="err" id="resErr" data-dir="late">
+        <span class="err-main"><b id="errNum">+0.000</b><span class="u" data-i18n="unit">초</span></span>
+        <span class="err-sub" id="errSub">0ms</span>
+      </div>
+      <div class="grade" id="resGrade" data-g="good">
+        <span class="ge" id="gradeEmoji">👍</span>
+        <span class="gt"><b class="gn" id="gradeName">양호</b><i class="gs" id="gradeSub">0.40초 이내</i></span>
+        <span class="newbest" id="resNew" hidden data-i18n="newBest">신기록</span>
+      </div>
+      <div class="blind-line" id="blindLine" hidden></div>
+      <div class="stats res-stats">
+        <div class="stat"><b id="resBest">—</b><span data-i18n="bestErrLabel">최고 오차</span></div>
+        <div class="stat"><b id="resPlays">0</b><span data-i18n="triesCount">도전 횟수</span></div>
+        <div class="stat" id="resStreakCell" hidden><b id="resStreak">0</b><span data-i18n="streakLabel">연속</span></div>
+      </div>
+      <div class="share">
+        <div class="share-head">
+          <span data-i18n="shareTitle">공유 카드</span>
+          <button id="btnSpoil" class="mini" type="button" data-i18n="hideTarget">목표 가리기</button>
+        </div>
+        <div class="share-text" id="shareText"></div>
+        <div class="share-hint" data-i18n="shareHint">문구를 길게 눌러 복사할 수 있어요</div>
+        <div class="share-actions">
+          <button id="btnCopy" class="cta" type="button" data-i18n="copy">복사하기</button>
+          <button id="btnAgain" class="cta ghost" type="button" data-i18n="again">한 번 더</button>
+        </div>
+      </div>
+      <button id="btnHome" class="linkbtn" type="button" data-i18n="home">처음으로</button>
+    </div>
+  </main>
+</div>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+
+    <!-- 한국어 푸터 -->
+    <div class="foot-ko">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>⏱️ 딱! 그 시간 (Stop On Time)</strong>
+          <span>숫자를 보고 목표 시간에 딱 맞춰 멈추는 무료 타이밍 게임</span>
+        </div>
+        <div class="footer-brand" style="align-items:flex-end;text-align:right">
+          <a class="footer-back" href="/">← 미니 웹게임 아케이드 홈</a>
+          <a class="footer-back" href="#app">게임으로 돌아가기 ↑</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2>게임 소개</h2>
+          <p>
+            매일 자정(한국 시간)에 바뀌는 <b>오늘의 목표 시간</b>에 시계를 멈추는 게임입니다.
+            숫자가 올라가는 걸 보면서 감각으로 딱 맞춰 멈추면 되고, 목표는 3.33초·5.00초·10.00초처럼
+            기억하기 쉬운 숫자로 정해집니다.
+          </p>
+          <p>
+            연습 모드에서 5초·10초·15초를 골라 몇 번든 다시 해 볼 수 있고,
+            <b>10초 블라인드 모드</b>에서는 시작하는 순간 숫자가 사라져 오직 몸의 감각만으로 10초를 세웁니다.
+            설치는 물론 로그인도 결제도 없습니다.
+          </p>
+        </div>
+
+        <div>
+          <h2>플레이 방법</h2>
+          <ul>
+            <li>카드의 버튼을 누르면 바로 한 판이 시작됩니다</li>
+            <li>화면 가운데를 <b>탭하여 시작</b>하고, 목표에 닿는 순간 다시 탭해 멈춥니다</li>
+            <li>결과는 목표보다 빠르면 <b>-</b>, 느리면 <b>+</b> 오차로 표시됩니다</li>
+            <li>PC에서는 <span class="kbd">Space</span>·<span class="kbd">Enter</span> 키로도 시작·정지</li>
+            <li>오른쪽 위 <b>KO / EN</b> 버튼으로 언어를 바꿀 수 있습니다</li>
+            <li>최고 기록과 연속 도전은 이 브라우저에만 저장됩니다</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>개인정보처리방침 · 광고 안내</h2>
+          <p>
+            이 게임은 회원가입과 로그인이 없으며, 이름·전화번호·이메일 같은 개인정보를 받지 않습니다.
+            게임 기록(최고 오차, 도전 횟수, 언어·소리 설정)은 사용 중인 브라우저의
+            <code>localStorage</code>에만 저장되고 외부 서버로 전송되지 않으며,
+            브라우저 저장 데이터를 지우면 함께 삭제됩니다.
+          </p>
+          <p>
+            이 사이트는 Google AdSense 광고를 게재합니다. Google과 그 파트너는 광고 제공을 위해
+            쿠키를 사용해 이 사이트나 다른 사이트 방문 기록을 바탕으로 광고를 표시할 수 있습니다.
+            맞춤 광고는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서
+            끌 수 있고, 자세한 내용은
+            <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener noreferrer">Google 광고 정책</a>과
+            <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>에서
+            확인할 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        © 2026 딱! 그 시간 · <a href="/">찬양의 미니 웹게임 아케이드</a>의 두 번째 게임입니다.
+        소스와 문의: <a href="https://github.com/chanyang87/chanyang87.github.io" target="_blank" rel="noopener noreferrer">github.com/chanyang87/chanyang87.github.io</a><br>
+        함께 하면 좋은 게임: <a href="https://chanyang87.github.io/rhythm-drum/">🥁 쿵짝 리듬 북치기</a>
+      </p>
+    </div>
+
+    <!-- English footer -->
+    <div class="foot-en">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>⏱️ Stop On Time</strong>
+          <span>A free timing game — stop the clock right on the target.</span>
+        </div>
+        <div class="footer-brand" style="align-items:flex-end;text-align:right">
+          <a class="footer-back" href="/">← Mini web game arcade</a>
+          <a class="footer-back" href="#app">Back to the game ↑</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h2>About the game</h2>
+          <p>
+            Every day at midnight (KST) the game picks a new <b>target time</b> — memorable numbers like
+            3.33s, 5.00s or 10.00s. Watch the clock climbing and stop it right on the target with nothing
+            but your sense of time.
+          </p>
+          <p>
+            Practice runs let you pick 5s, 10s or 15s as often as you like, and
+            <b>10.00s Blind Mode</b> hides every number the moment you start, so you count ten seconds
+            with your body alone. No install, no sign-up, no payment.
+          </p>
+        </div>
+
+        <div>
+          <h2>How to play</h2>
+          <ul>
+            <li>Press a card's button and the round starts right away</li>
+            <li><b>Tap to start</b> in the middle of the screen, then tap again the instant the clock hits the target</li>
+            <li>Your result shows the miss as <b>-</b> when early and <b>+</b> when late</li>
+            <li>On a PC, <span class="kbd">Space</span> or <span class="kbd">Enter</span> starts and stops a run</li>
+            <li>Use the <b>KO / EN</b> button in the top-right corner to switch language</li>
+            <li>Best runs and streaks are saved in this browser only</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Privacy &amp; advertising</h2>
+          <p>
+            There is no account and no login, and the game collects no personal information such as
+            your name, phone number or email. Your records (best miss, attempts, language and sound
+            settings) live only in this browser's <code>localStorage</code>, are never sent to a server,
+            and disappear when you clear the site's stored data.
+          </p>
+          <p>
+            This site shows Google AdSense advertising. Google and its partners use cookies to show ads
+            based on your visits to this and other sites. You can turn off personalised advertising in
+            <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>,
+            and read more in the
+            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google advertising policies</a> and
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+          </p>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        © 2026 Stop On Time · the second game of the
+        <a href="/">Mini Web Game Arcade</a>.
+        Source and contact: <a href="https://github.com/chanyang87/chanyang87.github.io" target="_blank" rel="noopener noreferrer">github.com/chanyang87/chanyang87.github.io</a><br>
+        Also worth a play: <a href="https://chanyang87.github.io/rhythm-drum/">🥁 Rhythm Drum</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =======================================================================
+     PURE LOGIC  (deterministic, no DOM) — tested separately
+     ======================================================================= */
+  /*__PURE_START__*/
+  /* Target pool: memorable, symbolic numbers (centiseconds) with a short nickname each. */
+  var DAILY_POOL = [
+    { cs: 333,  ko: '삼삼삼',      en: 'Triple 3' },
+    { cs: 444,  ko: '포포포',      en: 'Triple 4' },
+    { cs: 500,  ko: '딱 5초',      en: 'Clean 5' },
+    { cs: 555,  ko: '오오오',      en: 'Triple 5' },
+    { cs: 666,  ko: '육육육',      en: 'Triple 6' },
+    { cs: 700,  ko: '딱 7초',      en: 'Clean 7' },
+    { cs: 777,  ko: '럭키 세븐',   en: 'Lucky 7' },
+    { cs: 888,  ko: '팔팔팔',      en: 'Triple 8' },
+    { cs: 999,  ko: '거의 10초',   en: 'Almost 10' },
+    { cs: 1000, ko: '클래식 10초', en: 'Classic 10' },
+    { cs: 1111, ko: '빼빼로',      en: 'Pepero' },
+    { cs: 1200, ko: '정오 12초',   en: 'Noon 12' },
+    { cs: 1234, ko: '계단 숫자',   en: 'Staircase' },
+    { cs: 1313, ko: '13의 저주',   en: 'Unlucky 13' },
+    { cs: 1414, ko: '14 두 번',    en: 'Double 14' },
+    { cs: 1500, ko: '딱 15초',     en: 'Clean 15' }
+  ];
+
+  var GRADES = {
+    perfect: { emoji: '💎', ko: '완벽',     en: 'Perfect',  sub: { ko: '0.005초 이하', en: 'under 0.005s' } },
+    godlike: { emoji: '🔥', ko: '신의 감각', en: 'Godlike',  sub: { ko: '0.05초 이내',  en: 'within 0.05s' } },
+    expert:  { emoji: '⚡️', ko: '고수',     en: 'Expert',   sub: { ko: '0.15초 이내',  en: 'within 0.15s' } },
+    good:    { emoji: '👍', ko: '양호',     en: 'Good',     sub: { ko: '0.40초 이내',  en: 'within 0.40s' } },
+    close:   { emoji: '🙂', ko: '아쉬움',   en: 'Close',    sub: { ko: '1.00초 이내',  en: 'within 1.00s' } },
+    miss:    { emoji: '😅', ko: '다시!',    en: 'Try again', sub: { ko: '1.00초 초과', en: 'over 1.00s' } }
+  };
+
+  /* Rarity tiers, from the absolute error. Purely local (no server): a fun,
+     fixed scale that turns the miss distance into a bragging line. */
+  var RARITY = [
+    { maxMs: 5,   tier: 'atomic',  emoji: '💎', ko: '상위 0.1% · 완벽한 체내시계!', en: 'Top 0.1% · Human Atomic Clock!' },
+    { maxMs: 20,  tier: 'godlike', emoji: '🔥', ko: '상위 1% · 신의 감각!',        en: 'Top 1% · Godlike Timing!' },
+    { maxMs: 50,  tier: 'master',  emoji: '⚡', ko: '상위 3% · 초고수!',            en: 'Top 3% · Master Timing!' },
+    { maxMs: 150, tier: 'sharp',   emoji: '🎯', ko: '상위 10% · 예리한 감각!',      en: 'Top 10% · Sharp Sense!' },
+    { maxMs: 400, tier: 'solid',   emoji: '👍', ko: '상위 30% · 준수한 감각!',      en: 'Top 30% · Solid Run!' }
+  ];
+
+  /* The try count worth bragging about (null when it is not a good one). */
+  var BRAG_TRY_MS = 150;
+
+  function rarityFor(absMs) {
+    for (var i = 0; i < RARITY.length; i++) if (absMs <= RARITY[i].maxMs) return RARITY[i];
+    return null;
+  }
+  function rarityText(absMs, lang) {
+    var r = rarityFor(absMs);
+    if (!r) return '';
+    return r.emoji + ' ' + (lang === 'en' ? r.en : r.ko);
+  }
+  /* "내 7번째 도전 만에 달성!" — '' when the miss is too big or n is unknown. */
+  function tryText(n, absMs, lang) {
+    if (!n || n < 1 || absMs > BRAG_TRY_MS) return '';
+    if (n === 1) return lang === 'en' ? 'Achieved on the first try!' : '첫 도전에 달성!';
+    return lang === 'en' ? ('Achieved on try #' + n + '!') : ('내 ' + n + '번째 도전 만에 달성!');
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* FNV-1a 32-bit */
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  /* Calendar date in KST (Asia/Seoul, UTC+9, no DST) as YYYY-MM-DD. */
+  function dateKeyKST(nowMs) {
+    var ms = (typeof nowMs === 'number') ? nowMs : Date.now();
+    var d = new Date(ms + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  /* Days since 1970-01-01 for a YYYY-MM-DD key (plain calendar days). */
+  function dayOrdinal(dateKey) {
+    var y = +dateKey.slice(0, 4);
+    var m = +dateKey.slice(5, 7);
+    var d = +dateKey.slice(8, 10);
+    return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+  }
+
+  /* Which pool entry a date gets. Neighbouring dates always sit in opposite
+     halves of the pool (even/odd index), so two days in a row can never draw
+     the same number, while the date hash keeps the choice unpredictable. */
+  function dailyTargetIndex(dateKey) {
+    var half = DAILY_POOL.length >> 1;
+    var slot = hashStr('dt.pool.v1|' + dateKey) % half;
+    var ord = dayOrdinal(dateKey);
+    if (!isFinite(ord)) ord = 0;
+    var parity = ((ord % 2) + 2) % 2;
+    return parity + slot * 2;
+  }
+
+  function dailyTargetEntry(dateKey) { return DAILY_POOL[dailyTargetIndex(dateKey)]; }
+
+  /* Same date key -> same target, for everybody, in hundredths of a second. */
+  function dailyTargetCs(dateKey) { return dailyTargetEntry(dateKey).cs; }
+
+  /* The small themed nickname of a target ('' when a number is outside the pool). */
+  function targetNickOf(cs, lang) {
+    for (var i = 0; i < DAILY_POOL.length; i++) {
+      if (DAILY_POOL[i].cs === cs) return (lang === 'en') ? DAILY_POOL[i].en : DAILY_POOL[i].ko;
+    }
+    return '';
+  }
+
+  /* Elapsed - target, in ms (negative = stopped early). */
+  function signedErrorMs(elapsedMs, targetCs) {
+    return Math.round(elapsedMs) - targetCs * 10;
+  }
+  function absErrorMs(elapsedMs, targetCs) {
+    return Math.abs(signedErrorMs(elapsedMs, targetCs));
+  }
+
+  function gradeFor(absMs) {
+    if (absMs <= 5)    return 'perfect';
+    if (absMs <= 50)   return 'godlike';
+    if (absMs <= 150)  return 'expert';
+    if (absMs <= 400)  return 'good';
+    if (absMs <= 1000) return 'close';
+    return 'miss';
+  }
+
+  /* 8310 -> "8.31" */
+  function fmtSec(ms) { return (Math.round(ms) / 1000).toFixed(2); }
+  /* -30 -> "-0.030" */
+  function fmtErr(ms) { return (ms < 0 ? '-' : '+') + (Math.abs(Math.round(ms)) / 1000).toFixed(3); }
+  /* 17 -> "0.017" */
+  function fmtMs3(ms) { return (Math.abs(Math.round(ms)) / 1000).toFixed(3); }
+
+  /* When the running number is hidden.
+     0 = numbers stay visible to the end (today's challenge), 2 = hidden from the
+     start (blind mode), 1 = shown for the first 30% only (practice option). */
+  function hideAtMs(targetCs, hideMode) {
+    if (hideMode === 0) return Infinity;
+    if (hideMode === 2) return 0;
+    return targetCs * 10 * 0.3;
+  }
+
+  function gradeText(grade, lang) {
+    var g = GRADES[grade] || GRADES.miss;
+    return { emoji: g.emoji, name: (lang === 'en' ? g.en : g.ko), sub: (lang === 'en' ? g.sub.en : g.sub.ko) };
+  }
+
+  /* The message people paste into a group chat — always ends with the playable link. */
+  var SHARE_URL = 'https://chanyang87.github.io/stop-on-time/';
+  function buildShare(o) {
+    var en = (o.lang === 'en');
+    var unit = en ? 's' : '초';
+    var g = gradeText(o.grade, o.lang);
+    var absMs = Math.abs(o.errMs);
+    var rar = rarityText(absMs, o.lang);
+    var tt = tryText(o.n, absMs, o.lang);
+    var tag = (o.mode === 'daily')
+      ? '[' + o.dateKey.slice(5).replace('-', '/') + ']'
+      : (o.mode === 'blind' ? (en ? '[10s Blind]' : '[10초 블라인드]') : (en ? '[Practice]' : '[연습]'));
+    var head = '⏱️ ' + (en ? 'Stop On Time' : '딱! 그 시간') + ' ' + tag;
+    var showTarget = !(o.mode === 'daily' && o.hideTarget);
+    var mid = [];
+    if (showTarget) {
+      mid.push((en ? 'Target ' : '목표 ') + (o.targetCs / 100).toFixed(2) + unit);
+      mid.push((en ? 'Mine ' : '내 기록 ') + fmtSec(o.elapsedMs) + unit +
+               ' (' + (en ? 'off ' : '오차 ') + fmtErr(o.errMs) + unit + ')');
+    } else {
+      mid.push((en ? 'Mine ' : '내 기록 ') + fmtSec(o.elapsedMs) + unit);
+    }
+    var tail = rar ? rar : (g.emoji + ' ' + g.name + '!');
+    if (rar && tt) tail += ' (' + tt.replace(/!$/, '') + ')';
+    return head + ' · ' + mid.join(' | ') + ' ' + tail + '\n' + SHARE_URL;
+  }
+  /*__PURE_END__*/
+
+  /* =======================================================================
+     STRINGS
+     ======================================================================= */
+  var I18N = {
+    ko: {
+      brand: '딱! 그 시간',
+      dailyTag: '오늘의 챌린지',
+      dailyNote: '숫자를 보고 목표에 딱 맞춰 멈추세요!',
+      bestLabel: '오늘 최고',
+      bestErrLabel: '최고 오차',
+      triesLabel: '도전',
+      triesCount: '도전 횟수',
+      streakLabel: '연속',
+      dayUnit: '일',
+      trySuffix: '회',
+      startDaily: '도전하기',
+      blindTag: '블라인드 모드',
+      blindFixed: '고정 10.00초',
+      blindNote: '시작하면 숫자가 완전히 사라져요 · 감으로 10초',
+      startBlind: '블라인드 도전',
+      blindMode: '10초 블라인드',
+      blindFeel: '감으로 10초!',
+      blindLinePerfect: '완벽한 10초! 🎯',
+      blindLineGod: '10초가 손끝에 있네요',
+      blindLineGood: '감이 살아 있어요',
+      blindLineMiss: '10초는 생각보다 길어요',
+      rarityNone: '오늘 한 판, 감이 자랍니다',
+      practiceTag: '연습 모드',
+      targetLabel: '목표 시간',
+      hideLabel: '숫자 표시',
+      hide0: '보임',
+      hide1: '30% 뒤 숨김',
+      hide2: '처음부터 숨김',
+      startPractice: '연습하기',
+      foot: '블라인드 모드에선 숫자 없이 몸으로 세어 보세요. 정답은 오직 당신의 감각.',
+      dailyMode: '오늘의 챌린지',
+      practiceMode: '연습 모드',
+      targetWord: '목표',
+      unit: '초',
+      tapStart: '탭하여 시작',
+      tapStop: '탭하여 멈추기',
+      feelIt: '감으로!',
+      quit: '그만두기',
+      kbdHint: 'Space / Enter',
+      early: '빨리',
+      late: '늦게',
+      exactly: '정확히!',
+      newBest: '신기록',
+      firstRecord: '첫 기록',
+      shareTitle: '공유 카드',
+      shareHint: '문구를 길게 눌러 복사할 수 있어요',
+      hideTarget: '목표 가리기',
+      showTarget: '목표 보이기',
+      copy: '복사하기',
+      again: '한 번 더',
+      home: '처음으로',
+      footerLink: '게임 소개 · 플레이 방법 · 개인정보처리방침',
+      toastCopied: '복사했어요! 단톡방에 붙여넣으세요 🙂',
+      toastFail: '자동 복사가 안 돼요. 위 문구를 길게 눌러 복사해 주세요.',
+      paused: '화면을 벗어나 처음으로 돌아왔어요',
+      noRecord: '아직 기록이 없어요',
+      na: '—'
+    },
+    en: {
+      brand: 'Stop On Time',
+      dailyTag: 'Daily Challenge',
+      dailyNote: 'Watch the clock and stop right on the target!',
+      bestLabel: "Today's best",
+      bestErrLabel: 'Best off',
+      triesLabel: 'tries',
+      triesCount: 'Attempts',
+      streakLabel: 'Streak',
+      dayUnit: 'd',
+      trySuffix: ' tries',
+      startDaily: 'Play',
+      blindTag: 'Blind mode',
+      blindFixed: 'Fixed at 10.00s',
+      blindNote: 'Numbers vanish the moment you start · feel ten seconds',
+      startBlind: 'Blind run',
+      blindMode: '10s Blind',
+      blindFeel: 'Feel the ten!',
+      blindLinePerfect: 'Perfect ten! 🎯',
+      blindLineGod: 'Ten seconds in your hands',
+      blindLineGood: 'Your sense is alive',
+      blindLineMiss: 'Ten seconds runs longer than it feels',
+      rarityNone: 'Every run grows the sense',
+      practiceTag: 'Practice',
+      targetLabel: 'Target time',
+      hideLabel: 'Numbers',
+      hide0: 'Visible',
+      hide1: 'Hide after 30%',
+      hide2: 'Hidden from start',
+      startPractice: 'Practice',
+      foot: 'In blind mode, count with your body. The answer is your own sense of time.',
+      dailyMode: 'Daily Challenge',
+      practiceMode: 'Practice',
+      targetWord: 'Target',
+      unit: 's',
+      tapStart: 'Tap to start',
+      tapStop: 'Tap to stop',
+      feelIt: 'Feel it!',
+      quit: 'Quit',
+      kbdHint: 'Space / Enter',
+      early: 'early',
+      late: 'late',
+      exactly: 'spot on!',
+      newBest: 'New best',
+      firstRecord: 'First record',
+      shareTitle: 'Share card',
+      shareHint: 'Long-press the text to copy it',
+      hideTarget: 'Hide target',
+      showTarget: 'Show target',
+      copy: 'Copy',
+      again: 'Again',
+      home: 'Back to start',
+      footerLink: 'About · How to play · Privacy',
+      toastCopied: 'Copied! Paste it in your group chat 🙂',
+      toastFail: 'Auto-copy is blocked here. Long-press the text above and choose Copy.',
+      paused: 'You left the screen — back to the start',
+      noRecord: 'No record yet',
+      na: '—'
+    }
+  };
+
+  function t(key) {
+    var pack = I18N[S.lang] || I18N.ko;
+    if (pack[key] != null) return pack[key];
+    return I18N.ko[key] != null ? I18N.ko[key] : key;
+  }
+  function unit() { return S.lang === 'en' ? 's' : '초'; }
+  function modeLabel(mode) {
+    return (mode === 'daily') ? t('dailyMode') : (mode === 'blind') ? t('blindMode') : t('practiceMode');
+  }
+  /* what the pad says while the running number is hidden */
+  function maskedHint() { return (S.mode === 'blind') ? t('blindFeel') : t('feelIt'); }
+
+  /* =======================================================================
+     STATE + STORAGE
+     ======================================================================= */
+  var S = {
+    screen: 'home',
+    lang: 'ko',
+    mute: false,
+    pracTarget: 1000,
+    pracHide: 0,
+    mode: 'daily',
+    targetCs: 1000,
+    revealTimer: 0,
+    hideMode: 1,
+    dateKey: '',
+    running: false,
+    t0: 0,
+    raf: 0,
+    masked: false,
+    lastResult: null,
+    hideShareTarget: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function store(key, val) {
+    try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+  }
+  function load(key, def) {
+    try {
+      var v = window.localStorage.getItem(key);
+      return (v === null || v === undefined) ? def : v;
+    } catch (e) { return def; }
+  }
+  function toInt(v, def) {
+    var n = parseInt(v, 10);
+    return isNaN(n) ? def : n;
+  }
+
+  function readStats(prefix) {
+    var bestRaw = load(prefix + '.bestErr', '');
+    return {
+      n: toInt(load(prefix + '.n', '0'), 0),
+      bestErr: bestRaw === '' ? null : toInt(bestRaw, null),
+      bestTime: toInt(load(prefix + '.best', ''), null)
+    };
+  }
+
+  /* =======================================================================
+     AUDIO
+     ======================================================================= */
+  var AudioCtor = window.AudioContext || window.webkitAudioContext;
+  var AC = null;
+
+  function audioCtx() {
+    if (!AudioCtor) return null;
+    if (!AC) {
+      try { AC = new AudioCtor(); } catch (e) { AC = null; return null; }
+    }
+    if (AC.state === 'suspended' && AC.resume) {
+      try { AC.resume(); } catch (e) {}
+    }
+    return AC;
+  }
+
+  function playTick() {
+    if (S.mute) return;
+    var c = audioCtx();
+    if (!c) return;
+    var t0 = c.currentTime;
+    var o = c.createOscillator();
+    var g = c.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(1400, t0);
+    o.frequency.exponentialRampToValueAtTime(760, t0 + 0.055);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.26, t0 + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + 0.11);
+  }
+
+  function playBell() {
+    if (S.mute) return;
+    var c = audioCtx();
+    if (!c) return;
+    var t0 = c.currentTime;
+    var freqs = [1046.5, 1568.0, 2093.0];
+    for (var i = 0; i < freqs.length; i++) {
+      var o = c.createOscillator();
+      var g = c.createGain();
+      var peak = (i === 0) ? 0.22 : 0.08;
+      var dur = (i === 0) ? 0.7 : 0.5;
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freqs[i], t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    }
+  }
+
+  function vibrate(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+
+  /* =======================================================================
+     I18N RENDER
+     ======================================================================= */
+  function applyLang() {
+    document.documentElement.lang = S.lang;
+    document.documentElement.setAttribute('data-lang', S.lang);
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    }
+
+    $('btnLang').textContent = (S.lang === 'ko') ? 'EN' : 'KO';
+    $('btnLang').setAttribute('aria-label', (S.lang === 'ko') ? 'English' : '한국어');
+
+    $('btnSound').textContent = S.mute ? '🔇' : '🔊';
+    $('btnSound').classList.toggle('off', S.mute);
+    $('btnSound').setAttribute('aria-label', S.mute ? 'unmute' : 'mute');
+
+    $('kbdHint').textContent = t('kbdHint');
+    $('btnSpoil').textContent = S.hideShareTarget ? t('showTarget') : t('hideTarget');
+    $('padHint').textContent = padHintText();
+    $('pad').setAttribute('aria-label', padHintText());
+
+    $('playMode').textContent = modeLabel(S.mode);
+    $('playNick').textContent = (S.mode === 'daily') ? targetNickOf(S.targetCs, S.lang) : '';
+
+    refreshHome();
+    if (S.lastResult) renderResult(S.lastResult);
+  }
+
+  function padHintText() {
+    if (!(S.screen === 'play' && S.running)) return t('tapStart');
+    return S.masked ? maskedHint() : t('tapStop');
+  }
+
+  /* =======================================================================
+     HOME
+     ======================================================================= */
+  function refreshHome() {
+    var dk = dateKeyKST();
+    var cs = dailyTargetCs(dk);
+    S.homeDateKey = dk;
+    S.homeTargetCs = cs;
+
+    $('dailyDate').textContent = dk.slice(5).replace('-', '/');
+    $('dailyTarget').textContent = (cs / 100).toFixed(2);
+    var nick = targetNickOf(cs, S.lang);
+    $('dailyNick').textContent = nick;
+    $('dailyNick').hidden = !nick;
+
+    var st = readStats('dt.daily.' + dk);
+    $('dailyBest').textContent = (st.bestErr === null) ? t('na') : (fmtMs3(st.bestErr) + unit());
+    $('dailyPlays').textContent = String(st.n);
+
+    var streak = toInt(load('dt.daily.streak', '0'), 0);
+    $('streakCell').hidden = (streak <= 0);
+    $('dailyStreak').textContent = streak + t('dayUnit');
+
+    var ps = readStats('dt.prac.' + S.pracTarget);
+    if (ps.n <= 0 || ps.bestErr === null) {
+      $('pracLine').textContent = t('noRecord');
+    } else {
+      $('pracLine').textContent = t('bestErrLabel') + ' ' + fmtMs3(ps.bestErr) + unit() +
+        ' · ' + ps.n + t('trySuffix');
+    }
+
+    var bs = readStats('dt.blind10');
+    $('blindBest').textContent = (bs.bestErr === null) ? t('na') : (fmtMs3(bs.bestErr) + unit());
+    $('blindPlays').textContent = String(bs.n);
+
+    paintChips();
+  }
+
+  function paintChips() {
+    var tc = $('chipsTarget').children;
+    for (var i = 0; i < tc.length; i++) {
+      var v = toInt(tc[i].getAttribute('data-target'), -1);
+      tc[i].setAttribute('aria-pressed', (v === S.pracTarget) ? 'true' : 'false');
+    }
+    var hc = $('chipsHide').children;
+    for (var j = 0; j < hc.length; j++) {
+      var h = toInt(hc[j].getAttribute('data-hide'), -1);
+      hc[j].setAttribute('aria-pressed', (h === S.pracHide) ? 'true' : 'false');
+    }
+  }
+
+  /* =======================================================================
+     SCREENS
+     ======================================================================= */
+  function setScreen(name) {
+    S.screen = name;
+    $('scrHome').classList.toggle('on', name === 'home');
+    $('scrPlay').classList.toggle('on', name === 'play');
+    $('scrResult').classList.toggle('on', name === 'result');
+    /* the footer must not sit next to the playfield: lock page scroll off the home screen */
+    document.body.classList.toggle('is-locked', name !== 'home');
+    $('app').classList.toggle('locked', name !== 'home');
+    window.scrollTo(0, 0);
+    var node = $(name === 'home' ? 'scrHome' : (name === 'play' ? 'scrPlay' : 'scrResult'));
+    if (node) node.scrollTop = 0;
+  }
+
+  function enterPlay(mode, targetCs) {
+    S.mode = mode;
+    S.targetCs = targetCs;
+    /* today's challenge keeps the clock visible all the way to the target;
+       only the blind mode hides it from the first moment */
+    S.hideMode = (mode === 'daily') ? 0 : (mode === 'blind' ? 2 : S.pracHide);
+    S.dateKey = dateKeyKST();
+    abortRun();
+    $('resWrap').classList.remove('pop', 'celebrate');
+
+    $('padTime').textContent = '0.00';
+    $('padHint').textContent = t('tapStart');
+    $('pad').setAttribute('aria-label', t('tapStart'));
+    $('playTarget').textContent = (targetCs / 100).toFixed(2);
+    $('playNick').textContent = (mode === 'daily') ? targetNickOf(targetCs, S.lang) : '';
+    $('playMode').textContent = modeLabel(mode);
+
+    setScreen('play');
+  }
+
+  function abortRun() {
+    S.running = false;
+    S.masked = false;
+    if (S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; }
+    var pad = $('pad');
+    pad.classList.remove('run');
+    pad.classList.remove('blind');
+  }
+
+  /* =======================================================================
+     RUN
+     ======================================================================= */
+  var MIN_RUN_MS = 160;   /* a stop tap sooner than this is a stray double tap */
+
+  function padTap() {
+    if (S.screen !== 'play') return;
+    if (!S.running) { beginRun(); return; }
+    var now = performance.now();
+    if (now - S.t0 < MIN_RUN_MS) return;
+    endRun(now);
+  }
+
+  function beginRun() {
+    S.running = true;
+    S.masked = false;
+    S.t0 = performance.now();
+
+    var pad = $('pad');
+    pad.classList.add('run');
+    pad.classList.remove('blind');
+
+    if (S.hideMode === 2) {
+      S.masked = true;
+      pad.classList.add('blind');
+      $('padTime').textContent = '?.??';
+    } else {
+      $('padTime').textContent = '0.00';
+    }
+    $('padHint').textContent = S.masked ? maskedHint() : t('tapStop');
+    pad.setAttribute('aria-label', t('tapStop'));
+
+    vibrate(8);
+    playTick();
+    S.raf = requestAnimationFrame(frame);
+  }
+
+  function frame() {
+    if (!S.running) return;
+    paintElapsed(performance.now() - S.t0);
+    S.raf = requestAnimationFrame(frame);
+  }
+
+  function paintElapsed(e) {
+    var limit = hideAtMs(S.targetCs, S.hideMode);
+    var masked = (e >= limit);
+
+    if (masked !== S.masked) {
+      S.masked = masked;
+      $('pad').classList.toggle('blind', masked);
+      $('padHint').textContent = masked ? maskedHint() : t('tapStop');
+      if (masked) $('padTime').textContent = '?.??';
+    }
+    if (!masked) $('padTime').textContent = fmtSec(e);
+  }
+
+  function endRun(now) {
+    var elapsed = now - S.t0;
+    S.running = false;
+    if (S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; }
+    $('pad').classList.remove('run');
+    playBell();
+    vibrate(20);
+    finishRun(elapsed);
+  }
+
+  /* =======================================================================
+     RESULT
+     ======================================================================= */
+  function bumpStreak(dateKey) {
+    var last = load('dt.daily.last', '');
+    var streak = toInt(load('dt.daily.streak', '0'), 0);
+    if (last === dateKey) return streak;
+    var yesterday = dateKeyKST(Date.now() - 86400000);
+    streak = (last === yesterday) ? streak + 1 : 1;
+    store('dt.daily.streak', streak);
+    store('dt.daily.last', dateKey);
+    return streak;
+  }
+
+  function finishRun(elapsed) {
+    var targetCs = S.targetCs;
+    var errMs = signedErrorMs(elapsed, targetCs);
+    var absMs = Math.abs(errMs);
+    var grade = gradeFor(absMs);
+    var dk = (S.mode === 'daily') ? S.dateKey : dateKeyKST();
+    var prefix = (S.mode === 'daily') ? ('dt.daily.' + dk)
+               : (S.mode === 'blind') ? 'dt.blind10'
+               : ('dt.prac.' + targetCs);
+
+    var prevN = toInt(load(prefix + '.n', '0'), 0);
+    var prevBestRaw = load(prefix + '.bestErr', '');
+    var first = (prevBestRaw === '');
+    var prevBest = first ? null : toInt(prevBestRaw, null);
+
+    var n = prevN + 1;
+    store(prefix + '.n', n);
+
+    var isBest = (first || prevBest === null || absMs < prevBest);
+    if (isBest) {
+      store(prefix + '.bestErr', absMs);
+      store(prefix + '.best', Math.round(elapsed));
+    }
+    var best = isBest ? absMs : prevBest;
+
+    var streak = 0;
+    if (S.mode === 'daily') streak = bumpStreak(dk);
+
+    S.lastResult = {
+      mode: S.mode,
+      targetCs: targetCs,
+      dateKey: dk,
+      elapsedMs: Math.round(elapsed),
+      errMs: errMs,
+      absErr: absMs,
+      grade: grade,
+      best: best,
+      n: n,
+      isBest: isBest,
+      first: first,
+      streak: streak
+    };
+
+    renderResult(S.lastResult);
+    setScreen('result');
+    if (S.mode === 'blind') playReveal(grade);
+  }
+
+  /* blind mode: the hidden number pops out of the dark once you stop */
+  function playReveal(grade) {
+    var node = $('resWrap');
+    node.classList.remove('pop', 'celebrate');
+    void node.offsetWidth;                       /* restart the animation */
+    node.classList.add('pop');
+    if (grade === 'perfect' || grade === 'godlike') node.classList.add('celebrate');
+    if (S.revealTimer) clearTimeout(S.revealTimer);
+    /* drop the reveal animation so the rarity banner's own glow can breathe */
+    S.revealTimer = setTimeout(function () { node.classList.remove('pop'); }, 780);
+  }
+
+  function renderResult(r) {
+    var u = unit();
+    var g = gradeText(r.grade, S.lang);
+
+    $('resMode').textContent = modeLabel(r.mode);
+    $('resTarget').textContent = t('targetWord') + ' ' + (r.targetCs / 100).toFixed(2) + u;
+    $('resTime').textContent = fmtSec(r.elapsedMs);
+
+    var rar = rarityFor(r.absErr);
+    $('rarEmoji').textContent = rar ? rar.emoji : '🌱';
+    $('rarLabel').textContent = rar ? (S.lang === 'en' ? rar.en : rar.ko) : t('rarityNone');
+    $('resRarity').setAttribute('data-tier', rar ? rar.tier : 'none');
+    var tt = tryText(r.n, r.absErr, S.lang);
+    $('rarTry').textContent = tt;
+    $('rarTry').hidden = !tt;
+    $('resRarity').hidden = false;
+
+    $('errNum').textContent = fmtErr(r.errMs);
+    var sub = Math.abs(r.errMs) + 'ms · ';
+    if (r.absErr === 0) sub += t('exactly');
+    else sub += fmtMs3(r.errMs) + u + ' ' + (r.errMs < 0 ? t('early') : t('late'));
+    $('errSub').textContent = sub;
+    $('resErr').setAttribute('data-dir', r.absErr === 0 ? 'zero' : (r.errMs < 0 ? 'early' : 'late'));
+
+    $('resGrade').setAttribute('data-g', r.grade);
+    $('gradeEmoji').textContent = g.emoji;
+    $('gradeName').textContent = g.name;
+    $('gradeSub').textContent = g.sub;
+
+    $('resNew').hidden = !r.isBest;
+    $('resNew').textContent = r.first ? t('firstRecord') : t('newBest');
+
+    var bl = '';
+    if (r.mode === 'blind') {
+      bl = (r.grade === 'perfect') ? t('blindLinePerfect')
+         : (r.grade === 'godlike' || r.grade === 'expert') ? t('blindLineGod')
+         : (r.grade === 'good' || r.grade === 'close') ? t('blindLineGood')
+         : t('blindLineMiss');
+    }
+    $('blindLine').textContent = bl;
+    $('blindLine').hidden = !bl;
+    $('blindLine').classList.toggle('hot', !!bl && (r.grade === 'perfect' || r.grade === 'godlike'));
+
+    $('resBest').textContent = (r.best === null) ? t('na') : (fmtMs3(r.best) + u);
+    $('resPlays').textContent = String(r.n);
+    $('resStreakCell').hidden = (r.streak <= 0);
+    $('resStreak').textContent = r.streak + t('dayUnit');
+
+    $('shareText').textContent = buildShare({
+      lang: S.lang,
+      mode: r.mode,
+      dateKey: r.dateKey,
+      targetCs: r.targetCs,
+      elapsedMs: r.elapsedMs,
+      errMs: r.errMs,
+      grade: r.grade,
+      n: r.n,
+      hideTarget: S.hideShareTarget
+    });
+
+    $('btnSpoil').hidden = (r.mode !== 'daily');
+    $('btnSpoil').textContent = S.hideShareTarget ? t('showTarget') : t('hideTarget');
+  }
+
+  /* =======================================================================
+     CLIPBOARD + TOAST
+     ======================================================================= */
+  var toastTimer = 0;
+  function toast(msg) {
+    var node = $('toast');
+    node.textContent = msg;
+    node.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { node.classList.remove('on'); }, 2600);
+  }
+
+  function selectShareText() {
+    try {
+      var node = $('shareText');
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyShare() {
+    var text = $('shareText').textContent || '';
+    if (!text) return;
+
+    function done(ok) {
+      if (ok) toast(t('toastCopied'));
+      else { selectShareText(); toast(t('toastFail')); }
+    }
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+        return;
+      }
+    } catch (e) {}
+    done(legacyCopy(text));
+  }
+
+  /* =======================================================================
+     WIRING
+     ======================================================================= */
+  function bind() {
+    $('btnLang').addEventListener('click', function () {
+      S.lang = (S.lang === 'ko') ? 'en' : 'ko';
+      store('dt.lang', S.lang);
+      applyLang();
+    });
+
+    $('btnSound').addEventListener('click', function () {
+      S.mute = !S.mute;
+      store('dt.mute', S.mute ? '1' : '0');
+      $('btnSound').textContent = S.mute ? '🔇' : '🔊';
+      $('btnSound').classList.toggle('off', S.mute);
+      if (!S.mute) { audioCtx(); playTick(); }
+    });
+
+    $('btnDaily').addEventListener('click', function () {
+      refreshHome();                       /* the date may have rolled over midnight */
+      enterPlay('daily', dailyTargetCs(dateKeyKST()));
+    });
+
+    $('btnBlind').addEventListener('click', function () {
+      enterPlay('blind', 1000);            /* fixed 10.00 seconds, numbers off from the first tap */
+    });
+
+    $('btnPractice').addEventListener('click', function () {
+      enterPlay('practice', S.pracTarget);
+    });
+
+    $('chipsTarget').addEventListener('click', function (ev) {
+      var b = ev.target;
+      while (b && b !== this && b.tagName !== 'BUTTON') b = b.parentNode;
+      if (!b || b === this) return;
+      var v = toInt(b.getAttribute('data-target'), -1);
+      if (v < 0) return;
+      S.pracTarget = v;
+      store('dt.prac.target', v);
+      refreshHome();
+    });
+
+    $('chipsHide').addEventListener('click', function (ev) {
+      var b = ev.target;
+      while (b && b !== this && b.tagName !== 'BUTTON') b = b.parentNode;
+      if (!b || b === this) return;
+      var v = toInt(b.getAttribute('data-hide'), -1);
+      if (v < 0) return;
+      S.pracHide = v;
+      store('dt.prac.hide', v);
+      paintChips();
+    });
+
+    var pad = $('pad');
+    pad.addEventListener('pointerdown', function (ev) {
+      if (ev.isPrimary === false) return;
+      ev.preventDefault();
+      padTap();
+    }, { passive: false });
+    pad.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+
+    $('btnQuit').addEventListener('click', function () {
+      abortRun();
+      $('padTime').textContent = '0.00';
+      $('padHint').textContent = t('tapStart');
+      setScreen('home');
+      refreshHome();
+    });
+
+    $('btnCopy').addEventListener('click', copyShare);
+
+    $('btnSpoil').addEventListener('click', function () {
+      S.hideShareTarget = !S.hideShareTarget;
+      store('dt.share.hide', S.hideShareTarget ? '1' : '0');
+      if (S.lastResult) renderResult(S.lastResult);
+    });
+
+    $('btnAgain').addEventListener('click', function () {
+      if (!S.lastResult) return;
+      enterPlay(S.lastResult.mode, S.lastResult.targetCs);
+    });
+
+    $('btnHome').addEventListener('click', function () {
+      setScreen('home');
+      refreshHome();
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.repeat) return;
+      if (ev.key !== ' ' && ev.key !== 'Spacebar' && ev.key !== 'Enter') return;
+      if (S.screen !== 'play') return;
+      var tg = ev.target;
+      /* a visible button keeps its own Enter/Space (quit, mute, language, ...) */
+      if (tg && tg.tagName === 'BUTTON' && tg !== pad && tg.offsetParent !== null) return;
+      ev.preventDefault();
+      padTap();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && S.running) {
+        abortRun();
+        $('padTime').textContent = '0.00';
+        $('padHint').textContent = t('tapStart');
+        toast(t('paused'));
+      }
+    });
+  }
+
+  /* =======================================================================
+     BOOT
+     ======================================================================= */
+  function boot() {
+    /* First visit: Korean browsers start in Korean, everyone else starts in English.
+       Once the visitor picks a language with the KO/EN toggle, that choice is kept. */
+    var savedLang = load('dt.lang', '');
+    if (savedLang === 'ko' || savedLang === 'en') {
+      S.lang = savedLang;
+    } else {
+      S.lang = ((navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en';
+    }
+    S.mute = (load('dt.mute', '0') === '1');
+    S.pracTarget = toInt(load('dt.prac.target', '1000'), 1000);
+    if (S.pracTarget !== 500 && S.pracTarget !== 1000 && S.pracTarget !== 1500) S.pracTarget = 1000;
+    S.pracHide = toInt(load('dt.prac.hide', '0'), 0);
+    if (S.pracHide < 0 || S.pracHide > 2) S.pracHide = 0;
+    S.hideShareTarget = (load('dt.share.hide', '0') === '1');
+
+    S.mode = 'daily';
+    S.targetCs = 1000;
+
+    bind();
+    applyLang();
+    setScreen('home');
+    refreshHome();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+  /* test hook */
+  window.__DT = {
+    hashStr: hashStr,
+    dateKeyKST: dateKeyKST,
+    dayOrdinal: dayOrdinal,
+    DAILY_POOL: DAILY_POOL,
+    dailyTargetIndex: dailyTargetIndex,
+    dailyTargetEntry: dailyTargetEntry,
+    dailyTargetCs: dailyTargetCs,
+    targetNickOf: targetNickOf,
+    signedErrorMs: signedErrorMs,
+    absErrorMs: absErrorMs,
+    gradeFor: gradeFor,
+    rarityFor: rarityFor,
+    rarityText: rarityText,
+    tryText: tryText,
+    fmtSec: fmtSec,
+    fmtErr: fmtErr,
+    fmtMs3: fmtMs3,
+    hideAtMs: hideAtMs,
+    buildShare: buildShare,
+    state: S,
+    t: t,
+    I18N: I18N
+  };
+})();
+</script>
+</body>
+</html>
