@@ -1539,13 +1539,29 @@ html:not([lang="en"]) .seo-en{display:none !important}
       '<div class="verdict"><p>'+esc(v[0])+'</p><p>'+esc(v[1])+'</p></div>'+
       '<div class="cpacts"><button class="btn ghost" id="cpCopy">'+esc(L.copy)+'</button></div>';
   }
+  /* clipboard is unavailable in some webviews: fall back to a selectable text box */
+  function openChemTextModal(txt){
+    var m = document.getElementById('modal');
+    var sheet = document.getElementById('modalSheet');
+    sheet.innerHTML =
+      '<div class="sharehead">'+esc(T[lang].chem.copy)+'</div>'+
+      '<textarea class="copybox" id="cpTextBox" readonly style="min-height:158px"></textarea>'+
+      '<p class="sharehint">'+esc(lang==='ko' ? '문구를 길게 눌러 복사해 주세요.' : 'Press and hold the text to copy it.')+'</p>'+
+      '<div class="cardbtns"><button class="btn ghost solo" id="cpTextClose">'+esc(t('close'))+'</button></div>';
+    sheet.querySelector('#cpTextBox').value = txt;
+    m.classList.add('on'); m.scrollTop = 0;
+    showX(true);
+    m.onclick = function(e){ if (e.target===m) closeModal(); };
+    document.getElementById('cpTextClose').onclick = closeModal;
+  }
   function wireChemCopy(){
     var b = document.getElementById('cpCopy');
     if (!b || !state.compat || !state.compat.pair) return;
     b.onclick = function(){
-      copyToClipboard(chemText(state.compat.pair)).then(function(ok){
+      var txt = chemText(state.compat.pair);
+      copyToClipboard(txt).then(function(ok){
         if (ok){ toast(T[lang].chem.copied); return; }
-        toast(lang==='ko' ? '문구를 직접 선택해 복사해 주세요.' : 'Select the verdict text and copy it.');
+        openChemTextModal(txt);
       });
     };
   }
