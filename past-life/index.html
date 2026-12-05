@@ -116,6 +116,9 @@ input[type=date]{
   box-shadow:inset 0 2px 8px rgba(0,0,0,.6); color-scheme:dark;
 }
 input[type=date]:focus{outline:2px solid rgba(231,198,109,.55); outline-offset:1px}
+input[type=date][aria-invalid="true"]{border-color:rgba(255,120,100,.8); box-shadow:inset 0 2px 8px rgba(0,0,0,.6), 0 0 0 1px rgba(255,120,100,.3)}
+.bhint{margin:6px 0 0; font-size:11.5px; line-height:1.5; color:var(--paper-dim); opacity:.78}
+.bhint.err{color:#ff9f8c; opacity:1}
 .chips{display:flex; flex-wrap:wrap; gap:7px}
 .chip{appearance:none; cursor:pointer; border-radius:999px; padding:8px 11px; font-size:12.5px;
   color:var(--paper-dim); background:rgba(255,255,255,.045); border:1px solid rgba(201,162,39,.28);
@@ -493,7 +496,8 @@ html:not([lang="en"]) .seo-en{display:none !important}
     <div class="ticket">
       <div class="field">
         <label class="caps" for="birthday" id="labBirth">생년월일</label>
-        <div class="datewrap"><input type="date" id="birthday" min="1900-01-01" max="2026-12-31"></div>
+        <div class="datewrap"><input type="date" id="birthday" min="1900-01-01" max="2026-12-31" aria-describedby="birthHint"></div>
+        <p class="bhint" id="birthHint">연도-월-일 순서로 (예: 1990-01-01)</p>
       </div>
       <div class="field" style="margin-bottom:10px">
         <label class="caps" id="labCountry">국적</label>
@@ -737,6 +741,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
       heroT:'당신의 본캐 전생을<br>소환하세요',
       heroS:'생년월일과 국적을 넣으면 160점의 전생 중 하나가 유리장 안에서 깨어납니다.',
       birth:'생년월일', country:'국적', summon:'전생 소환하기',
+      birthHint:'연도-월-일 순서로 (예: 1990-01-01)', birthErr:'생년월일을 입력해 주세요.', cbNoBirth:'생년월일 미입력',
       note:'같은 생년월일과 국적이면 언제나 같은 전생이 나옵니다.',
       smT1:'내 본캐 전생 · YOUR CANON PAST LIFE',
       smB1:'생년월일 + 국적이 정하는 단 한 점. 같은 값이면 언제나 같은 전생이 돌아옵니다.',
@@ -775,6 +780,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
       heroT:'Summon the past life<br>you were born with',
       heroS:'Enter a birthday and a country, and one of 160 past lives wakes up inside a glass case.',
       birth:'Birthday', country:'Country', summon:'Summon my past life',
+      birthHint:'Year-Month-Day (e.g. 1990-01-01)', birthErr:'Please enter your birthday.', cbNoBirth:'no birthday yet',
       note:'The same birthday and country always bring back the same past life.',
       smT1:'Your Canon Past Life', smB1:'Your birthday and country fix one single past life. The same input always brings the same one back.',
       smT2:'Your Parallel Universe Museum', smB2:'Every past life you meet with “Summon a parallel life” is exhibited here automatically — other eras, other timelines — and saved in this browser so you can carry on next time.',
@@ -808,11 +814,12 @@ html:not([lang="en"]) .seo-en{display:none !important}
   };
 
   var lang = 'ko';
-  var state = { birthday:'1987-08-24', country:'KR', current:null, mode:'canon', filter:'all', canonKey:null, canonN:null, card:null, cardUrl:null };
+  var state = { birthday:'', country:'KR', current:null, mode:'canon', filter:'all', canonKey:null, canonN:null, card:null, cardUrl:null };
 
   /* ---------- storage ---------- */
   function ls(k){ try{ return localStorage.getItem(K+k); }catch(e){ return null; } }
   function lss(k,v){ try{ localStorage.setItem(K+k, v); }catch(e){} }
+  function lsr(k){ try{ localStorage.removeItem(K+k); }catch(e){} }
   function collectedSet(){
     var s = {};
     for (var i=1;i<=N;i++){ if (ls('item.'+i)==='1') s[i]=1; }
@@ -835,7 +842,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
   }
 
   /* ---------- era ---------- */
-  function birthYear(){ var m = /^(\d{4})-/.exec(state.birthday||''); return m ? parseInt(m[1],10) : 1995; }
+  function birthYear(){ var m = /^(\d{4})-/.exec(state.birthday||''); return m ? parseInt(m[1],10) : 0; }
   function eraPhrase(it){
     var by = birthYear();
     var L = T[lang];
@@ -844,9 +851,11 @@ html:not([lang="en"]) .seo-en{display:none !important}
     if (typeof y !== 'number' || !isFinite(y)) return L.unk;
     var isBC = y < 0;
     var absY = Math.abs(y);
+    var yearLabel = isBC ? L.bc.replace('{y}', absY) : L.ad.replace('{y}', y);
+    if (!by) return yearLabel;            // no birthday yet: show the date only
     var diff = isBC ? by + absY : by - y;   // >0: before birth, <0: after birth
     var n = Math.abs(diff);
-    var phrase, yearLabel = isBC ? L.bc.replace('{y}', absY) : L.ad.replace('{y}', y);
+    var phrase;
     if (diff > 0) phrase = L.beforeBirth.replace('{n}', n);
     else if (diff < 0) phrase = L.afterBirth.replace('{n}', n);
     else phrase = L.sameYear;
@@ -859,6 +868,8 @@ html:not([lang="en"]) .seo-en{display:none !important}
     var y = it.y;
     if (typeof y !== 'number' || !isFinite(y)) return L.unk;
     var isBC = y < 0, absY = Math.abs(y);
+    var yearLabel = isBC ? L.bc.replace('{y}', absY) : L.ad.replace('{y}', y);
+    if (!by) return yearLabel;
     var diff = isBC ? by + absY : by - y;
     var n = Math.abs(diff);
     if (diff > 0) return L.beforeBirth.replace('{n}', n);
@@ -894,6 +905,26 @@ html:not([lang="en"]) .seo-en{display:none !important}
     var key = (state.birthday||'')+'|'+(state.country||'');
     return (hashStr(key) % N) + 1;
   }
+  /* birth input: no default date, and nothing is hashed until a full date is in */
+  function birthValid(){
+    var v = state.birthday || '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    var y = parseInt(v.slice(0,4),10), m = parseInt(v.slice(5,7),10), d = parseInt(v.slice(8,10),10);
+    if (!(y >= 1900 && y <= 2026) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return false;
+    return true;
+  }
+  function setBirthHint(err){
+    var h = document.getElementById('birthHint');
+    var inp = document.getElementById('birthday');
+    if (h){ h.textContent = err ? t('birthErr') : t('birthHint'); h.classList.toggle('err', !!err); }
+    if (inp) inp.setAttribute('aria-invalid', err ? 'true' : 'false');
+  }
+  function needBirthday(){
+    screen('screenEntry');
+    setBirthHint(true);
+    var inp = document.getElementById('birthday');
+    if (inp){ try{ inp.focus(); }catch(e){} }
+  }
 
   /* ---------- language ---------- */
   function applyLang(){
@@ -904,6 +935,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
     document.getElementById('heroTitle').innerHTML = t('heroT');
     document.getElementById('heroSub').textContent = t('heroS');
     document.getElementById('labBirth').textContent = t('birth');
+    setBirthHint(document.getElementById('birthHint').classList.contains('err'));
     document.getElementById('labCountry').textContent = t('country');
     document.getElementById('summonBtn').textContent = t('summon');
     document.getElementById('noteDet').textContent = t('note');
@@ -1029,7 +1061,10 @@ html:not([lang="en"]) .seo-en{display:none !important}
   function summon(kind){
     var target;
     if (kind === 'parallel'){ target = pickParallel(); state.mode='par'; }
-    else { target = canonIndex(); state.mode='canon'; }
+    else {
+      if (!birthValid()){ needBirthday(); toast(t('birthErr')); return; }
+      target = canonIndex(); state.mode='canon';
+    }
     showSummon(function(){
       state.current = ITEMS[target-1];
       var isNew = markCollected(target);
@@ -1181,13 +1216,13 @@ html:not([lang="en"]) .seo-en{display:none !important}
   /* ---------- museum banner (canon) ---------- */
   function renderCanonBar(){
     var bar = document.getElementById('canonBar'); if (!bar) return;
-    var n = canonIndex();
-    var it = ITEMS[n-1];
-    var got = ls('item.'+n)==='1';
+    var n = birthValid() ? canonIndex() : null;
+    var it = n ? ITEMS[n-1] : null;
+    var got = n ? ls('item.'+n)==='1' : false;
     var coco = countryName(state.country);
-    var when = (lang==='ko')
-      ? (state.birthday + ' · ' + coco[1])
-      : (state.birthday + ' · ' + coco[2]);
+    var when = state.birthday
+      ? (state.birthday + ' · ' + ((lang==='ko') ? coco[1] : coco[2]))
+      : t('cbNoBirth');
     var html = '<span class="cb-rom">★</span><div class="eyebrow">'+esc(t('cbEb'))+'</div>';
     if (got){
       html += '<div class="cb-ttl">'+esc(it[lang])+'</div>'+
@@ -1201,6 +1236,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
     bar.innerHTML = html;
     var go = document.getElementById('cbGo');
     if (go) go.onclick = function(){
+      if (!birthValid()){ needBirthday(); toast(t('birthErr')); return; }
       state.mode = 'canon'; state.canonN = n;
       summon('canon');
     };
@@ -1833,14 +1869,17 @@ html:not([lang="en"]) .seo-en{display:none !important}
     if (sb) state.birthday = sb;
     if (sc) state.country = sc;
     document.getElementById('birthday').value = state.birthday;
+    setBirthHint(false);
 
     document.getElementById('btnKo').onclick = function(){ lang='ko'; applyLang(); };
     document.getElementById('btnEn').onclick = function(){ lang='en'; applyLang(); };
 
     document.getElementById('birthday').onchange = function(e){
-      state.birthday = e.target.value || state.birthday;
-      lss('birthday', state.birthday);
-      state.canonN = canonIndex();
+      var v = e.target.value || '';
+      state.birthday = v;
+      if (v) lss('birthday', v); else lsr('birthday');
+      state.canonN = birthValid() ? canonIndex() : null;
+      setBirthHint(false);
       renderCanonBar();
     };
     document.getElementById('countryBtn').onclick = function(e){ e.stopPropagation(); togglePanel(document.getElementById('countryPanel').classList.contains('hidden')); };
@@ -1851,10 +1890,11 @@ html:not([lang="en"]) .seo-en{display:none !important}
     });
 
     document.getElementById('summonBtn').onclick = function(){
-      var v = document.getElementById('birthday').value;
-      if (!v){ toast(lang==='ko'?'생년월일을 골라 주세요.':'Please pick a birthday.'); return; }
-      state.birthday = v; lss('birthday', v);
-      state.canonN = canonIndex();
+      var v = document.getElementById('birthday').value || '';
+      state.birthday = v;
+      if (!birthValid()){ needBirthday(); toast(t('birthErr')); return; }
+      lss('birthday', v); state.canonN = canonIndex();
+      setBirthHint(false);
       summon('canon');
     };
     document.getElementById('modalX').onclick = closeModal;
@@ -1880,8 +1920,8 @@ html:not([lang="en"]) .seo-en{display:none !important}
       a.querySelector('button').onclick = function(){ a.classList.toggle('open'); };
     });
 
-    // canonical marker for the book, if a birthday is known
-    state.canonN = canonIndex();
+    // canonical marker for the book, only once a birthday is actually known
+    state.canonN = birthValid() ? canonIndex() : null;
 
     applyLang();
     renderQuick();
