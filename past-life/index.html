@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0910">
-<meta name="description" content="생년월일과 국적을 넣으면 160점의 픽셀아트 전생 중 하나를 소환해 주는 작은 박물관. 서사시·하찮은·SSR 히든 전생을 모아 보세요. Enter your birthday and country to summon one of 160 past lives.">
-<meta property="og:title" content="전생 박물관 · Past Life Museum">
-<meta property="og:description" content="160점의 전생이 잠든 곳. 당신의 본캐 전생을 소환해 보세요.">
+<title>전생 테스트 · 전생 박물관 (Past Life Museum) — 생년월일로 160가지 전생</title>
+<meta name="description" content="생년월일과 국적을 넣으면 160점의 픽셀아트 전생 중 내 전생을 소환해 주는 무료 전생 테스트. 전생 알아보기, 평행우주 소환, 전생 도감 160점 수집까지 설치·로그인 없이 브라우저에서 바로. A free past life test & museum — 160 pixel-art past lives.">
+<meta name="keywords" content="전생 테스트,전생 알아보기,전생 체험,무료 전생 테스트,전생 박물관,심리테스트,past life test,past life museum,free past life generator">
+<meta property="og:title" content="전생 테스트 · 전생 박물관 (Past Life Museum) — 생년월일로 160가지 전생">
+<meta property="og:description" content="생년월일로 알아보는 내 전생. 160점의 픽셀아트 전생 중 내 본캐 전생을 소환해 보세요. 무료·설치 없음.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow">
-<title>전생 박물관</title>
 <style>
 :root{
   --ink:#0b0910; --ink2:#120e18; --velvet:#1b1322; --velvet2:#241a2e;
@@ -337,6 +338,22 @@ footer{margin-top:34px; padding-top:16px; border-top:1px solid rgba(201,162,39,.
 .copyfoot{margin:20px 0 6px; text-align:center; font-family:'Galmuri11',monospace; font-size:9px; letter-spacing:.1em; color:#6b6377}
 
 @media (min-width:820px){ .grid{grid-template-columns:repeat(8,1fr)} }
+
+/* ---------- 상시 노출 소개 · FAQ (검색 유입용) ---------- */
+.seofaq{margin:30px 0 0; padding:20px 0 4px; border-top:1px solid rgba(201,162,39,.24)}
+.seofaq h2{margin:0 0 9px; font-family:'Black Han Sans','Pretendard',sans-serif; font-weight:400; font-size:16.5px; letter-spacing:.01em; color:#f2e6cd}
+.seofaq h2:not(:first-child){margin-top:24px}
+.seofaq h3{margin:16px 0 3px; font-size:13px; font-weight:700; color:#e3d5b6}
+.seofaq p{margin:0 0 9px; font-size:13px; line-height:1.85; color:var(--dust)}
+.seofaq b{color:#e8dcc2; font-weight:700}
+.seofaq ul{margin:0 0 10px; padding-left:17px; font-size:13px; line-height:1.85; color:var(--dust)}
+.seofaq li::marker{color:rgba(201,162,39,.65)}
+.seofaq a{color:var(--brass-hi); text-decoration:underline; text-underline-offset:2px}
+html:not([lang="en"]) .seo-en{display:none !important}
+.seolinks{display:flex; flex-wrap:wrap; gap:5px 14px; margin:18px 0 2px; padding-top:14px; border-top:1px solid rgba(201,162,39,.16); font-size:11.5px; line-height:1.7}
+.seolinks .lbl{flex:0 0 100%; margin:0 0 1px; font-family:'Galmuri11',monospace; font-size:9px; letter-spacing:.12em; color:#8d8497}
+.seolinks a{color:var(--brass-hi); text-decoration:none; border-bottom:1px solid rgba(201,162,39,.35)}
+.seolinks a:active{color:#fff3cf}
 </style>
 <!-- ===== site-only head: AdSense + link preview (injected by build.py into the Pages build only) ===== -->
 <link rel="canonical" href="https://chanyang87.github.io/past-life/">
@@ -351,9 +368,10 @@ footer{margin-top:34px; padding-top:16px; border-top:1px solid rgba(201,162,39,.
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="전생 박물관 · Past Life Museum — 160점의 픽셀아트 전생">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="전생 박물관 · Past Life Museum">
-<meta name="twitter:description" content="160점의 픽셀아트 전생이 잠든 박물관. 생년월일로 내 본캐 전생을 소환해 보세요.">
+<meta name="twitter:title" content="전생 테스트 · 전생 박물관 (Past Life Museum) — 생년월일로 160가지 전생">
+<meta name="twitter:description" content="생년월일로 알아보는 내 전생. 160점의 픽셀아트 전생 중 내 본캐 전생을 소환해 보세요. 무료·설치 없음.">
 <meta name="twitter:image" content="https://chanyang87.github.io/past-life/og.jpg">
+<meta name="twitter:image:alt" content="전생 박물관 · Past Life Museum — 160점의 픽셀아트 전생">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525254978873378" crossorigin="anonymous"></script>
 <script type="application/ld+json">
@@ -361,15 +379,89 @@ footer{margin-top:34px; padding-top:16px; border-top:1px solid rgba(201,162,39,.
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "전생 박물관 (Past Life Museum)",
+  "alternateName": ["전생 테스트", "전생 알아보기", "Past Life Test", "Past Life Museum"],
   "url": "https://chanyang87.github.io/past-life/",
   "image": "https://chanyang87.github.io/past-life/og.jpg",
-  "genre": "전생 테스트 · 수집 게임",
+  "genre": ["전생 테스트", "심리테스트", "수집 게임"],
   "gamePlatform": "웹 브라우저",
   "applicationCategory": "Game",
   "operatingSystem": "웹 브라우저 (모바일·PC)",
   "inLanguage": ["ko", "en"],
-  "description": "생년월일과 국적을 넣으면 160점의 픽셀아트 전생 중 하나를 소환해 주는 작은 박물관. 평행우주 소환으로 전생을 모아 160점 도감을 완성합니다.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  "isAccessibleForFree": true,
+  "description": "생년월일과 국적을 넣으면 160점의 픽셀아트 전생 중 하나를 소환해 주는 무료 전생 테스트. 평행우주 소환으로 전생을 모아 160점 도감을 완성합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "찬양의 미니 웹게임 아케이드",
+    "url": "https://chanyang87.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "찬양의 미니 웹게임 아케이드", "item": "https://chanyang87.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "전생 박물관 · 전생 테스트", "item": "https://chanyang87.github.io/past-life/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전생 테스트는 어떻게 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "생년월일을 고르고 국적을 선택한 뒤 전생 소환하기 버튼을 누르면 바로 결과가 나옵니다. 한 번에 10초도 걸리지 않고, 결과 화면에서 다시 소환하거나 내 박물관으로 넘어갈 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정말 무료인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 전생 테스트와 평행우주 소환, 도감 수집까지 모두 무료입니다. 앱 설치나 회원가입, 결제가 없고 광고로만 운영됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 생일이면 같은 전생이 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "본캐 전생은 생년월일과 국적으로 정해지므로 같은 값이면 언제나 같은 전생이 나옵니다. 「다른 평행우주 소환」으로 만나는 전생은 매번 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전생은 모두 몇 가지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "픽셀아트 전생 160점입니다. 서사시 74점, 하찮은 77점, 전설 히든(SSR) 9점으로 나뉘고, 등급에 따라 액자 색과 연출이 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과를 저장하거나 친구에게 보낼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과 화면의 결과 카드 이미지 저장으로 1080×1680 소장 카드를 PNG로 저장할 수 있고, 결과 문구를 복사해 그대로 붙여넣을 수도 있습니다. 박물관 기록은 사용 중인 브라우저에만 저장됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생년월일 같은 개인정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 생년월일과 국적은 브라우저 안에서만 전생을 고르는 데 쓰이고 외부 서버로 보내지 않습니다. 로그인도 없고 이름·전화번호·이메일을 받지 않습니다."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -443,6 +535,64 @@ footer{margin-top:34px; padding-top:16px; border-top:1px solid rgba(201,162,39,.
       <span id="entryCount">내 박물관 0 / 160</span>
       <button class="chip" id="toBook" style="font-size:11.5px">평행우주 박물관 열기 →</button>
     </div>
+
+        <!-- 검색 유입용 상시 노출 소개 · FAQ (Pages 배포본에만 삽입) -->
+    <section class="seofaq" aria-labelledby="seoTitle">
+      <div class="seo-en">
+        <h2>What is the Past Life Museum?</h2>
+        <p>The Past Life Museum is a <b>free past life test</b> that turns your birthday and country into one of 160 pixel-art past lives, displayed in a glass case. Instead of horoscopes, it draws one life that has already ended and tells you its story, era, and a side effect it left on your present life. No install, no sign-up, no payment — it runs right in the browser.</p>
+        <p>The same birthday and country always summon the same Canon Past Life, while “Summon a parallel life” brings a different one each time. Every life you meet is exhibited in your Parallel Universe Museum, so you can complete the 160-item collection and save your result as a shareable card image.</p>
+
+        <h2>The 160 exhibits</h2>
+        <ul>
+          <li><b>74 epic lives</b> — great lives that took a page of history</li>
+          <li><b>77 trivial lives</b> — nameless lives, and funnier for it</li>
+          <li><b>9 legendary hidden (SSR)</b> — only at a very low chance</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <h3>How do I take the past life test?</h3>
+        <p>Pick your birthday, choose a country, and press <b>Summon</b>. The result appears instantly; you can summon again or open your museum from the result screen.</p>
+        <h3>Is it really free?</h3>
+        <p>Yes. The test, parallel summons, and the collection are all free, with no app install, sign-up, or payment. The site is supported by ads.</p>
+        <h3>Do I get the same past life with the same birthday?</h3>
+        <p>Your Canon Past Life is fixed by birthday and country, so it never changes. Lives from “Summon a parallel life” are different every time.</p>
+        <h3>How many past lives are there?</h3>
+        <p>160 pixel-art past lives: 74 epic, 77 trivial, and 9 legendary hidden (SSR) exhibits.</p>
+        <h3>Can I save or share my result?</h3>
+        <p>Yes — save a 1080×1680 PNG card from the result screen, or copy the result text. Your museum is kept only in this browser.</p>
+        <h3>Is my birthday sent to a server?</h3>
+        <p>No. Your birthday and country are used only in your browser to pick a past life, and nothing is uploaded. There is no login and no name, phone number, or email is collected.</p>
+      </div>
+      <div class="seo-ko">
+        <h2 id="seoTitle">전생 테스트 · 전생 박물관이란?</h2>
+        <p>전생 박물관은 생년월일과 국적만 넣으면 <b>내 전생</b> 한 점을 골라 유리장 안에 띄워 주는 <b>무료 전생 테스트</b>입니다. 사주나 점괘 대신, 이미 생을 마감한 160점의 픽셀아트 전생 중 하나를 뽑아 짧은 이야기와 시대, 현생 부작용으로 들려줍니다. 설치도, 회원가입도, 결제도 없이 브라우저에서 바로 전생 알아보기를 시작할 수 있습니다.</p>
+        <p>같은 생년월일과 국적을 넣으면 언제 다시 와도 같은 전생이 나오고, 「다른 평행우주 소환」은 누를 때마다 다른 전생을 데려옵니다. 만난 전생은 <b>내 평행우주 박물관</b>에 차곡차곡 전시되어 160점 도감을 채울 수 있습니다. 결과는 초상화와 등급 액자가 담긴 소장 카드 이미지로 저장하거나 그대로 공유할 수 있습니다.</p>
+
+        <h2>만날 수 있는 160점의 전생</h2>
+        <ul>
+          <li><b>서사시 74점</b> — 역사의 한 장면을 차지했던 위대한 삶</li>
+          <li><b>하찮은 77점</b> — 이름 없이 지나간, 그래서 더 웃긴 삶</li>
+          <li><b>전설 히든(SSR) 9점</b> — 아주 낮은 확률로만 만나는 히든 전생</li>
+        </ul>
+        <p>모든 전시품은 이미 생을 마감한, 지구 어딘가의 아주 사소하거나 아주 위대했던 삶입니다. 이 박물관의 유일한 목적은 웃음입니다.</p>
+
+        <h2>자주 묻는 질문</h2>
+        <h3>전생 테스트는 어떻게 보나요?</h3>
+        <p>생년월일을 고르고 국적을 선택한 뒤 <b>전생 소환하기</b> 버튼을 누르면 바로 결과가 나옵니다. 한 번에 10초도 걸리지 않고, 결과 화면에서 다시 소환하거나 내 박물관으로 넘어갈 수 있습니다.</p>
+        <h3>정말 무료인가요?</h3>
+        <p>네. 전생 테스트와 평행우주 소환, 도감 수집까지 모두 무료입니다. 앱 설치나 회원가입, 결제가 없고 광고로만 운영됩니다.</p>
+        <h3>같은 생일이면 같은 전생이 나오나요?</h3>
+        <p>본캐 전생은 생년월일과 국적으로 정해지므로 같은 값이면 언제나 같은 전생이 나옵니다. 「다른 평행우주 소환」으로 만나는 전생은 매번 달라집니다.</p>
+        <h3>전생은 모두 몇 가지인가요?</h3>
+        <p>픽셀아트 전생 160점입니다. 서사시 74점, 하찮은 77점, 전설 히든(SSR) 9점으로 나뉘고, 등급에 따라 액자 색과 연출이 달라집니다.</p>
+        <h3>결과를 저장하거나 친구에게 보낼 수 있나요?</h3>
+        <p>결과 화면의 <b>결과 카드 이미지 저장</b>으로 1080×1680 소장 카드를 PNG로 저장할 수 있고, 결과 문구를 복사해 그대로 붙여넣을 수도 있습니다. 박물관 기록은 사용 중인 브라우저에만 저장됩니다.</p>
+        <h3>생년월일 같은 개인정보가 서버로 전송되나요?</h3>
+        <p>아니요. 생년월일과 국적은 브라우저 안에서만 전생을 고르는 데 쓰이고 외부 서버로 보내지 않습니다. 로그인도 없고 이름·전화번호·이메일을 받지 않습니다.</p>
+      </div>
+
+    </section>
   </section>
 
   <!-- RESULT -->
@@ -524,6 +674,12 @@ footer{margin-top:34px; padding-top:16px; border-top:1px solid rgba(201,162,39,.
       <div class="body" id="bPriv"></div>
     </div>
     <div class="adslot" id="adslot"><!-- AdSense: 광고 슬롯을 이 자리에 넣으세요. --></div>
+        <nav class="seolinks" aria-label="다른 게임">
+      <p class="lbl">함께 해 보면 좋은 게임</p>
+      <a href="https://chanyang87.github.io/">찬양의 미니 웹게임 아케이드 홈</a>
+      <a href="https://chanyang87.github.io/rhythm-drum/">쿵짝 리듬 북치기 — 무료 2버튼 리듬 게임</a>
+      <a href="https://chanyang87.github.io/stop-on-time/">딱! 그 시간 — 시계를 멈추는 타이밍 게임</a>
+    </nav>
     <div class="copyfoot" id="copyfoot">© 전생 박물관 · PAST LIFE MUSEUM · 160 EXHIBITS</div>
   </footer>
 </div>
@@ -744,7 +900,7 @@ footer{margin-top:34px; padding-top:16px; border-top:1px solid rgba(201,162,39,.
     document.documentElement.lang = lang;
     document.getElementById('appTitle').textContent = t('appTitle');
     document.getElementById('appSub').textContent = t('sub');
-    document.querySelector('title').textContent = t('appTitle');
+    document.querySelector('title').textContent = '전생 테스트 · 전생 박물관 (Past Life Museum) — 생년월일로 160가지 전생';
     document.getElementById('heroTitle').innerHTML = t('heroT');
     document.getElementById('heroSub').textContent = t('heroS');
     document.getElementById('labBirth').textContent = t('birth');
