@@ -1503,13 +1503,15 @@ html:not([lang="en"]) .seo-en{display:none !important}
     if (/^[A-Z]{2,}/.test(w)) return /^[AEFHILMNORSX]/.test(w) ? 'an' : 'a';  // SSR -> an SSR
     return /^[aeiou]/i.test(w) ? 'an' : 'a';
   }
+  function capFirst(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function chemVerdict(A, B, c){
     var L = T[lang].chem;
     if (c.same) return [fmt(L.same[0], {n:A.n}), L.same[1]];
     var o = {a:L.rw[rarityOf(A.n)], b:L.rw[rarityOf(B.n)]};
     o.aa = artWord(o.a); o.bb = artWord(o.b);
-    return [fmt(L.v1[c.tier][c.h % L.v1[c.tier].length], o),
-            fmt(L.v2[c.bucket][(c.h >>> 4) % L.v2[c.bucket].length], o)];
+    var v = [fmt(L.v1[c.tier][c.h % L.v1[c.tier].length], o),
+             fmt(L.v2[c.bucket][(c.h >>> 4) % L.v2[c.bucket].length], o)];
+    return (lang === 'en') ? [capFirst(v[0]), capFirst(v[1])] : v;
   }
   function chemMeta(A, B, c){
     var L = T[lang].chem;
