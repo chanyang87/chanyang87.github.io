@@ -78,6 +78,8 @@ header{display:flex; align-items:center; justify-content:space-between; gap:10px
   transition:transform .08s ease, box-shadow .08s ease;
 }
 .btn:active{transform:translateY(3px); box-shadow:0 1px 0 #5d4710, 0 6px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn .sub{display:block; margin-top:4px; font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif;
+  font-size:11.5px; font-weight:600; letter-spacing:0; opacity:.8}
 .btn.ghost{color:var(--paper); border:1px solid rgba(201,162,39,.5);
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
   box-shadow:0 3px 0 rgba(0,0,0,.5), inset 0 0 20px rgba(201,162,39,.08); font-size:14px; padding:12px 14px}
@@ -224,19 +226,96 @@ html[lang="en"] .summonbox .word{font-family:'Bodoni Moda',Georgia,serif; letter
 .title{font-family:'Black Han Sans','Pretendard',sans-serif; font-weight:400; font-size:clamp(20px,5.8vw,26px);
   line-height:1.25; margin:8px 2px 4px; text-shadow:0 2px 0 rgba(0,0,0,.6)}
 .era{font-family:'Galmuri11',monospace; font-size:10.5px; color:var(--brass-hi); letter-spacing:.04em}
-.story{margin:14px 2px 0; font-size:14.5px; line-height:1.78; color:#efe4cf}
+/* 이야기 카드: 제목 다음에 바로 읽히도록 별도 표면 + 큰 본문 (모바일 390px 기준 16.5px / 1.7) */
+.storycard{margin:14px 0 0; padding:14px 15px 16px; border-radius:12px;
+  background:linear-gradient(180deg,#211a2b,#181120);
+  border:1px solid rgba(201,162,39,.3);
+  box-shadow:0 10px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05)}
+.storycard .storylab{display:flex; align-items:center; gap:9px; margin:0 0 9px}
+.storycard .storylab::after{content:""; flex:1; height:1px;
+  background:linear-gradient(90deg,rgba(201,162,39,.5),transparent)}
+.story{margin:0; font-size:16.5px; line-height:1.7; color:#f7efe0; letter-spacing:.005em; word-break:keep-all}
 .story b{color:#fff3d4; font-weight:600}
-.sidebox{position:relative; margin:16px 0 0; padding:13px 14px 14px 44px; border-radius:10px;
-  background:linear-gradient(180deg,rgba(141,43,43,.28),rgba(141,43,43,.12));
-  border:1px dashed rgba(214,120,120,.55)}
-.sidebox .lab{font-family:'Galmuri11',monospace; font-size:9.5px; letter-spacing:.14em; color:#f0b7b7; display:block; margin-bottom:5px}
-.sidebox .txt{font-size:14px; line-height:1.6}
-.sidebox .seal{position:absolute; left:11px; top:12px; width:24px; height:24px; display:grid; place-items:center;
+.sidebox{position:relative; margin:12px 0 0; padding:15px 15px 16px 46px; border-radius:12px;
+  background:linear-gradient(180deg,#241318,#1a0f14);
+  border:1px solid rgba(214,120,120,.5); box-shadow:0 10px 26px rgba(0,0,0,.38)}
+.sidebox .lab{font-family:'Galmuri11',monospace; font-size:10px; letter-spacing:.14em; color:#ffc2c2; display:block; margin-bottom:6px}
+.sidebox .txt{font-size:15px; line-height:1.65; color:#fff8ec}
+.sidebox .seal{position:absolute; left:12px; top:14px; width:24px; height:24px; display:grid; place-items:center;
   border-radius:50%; background:#8d2b2b; border:1px solid #d67878; font-size:11px}
+@media (max-width:359px){ .story{font-size:16px} .sidebox .txt{font-size:14.5px} }
 .countline{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:16px 2px 0; font-size:12px; color:var(--dust)}
 .actions{display:grid; gap:8px; margin-top:16px}
 .actions .row{gap:8px}
 @media (max-width:360px){ .actions .row{flex-direction:column} }
+/* 결과 카드 바로 아래 주 동작 */
+.ctabig{margin-top:12px}
+.ctabig .btn{font-size:16.5px; padding:15px 14px}
+@media (min-width:820px){ .ctabig{margin-top:14px} }
+
+/* ---------- compatibility (전생 궁합) ---------- */
+.cpintro{margin:12px 0 0; font-size:13px; line-height:1.65; color:var(--paper-dim)}
+.cpform{display:grid; gap:10px; margin-top:14px}
+.cpblock{padding:13px 14px 15px; border-radius:12px;
+  background:linear-gradient(180deg,#1e1728,#161020); border:1px solid rgba(201,162,39,.3)}
+.cpblock.fixed{border-color:rgba(201,162,39,.5); background:linear-gradient(180deg,rgba(201,162,39,.14),rgba(90,66,20,.06) 70%,rgba(22,16,32,.9))}
+.cpblock .who{display:flex; align-items:center; gap:8px; margin:0 0 11px}
+.cpbadge{width:22px; height:22px; flex:none; border-radius:50%; display:grid; place-items:center;
+  font-family:'Galmuri11',monospace; font-size:11px; color:#1b1204; background:linear-gradient(180deg,#e8c76a,#b8912f)}
+.cpblock .who b{font-size:13.5px; color:#fff3d4; font-weight:700; line-height:1.3; min-width:0}
+.cpblock .who .tag{margin-left:auto; flex:none; font-family:'Galmuri11',monospace; font-size:9px; letter-spacing:.1em;
+  color:var(--brass-hi); opacity:.85}
+.cpminiprev{display:flex; gap:11px; align-items:center}
+.cpminiprev .frame{flex:none; width:74px; padding:5px; border-radius:5px}
+.cpminiprev .frame .inner{box-shadow:inset 0 0 0 1px #2a1f34}
+.cpminiprev .frame .corner{width:9px; height:9px; border-width:1.5px}
+.cpminiprev .meta{min-width:0}
+.cpminiprev .meta .ttl{font-family:'Black Han Sans','Pretendard',sans-serif; font-size:15px; line-height:1.3; color:#fff3d4}
+html[lang="en"] .cpminiprev .meta .ttl{font-family:'Bodoni Moda',Georgia,serif; font-weight:400}
+.cpminiprev .meta .era{margin-top:4px; font-family:'Galmuri11',monospace; font-size:10px; color:var(--brass-hi); line-height:1.45}
+.cpfield{margin-top:10px}
+.cpfield:first-child{margin-top:0}
+.cpfield>label{display:block; margin-bottom:6px; font-family:'Galmuri11',monospace; font-size:9.5px;
+  letter-spacing:.14em; color:var(--brass-hi); opacity:.92}
+.cpfield input[type=date],select.cpsel{font-family:'Galmuri11',monospace}
+select.cpsel{width:100%; padding:12px 13px; border-radius:9px; font-size:13.5px; color:var(--paper);
+  background:#0d0a13; border:1px solid rgba(201,162,39,.4); box-shadow:inset 0 2px 8px rgba(0,0,0,.6);
+  color-scheme:dark; appearance:none; background-image:linear-gradient(45deg,transparent 50%,rgba(231,198,109,.8) 50%),linear-gradient(135deg,rgba(231,198,109,.8) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 55%, calc(100% - 12px) 55%; background-size:5px 5px, 5px 5px; background-repeat:no-repeat}
+select.cpsel:focus{outline:2px solid rgba(231,198,109,.55); outline-offset:1px}
+#cpGo{margin-top:12px}
+.duo{display:grid; grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr); gap:5px; align-items:center; margin-top:18px}
+.duo-card{min-width:0}
+.duo-card .frame{padding:6px; border-radius:5px; box-shadow:0 10px 24px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.18)}
+.duo-card .frame .corner{width:9px; height:9px; border-width:1.5px}
+.duo-card .ttl{margin-top:8px; font-family:'Black Han Sans','Pretendard',sans-serif; font-size:13px; line-height:1.32;
+  color:#fff3d4; text-align:center; word-break:keep-all}
+html[lang="en"] .duo-card .ttl{font-family:'Bodoni Moda',Georgia,serif; font-weight:400; font-size:14px}
+.duo-card .era{margin-top:4px; text-align:center; font-family:'Galmuri11',monospace; font-size:9px; line-height:1.45; color:var(--brass-hi)}
+.duo-mid{text-align:center; font-size:17px; line-height:1; filter:drop-shadow(0 0 8px rgba(255,150,190,.5))}
+.cpscore{margin-top:16px; padding:15px 12px 16px; border-radius:13px; text-align:center;
+  background:radial-gradient(80% 120% at 50% 0%, rgba(201,162,39,.2), transparent 72%), #161020;
+  border:1px solid rgba(201,162,39,.36); box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.cpscore .lb{font-family:'Galmuri11',monospace; font-size:9.5px; letter-spacing:.14em; color:var(--brass-hi); opacity:.92}
+.cpscore .n{display:block; margin-top:6px; font-family:'Press Start 2P',monospace; font-size:27px; line-height:1.1;
+  color:#ffe9b0; text-shadow:0 0 20px rgba(255,206,84,.5)}
+.cpscore .t{margin-top:9px; font-family:'Black Han Sans','Pretendard',sans-serif; font-size:16px; color:#fff3d4}
+html[lang="en"] .cpscore .t{font-family:'Bodoni Moda',Georgia,serif; font-weight:400; font-size:17px}
+.cpscore .bar{margin:11px auto 0; max-width:230px; height:8px; border-radius:99px; overflow:hidden;
+  background:rgba(255,255,255,.09); border:1px solid rgba(201,162,39,.28)}
+.cpscore .bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#8f6d18,#e7c66d 60%,#ffe9b0); transition:width .6s ease}
+.cpmeta{margin:9px 0 0; text-align:center; font-family:'Galmuri11',monospace; font-size:9.5px; letter-spacing:.06em; color:var(--dust)}
+.verdict{margin:12px 0 0; padding:15px 16px; border-radius:12px; background:#1b1424;
+  border:1px solid rgba(201,162,39,.24); font-size:15.5px; line-height:1.7; color:#f7efe0; word-break:keep-all}
+.verdict p{margin:0}
+.verdict p+p{margin-top:9px; color:#efe2c6}
+.cpacts{display:grid; gap:8px; margin-top:14px}
+.cpacts .row{display:flex; gap:8px}
+@media (max-width:359px){
+  .duo{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}
+  .duo-card .ttl{font-size:12px} .verdict{font-size:15px} .cpscore .n{font-size:24px}
+  .cpacts .row{flex-direction:column}
+}
 
 /* ---------- encyclopedia ---------- */
 .bookhead{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:16px 0 0}
@@ -437,7 +516,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
       "name": "같은 생일이면 같은 전생이 나오나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "본캐 전생은 생년월일과 국적으로 정해지므로 같은 값이면 언제나 같은 전생이 나옵니다. 「다른 평행우주 소환」으로 만나는 전생은 매번 달라집니다."
+        "text": "본캐 전생은 생년월일과 국적으로 정해지므로 같은 값이면 언제나 같은 전생이 나옵니다. 「다른 전생 또 뽑아보기」로 만나는 전생은 매번 달라집니다."
       }
     },
     {
@@ -530,10 +609,20 @@ html:not([lang="en"]) .seo-en{display:none !important}
         <span class="n">2</span>
         <div>
           <b id="smT2">내 평행우주 박물관 · YOUR PARALLEL UNIVERSE MUSEUM</b>
-          <span id="smB2">「다른 평행우주 소환」으로 만난 160점의 전생이 이 브라우저에 자동으로 전시됩니다. 같은 기기로 다시 들어오면 이어집니다.</span>
+          <span id="smB2">「다른 전생 또 뽑아보기 🎲」로 만난 160점의 전생이 이 브라우저에 자동으로 전시됩니다. 같은 기기로 다시 들어오면 이어집니다.</span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <div>
+          <b id="smT3">전생 궁합 · PAST LIFE CHEMISTRY</b>
+          <span id="smB3">친구·연인의 생년월일을 넣으면 두 전생의 궁합 지수와 한 줄 평이 나옵니다.</span>
         </div>
       </div>
     </div>
+
+    <button class="btn ghost" id="entryCompatBtn" style="margin-top:12px">전생 궁합 보기 💞</button>
+    <p class="note" id="entryCompatNote">두 사람의 생년월일로 보는 전생 궁합 · 친구에게 보내 보세요.</p>
 
     <div class="countline" style="margin-top:18px">
       <span id="entryCount">내 박물관 0 / 160</span>
@@ -545,7 +634,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
       <div class="seo-en">
         <h2>What is the Past Life Museum?</h2>
         <p>The Past Life Museum is a <b>free past life test</b> that turns your birthday and country into one of 160 pixel-art past lives, displayed in a glass case. Instead of horoscopes, it draws one life that has already ended and tells you its story, era, and a side effect it left on your present life. No install, no sign-up, no payment — it runs right in the browser.</p>
-        <p>The same birthday and country always summon the same Canon Past Life, while “Summon a parallel life” brings a different one each time. Every life you meet is exhibited in your Parallel Universe Museum, so you can complete the 160-item collection and save your result as a shareable card image.</p>
+        <p>The same birthday and country always summon the same Canon Past Life, while “Draw Another Past Life” brings a different one each time. Every life you meet is exhibited in your Parallel Universe Museum, so you can complete the 160-item collection and save your result as a shareable card image.</p>
 
         <h2>The 160 exhibits</h2>
         <ul>
@@ -560,7 +649,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
         <h3>Is it really free?</h3>
         <p>Yes. The test, parallel summons, and the collection are all free, with no app install, sign-up, or payment. The site is supported by ads.</p>
         <h3>Do I get the same past life with the same birthday?</h3>
-        <p>Your Canon Past Life is fixed by birthday and country, so it never changes. Lives from “Summon a parallel life” are different every time.</p>
+        <p>Your Canon Past Life is fixed by birthday and country, so it never changes. Lives from “Draw Another Past Life” are different every time.</p>
         <h3>How many past lives are there?</h3>
         <p>160 pixel-art past lives: 74 epic, 77 trivial, and 9 legendary hidden (SSR) exhibits.</p>
         <h3>Can I save or share my result?</h3>
@@ -571,7 +660,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
       <div class="seo-ko">
         <h2 id="seoTitle">전생 테스트 · 전생 박물관이란?</h2>
         <p>전생 박물관은 생년월일과 국적만 넣으면 <b>내 전생</b> 한 점을 골라 유리장 안에 띄워 주는 <b>무료 전생 테스트</b>입니다. 사주나 점괘 대신, 이미 생을 마감한 160점의 픽셀아트 전생 중 하나를 뽑아 짧은 이야기와 시대, 현생 부작용으로 들려줍니다. 설치도, 회원가입도, 결제도 없이 브라우저에서 바로 전생 알아보기를 시작할 수 있습니다.</p>
-        <p>같은 생년월일과 국적을 넣으면 언제 다시 와도 같은 전생이 나오고, 「다른 평행우주 소환」은 누를 때마다 다른 전생을 데려옵니다. 만난 전생은 <b>내 평행우주 박물관</b>에 차곡차곡 전시되어 160점 도감을 채울 수 있습니다. 결과는 초상화와 등급 액자가 담긴 소장 카드 이미지로 저장하거나 그대로 공유할 수 있습니다.</p>
+        <p>같은 생년월일과 국적을 넣으면 언제 다시 와도 같은 전생이 나오고, 「다른 전생 또 뽑아보기」는 누를 때마다 다른 전생을 데려옵니다. 만난 전생은 <b>내 평행우주 박물관</b>에 차곡차곡 전시되어 160점 도감을 채울 수 있습니다. 결과는 초상화와 등급 액자가 담긴 소장 카드 이미지로 저장하거나 그대로 공유할 수 있습니다.</p>
 
         <h2>만날 수 있는 160점의 전생</h2>
         <ul>
@@ -587,7 +676,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
         <h3>정말 무료인가요?</h3>
         <p>네. 전생 테스트와 평행우주 소환, 도감 수집까지 모두 무료입니다. 앱 설치나 회원가입, 결제가 없고 광고로만 운영됩니다.</p>
         <h3>같은 생일이면 같은 전생이 나오나요?</h3>
-        <p>본캐 전생은 생년월일과 국적으로 정해지므로 같은 값이면 언제나 같은 전생이 나옵니다. 「다른 평행우주 소환」으로 만나는 전생은 매번 달라집니다.</p>
+        <p>본캐 전생은 생년월일과 국적으로 정해지므로 같은 값이면 언제나 같은 전생이 나옵니다. 「다른 전생 또 뽑아보기」로 만나는 전생은 매번 달라집니다.</p>
         <h3>전생은 모두 몇 가지인가요?</h3>
         <p>픽셀아트 전생 160점입니다. 서사시 74점, 하찮은 77점, 전설 히든(SSR) 9점으로 나뉘고, 등급에 따라 액자 색과 연출이 달라집니다.</p>
         <h3>결과를 저장하거나 친구에게 보낼 수 있나요?</h3>
@@ -617,30 +706,58 @@ html:not([lang="en"]) .seo-en{display:none !important}
           <div class="title" id="itemTitle"></div>
           <div class="era" id="itemEra"></div>
         </div>
+        <div class="ctabig">
+          <button class="btn" id="againBtn"><span id="againLbl">다른 전생 또 뽑아보기 🎲</span><span class="sub" id="againSub">도감 0 / 160</span></button>
+        </div>
       </div>
 
       <div class="rightcol">
-        <p class="story" id="itemStory"></p>
+        <div class="storycard">
+          <div class="storylab"><span class="caps" id="storyLab">이 전생의 이야기</span></div>
+          <p class="story" id="itemStory"></p>
+        </div>
         <div class="sidebox">
           <span class="seal">⚠</span>
           <span class="lab" id="sideLab">현생 부작용</span>
           <div class="txt" id="itemSide"></div>
         </div>
         <div class="countline">
-          <span id="collectedLine">내 박물관 0 / 160</span>
+          <span id="collectedLine">내 전생 도감 0 / 160</span>
           <span id="canonTag"></span>
         </div>
         <div class="actions">
-          <button class="btn" id="cardBtn">결과 카드 이미지 저장 · 공유</button>
           <div class="row">
-            <button class="btn ghost" id="againBtn">다른 평행우주 소환</button>
-            <button class="btn ghost" id="bookBtn">평행우주 박물관</button>
+            <button class="btn ghost" id="cardBtn">결과 카드 이미지 저장 · 공유</button>
+          </div>
+          <div class="row">
+            <button class="btn ghost" id="compatBtn">전생 궁합 보기 💞</button>
+            <button class="btn ghost" id="bookBtn">전생 도감 보기</button>
           </div>
           <div class="row">
             <button class="btn ghost" id="copyBtn">결과 문구 복사</button>
             <button class="btn ghost" id="backBtn">처음으로</button>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPATIBILITY -->
+  <section class="screen" id="screenCompat">
+    <div class="bookhead">
+      <div style="min-width:0">
+        <div class="eyebrow" id="cpEyebrow" style="margin-bottom:5px">PAST LIFE CHEMISTRY</div>
+        <h2 id="cpTitle">전생 궁합 보기</h2>
+      </div>
+      <div class="num" style="font-size:22px">💞</div>
+    </div>
+    <p class="cpintro" id="cpIntro">두 사람의 전생이 몇 점짜리 인연인지 봅니다.</p>
+    <div class="cpform" id="cpForm"></div>
+    <div id="cpOut"></div>
+    <div class="cpacts">
+      <div class="row">
+        <button class="btn ghost" id="cpAgain">다른 상대와 해보기</button>
+        <button class="btn ghost" id="cpBack">처음으로</button>
       </div>
     </div>
   </section>
@@ -746,19 +863,23 @@ html:not([lang="en"]) .seo-en{display:none !important}
       smT1:'내 본캐 전생 · YOUR CANON PAST LIFE',
       smB1:'생년월일 + 국적이 정하는 단 한 점. 같은 값이면 언제나 같은 전생이 돌아옵니다.',
       smT2:'내 평행우주 박물관 · YOUR PARALLEL UNIVERSE MUSEUM',
-      smB2:'「다른 평행우주 소환」으로 만나는 160점의 전생이 이 브라우저에 자동으로 전시됩니다. 같은 기기로 다시 들어오면 이어집니다.',
-      entryCount:'내 박물관 {a} / {b}', openBook:'평행우주 박물관 열기 →',
+      smB2:'「다른 전생 또 뽑아보기 🎲」로 만나는 160점의 전생이 이 브라우저에 자동으로 전시됩니다. 같은 기기로 다시 들어오면 이어집니다.',
+      smT3:'전생 궁합 · PAST LIFE CHEMISTRY',
+      smB3:'친구·연인의 생년월일을 넣으면 두 전생의 궁합 지수와 두 줄 평이 나옵니다.',
+      compat:'전생 궁합 보기 💞', compatNote:'두 사람의 생년월일로 보는 전생 궁합 · 친구에게 보내 보세요.',
+      storyLab:'이 전생의 이야기',
+      entryCount:'내 전생 도감 {a} / {b}', openBook:'전생 도감 열기 →',
       summing:'전생을 소환하는 중',
       grade:{0:'하찮은 전생',1:'역사적 서사시',2:'SSR 전설 히든'},
       canon:'★ 내 본캐 전생', par:'평행우주 박물관',
-      side:'현생 부작용', again:'다른 평행우주 소환', copy:'결과 문구 복사', book:'평행우주 박물관', back:'처음으로',
-      countLine:'내 박물관 {a} / {b}', copied:'문구를 복사했습니다.', copyHint:'카드를 길게 눌러 저장하거나, 아래 문구를 복사해 친구에게 붙여넣으세요.', locked:'아직 발굴되지 않은 전생입니다.',
-      newItem:'새로운 전생이 내 박물관에 전시되었습니다!',
-      bookT:'내 평행우주 박물관', bookEb:'PARALLEL UNIVERSE MUSEUM', all:'전체', ssr:'SSR', epic:'서사시', trivial:'하찮은', missing:'미발굴',
+      side:'현생 부작용', again:'다른 전생 또 뽑아보기 🎲', againSub:'도감 {a} / {b} · 아직 {c}점 남음', copy:'결과 문구 복사', book:'전생 도감 보기', back:'처음으로',
+      countLine:'내 전생 도감 {a} / {b}', copied:'문구를 복사했습니다.', copyHint:'카드를 길게 눌러 저장하거나, 아래 문구를 복사해 친구에게 붙여넣으세요.', locked:'아직 발굴되지 않은 전생입니다.',
+      newItem:'새로운 전생이 내 전생 도감에 전시되었습니다!',
+      bookT:'내 평행우주 박물관', bookEb:'내 전생 도감 · PARALLEL UNIVERSE MUSEUM', all:'전체', ssr:'SSR', epic:'서사시', trivial:'하찮은', missing:'미발굴',
       hAbout:'소개 · About', hHow:'플레이 방법 · How to Play', hPriv:'개인정보처리방침 · Privacy',
       bookHint:'본캐 전생 1점 + 평행우주에서 만난 전생들 · 만나는 즉시 이 브라우저에 자동 전시 · 회색 칸은 미발굴',
-      about:'전생 박물관은 160점의 픽셀아트 전생을 모은 작은 가상 박물관입니다. 생년월일과 국적으로 정해지는 「내 본캐 전생」 한 점, 그리고 「다른 평행우주 소환」으로 만나는 평행우주 전생들이 모두 「내 평행우주 박물관」에 전시됩니다. 서사시 74점, 하찮은 77점, 그리고 아주 낮은 확률로만 만나는 전설 히든 9점. 모든 전시품은 이미 생을 마감한, 지구 어딘가의 아주 사소하거나 아주 위대했던 삶입니다. 이 박물관의 유일한 목적은 웃음입니다.',
-      how:'1. 생년월일과 국적을 고르고 <b>전생 소환하기</b>를 누릅니다. 이것이 나의 <b>본캐 전생</b> — 같은 입력이면 언제나 같은 전생이 나옵니다.<br>2. 결과 화면에서 <b>다른 평행우주 소환</b>을 누르면 다른 시대·시간선의 전생이 <b>내 평행우주 박물관</b>에 하나씩 전시됩니다.<br>3. 전시는 이 브라우저에 자동 저장돼, 같은 기기로 다시 들어오면 160점 수집이 그대로 이어집니다.<br>4. <b>결과 카드 이미지 저장 · 공유</b>로 카드를 PNG로 저장하거나 친구에게 보낼 수 있고, <b>결과 문구 복사</b>로 글만 보낼 수도 있습니다.',
+      about:'전생 박물관은 160점의 픽셀아트 전생을 모은 작은 가상 박물관입니다. 생년월일과 국적으로 정해지는 「내 본캐 전생」 한 점, 그리고 「다른 전생 또 뽑아보기」로 만나는 평행우주 전생들이 모두 「내 전생 도감」에 전시됩니다. 서사시 74점, 하찮은 77점, 그리고 아주 낮은 확률로만 만나는 전설 히든 9점. 모든 전시품은 이미 생을 마감한, 지구 어딘가의 아주 사소하거나 아주 위대했던 삶입니다. 결과 화면의 「전생 궁합 보기 💞」에서는 두 사람의 전생이 몇 점짜리 인연인지도 볼 수 있습니다. 이 박물관의 유일한 목적은 웃음입니다.',
+      how:'1. 생년월일과 국적을 고르고 <b>전생 소환하기</b>를 누릅니다. 이것이 나의 <b>본캐 전생</b> — 같은 입력이면 언제나 같은 전생이 나옵니다.<br>2. 결과 화면에서 <b>다른 전생 또 뽑아보기 🎲</b>를 누르면 다른 시대·시간선의 전생이 <b>내 전생 도감</b>에 하나씩 전시됩니다. 버튼 아래에 지금까지 모은 도감 수가 함께 보입니다.<br>3. 전시는 이 브라우저에 자동 저장돼, 같은 기기로 다시 들어오면 160점 수집이 그대로 이어집니다.<br>4. <b>결과 카드 이미지 저장 · 공유</b>로 카드를 PNG로 저장하거나 친구에게 보낼 수 있고, <b>결과 문구 복사</b>로 글만 보낼 수도 있습니다.<br>5. <b>전생 궁합 보기 💞</b>로 친구·연인의 생년월일을 넣으면 두 전생의 궁합 지수와 두 줄 평이 나옵니다. 같은 두 사람이면 언제나 같은 점수입니다.',
       priv:'이 페이지는 서버로 아무것도 보내지 않습니다. 생년월일과 국적, 박물관 기록은 오직 이 기기의 브라우저 저장소(localStorage)에만 남고, 지우고 싶으면 브라우저의 사이트 데이터를 삭제하면 됩니다. 광고가 표시되는 경우 광고 사업자의 쿠키가 사용될 수 있으며, 이는 각 사업자의 정책을 따릅니다. 문의: 사이트 운영자.',
       footer:'© 전생 박물관 · PAST LIFE MUSEUM · 160 EXHIBITS',
       placed:'{y}', bc:'기원전 {y}년', ad:'{y}년',
@@ -773,7 +894,44 @@ html:not([lang="en"]) .seo-en{display:none !important}
       savePng:'이미지 저장 (PNG)', shareBtn:'공유하기', shareTextHead:'공유 문구', copyText:'문구 복사',
       cardFail:'카드 이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.',
       shareFail:'이 브라우저에서는 바로 공유할 수 없습니다. 위 이미지를 길게 눌러 저장해 주세요.',
-      close:'닫기', cardFoot:'내 평행우주 박물관'
+      close:'닫기', cardFoot:'내 평행우주 박물관',
+      chem:{
+        eyebrow:'PAST LIFE CHEMISTRY', title:'전생 궁합 보기',
+        intro:'두 사람의 생년월일과 국적을 넣으면 두 전생의 궁합 지수가 나옵니다. 같은 두 사람이면 언제나 같은 점수입니다.',
+        aLab:'A · 내 전생', bLab:'B · 상대의 전생', aTag:'내 전생', bTag:'상대 전생',
+        birth:'생년월일', bBirth:'상대 생년월일', country:'국적', hint:'연도-월-일 순서로 (예: 1990-01-01)',
+        go:'궁합 보기 💞', needA:'A의 생년월일을 입력해 주세요.', needB:'B의 생년월일을 입력해 주세요.',
+        again:'다른 상대와 해보기',
+        scoreLab:'전생 궁합 지수', gap:'시대 차이 {n}년', gapUnknown:'시대 차이 알 수 없음',
+        tier:['글쎄 인연','애매한 인연','무난한 인연','찰떡 인연','운명급 인연'],
+        rw:['하찮은','서사시','SSR'],
+        v1:[
+          ['‘{a}’ 전생과 ‘{b}’ 전생, 전생끼리도 서로의 소식을 검색하지 않았을 조합입니다.',
+           '‘{a}’ × ‘{b}’, 만나면 서로 다른 시대 이야기만 하다 헤어질 사이입니다.'],
+          ['‘{a}’ 전생과 ‘{b}’ 전생, 친해지려면 공통 화제를 하나쯤 만들어야 합니다.',
+           '‘{a}’ × ‘{b}’, 어색하지만 싫지는 않은 사이입니다.'],
+          ['‘{a}’ 전생과 ‘{b}’ 전생, 무난하게 오래 갈 조합입니다. 서로의 취미만 존중해 주세요.',
+           '‘{a}’ × ‘{b}’, 한 번쯤 같은 식탁에 앉았을 인연입니다.'],
+          ['‘{a}’ 전생과 ‘{b}’ 전생, 서로의 허물을 웃어넘길 수 있는 사이입니다.',
+           '‘{a}’ × ‘{b}’, 취향이 겹치는 부분이 꽤 많습니다.'],
+          ['‘{a}’ 전생과 ‘{b}’ 전생, 이 정도면 박물관이 두 사람을 한 전시실에 넣어야 합니다.',
+           '‘{a}’ × ‘{b}’, 우연이라고 하기엔 너무 잘 맞습니다.']
+        ],
+        v2:[
+          ['같은 시대를 살았으니, 시장에서 어깨가 스쳤을지도 모릅니다.',
+           '같은 시대라 어쩌면 같은 축제에서 마주쳤을 인연입니다.'],
+          ['한두 세기 사이, 쓰던 물건만 다를 뿐 걱정은 비슷했습니다.',
+           '몇 세기 차이지만 사는 방식은 의외로 닮아 있습니다.'],
+          ['시대가 꽤 벌어졌지만, 그만큼 할 이야기도 많습니다.',
+           '천 년을 넘나드는 만남, 서로의 말에는 통역이 필요할 정도입니다.'],
+          ['거의 다른 세계입니다. 서로의 하루를 설명하다 밤이 새겠습니다.',
+           '천 년을 훌쩍 넘는 거리, 그래서 더 신기한 인연입니다.'],
+          ['시간의 강을 통째로 건너온 만남입니다. 박물관이 중매를 한 셈입니다.',
+           '고대와 현대가 만났습니다. 대화는 짧아도 여운은 깁니다.']
+        ],
+        same:['두 사람의 전생이 같은 전시품 No.{n}입니다. 이 정도면 궁합이 아니라 동일인입니다.','혹시 같은 사람 아닙니까?'],
+        copy:'궁합 문구 복사', copied:'궁합 문구를 복사했습니다.'
+      }
     },
     en:{
       appTitle:'Past Life Museum', sub:'WHERE 160 PAST LIVES SLEEP',
@@ -783,19 +941,22 @@ html:not([lang="en"]) .seo-en{display:none !important}
       birthHint:'Year-Month-Day (e.g. 1990-01-01)', birthErr:'Please enter your birthday.', cbNoBirth:'no birthday yet',
       note:'The same birthday and country always bring back the same past life.',
       smT1:'Your Canon Past Life', smB1:'Your birthday and country fix one single past life. The same input always brings the same one back.',
-      smT2:'Your Parallel Universe Museum', smB2:'Every past life you meet with “Summon a parallel life” is exhibited here automatically — other eras, other timelines — and saved in this browser so you can carry on next time.',
-      entryCount:'My museum {a} / {b}', openBook:'Open my museum →',
+      smT2:'Your Parallel Universe Museum', smB2:'Every past life you meet with “Draw Another Past Life 🎲” is exhibited here automatically — other eras, other timelines — and saved in this browser so you can carry on next time.',
+      smT3:'Past Life Chemistry', smB3:'Enter a friend\u2019s or partner\u2019s birthday to get a chemistry score and a two-line verdict for your two past lives.',
+      compat:'Past Life Chemistry 💞', compatNote:'Two birthdays, one verdict — send it to a friend.',
+      storyLab:'The story',
+      entryCount:'My collection {a} / {b}', openBook:'Open my collection →',
       summing:'Summoning a past life',
       grade:{0:'Trivial Past Life',1:'Historical Epic',2:'SSR Legendary Hidden'},
       canon:'★ Your canon past life', par:'Parallel Universe Museum',
-      side:'Side effect in this life', again:'Summon a parallel life', copy:'Copy the caption', book:'My museum', back:'Start over',
-      countLine:'My museum {a} / {b}', copied:'Caption copied.', copyHint:'Press and hold the card to save it, or copy the caption below and paste it to a friend.', locked:'This exhibit has not been discovered yet.',
+      side:'Side effect in this life', again:'Draw Another Past Life 🎲', againSub:'Collection {a} / {b} · {c} to go', copy:'Copy the caption', book:'My collection', back:'Start over',
+      countLine:'My collection {a} / {b}', copied:'Caption copied.', copyHint:'Press and hold the card to save it, or copy the caption below and paste it to a friend.', locked:'This exhibit has not been discovered yet.',
       newItem:'A new past life has joined your museum!',
-      bookT:'My Parallel Universe Museum', bookEb:'PARALLEL UNIVERSE MUSEUM', all:'All', ssr:'SSR', epic:'Epic', trivial:'Trivial', missing:'Undiscovered',
+      bookT:'My Parallel Universe Museum', bookEb:'MY COLLECTION · PARALLEL UNIVERSE MUSEUM', all:'All', ssr:'SSR', epic:'Epic', trivial:'Trivial', missing:'Undiscovered',
       hAbout:'About', hHow:'How to Play', hPriv:'Privacy Policy',
       bookHint:'1 canon past life + every life met across parallel universes · exhibited the moment you meet them · grey tiles are undiscovered',
-      about:'The Past Life Museum is a small imaginary museum of 160 pixel-art past lives. Your birthday and country fix one Canon Past Life; every life you meet with Summon a parallel life is exhibited in your Parallel Universe Museum. 74 historical epics, 77 trivial ones, and 9 legendary hidden exhibits that only appear very rarely. Every exhibit is a life already over — somewhere on earth, something either very small or very great. The museum is kept in this browser, and its only real purpose is laughter.',
-      how:'1. Pick a birthday and a country, then press <b>Summon my past life</b>. That is your <b>Canon Past Life</b> — the same input always returns the same one.<br>2. On the result screen, press <b>Summon a parallel life</b> to keep meeting lives from other eras and timelines; each one is exhibited in your <b>Parallel Universe Museum</b>.<br>3. The museum is saved automatically in this browser, so collecting all 160 carries on when you come back on the same device.<br>4. Use <b>Save / Share Card Image</b> to keep the card as a PNG or send it to a friend, or <b>Copy the caption</b> to send the words alone.',
+      about:'The Past Life Museum is a small imaginary museum of 160 pixel-art past lives. Your birthday and country fix one Canon Past Life; every life you meet with Draw Another Past Life is exhibited in your collection. 74 historical epics, 77 trivial ones, and 9 legendary hidden exhibits that only appear very rarely. Every exhibit is a life already over — somewhere on earth, something either very small or very great. Past Life Chemistry on the result screen tells you how well two people\u2019s past lives get along. The museum is kept in this browser, and its only real purpose is laughter.',
+      how:'1. Pick a birthday and a country, then press <b>Summon my past life</b>. That is your <b>Canon Past Life</b> — the same input always returns the same one.<br>2. On the result screen, press <b>Draw Another Past Life 🎲</b> to keep meeting lives from other eras and timelines; each one is exhibited in your collection, and the count sits right under the button.<br>3. The collection is saved automatically in this browser, so collecting all 160 carries on when you come back on the same device.<br>4. Use <b>Save / Share Card Image</b> to keep the card as a PNG or send it to a friend, or <b>Copy the caption</b> to send the words alone.<br>5. <b>Past Life Chemistry 💞</b> takes a friend\u2019s or partner\u2019s birthday and scores how your two past lives get along — always the same score for the same two people.',
       priv:'This page sends nothing to any server. Your birthday, country and museum stay only in this browser storage; clear the site data to erase them. If ads are shown, the ad provider may use its own cookies under its own policy. Contact: site operator.',
       footer:'© PAST LIFE MUSEUM · 160 EXHIBITS',
       placed:'{y}', bc:'{y} BC', ad:'{y}',
@@ -809,12 +970,49 @@ html:not([lang="en"]) .seo-en{display:none !important}
       savePng:'Save PNG', shareBtn:'Share', shareTextHead:'Caption', copyText:'Copy caption',
       cardFail:'Could not build the card image. Please try again in a moment.',
       shareFail:'This browser cannot share the image directly. Press and hold the image above to save it.',
-      close:'Close', cardFoot:'My Parallel Universe Museum'
+      close:'Close', cardFoot:'My Parallel Universe Museum',
+      chem:{
+        eyebrow:'PAST LIFE CHEMISTRY', title:'Past Life Chemistry',
+        intro:'Two birthdays and two countries give you a chemistry score for two past lives. The same two people always get the same score.',
+        aLab:'A · my past life', bLab:'B · their past life', aTag:'YOU', bTag:'THEM',
+        birth:'Birthday', bBirth:'Their birthday', country:'Country', hint:'Year-Month-Day (e.g. 1990-01-01)',
+        go:'Read the chemistry 💞', needA:'Please enter A\u2019s birthday.', needB:'Please enter B\u2019s birthday.',
+        again:'Try another person',
+        scoreLab:'PAST LIFE CHEMISTRY', gap:'{n} years apart', gapUnknown:'eras unknown',
+        tier:['Questionable pair','Unclear pair','Steady pair','Perfect match','Destined pair'],
+        rw:['trivial','epic','SSR'],
+        v1:[
+          ['A {a} past life and a {b} one — even in the afterlife you two would not follow each other.',
+           '{a} × {b}: you would talk past each other all evening.'],
+          ['A {a} past life and a {b} one need at least one shared topic before this gets friendly.',
+           '{a} × {b}: awkward, but not unpleasant.'],
+          ['A {a} past life and a {b} one — a steady pairing, as long as each respects the other\u2019s hobbies.',
+           '{a} × {b}: you have probably shared a table once.'],
+          ['A {a} past life meets a {b} one — you two can laugh at each other\u2019s flaws.',
+           '{a} × {b}: more shared taste than either would admit.'],
+          ['A {a} past life and a {b} one — the museum should put you two in the same exhibition room.',
+           '{a} × {b}: too well matched to be chance.']
+        ],
+        v2:[
+          ['Same era — you may well have brushed shoulders at the same market.',
+           'Same era: possibly the same festival, possibly the same queue.'],
+          ['A century or two apart — different tools, similar worries.',
+           'Not far apart at all: same world, slightly newer calendar.'],
+          ['Centuries apart: you would need an interpreter for the small talk.',
+           'A wide gap in time, which only means more stories to trade.'],
+          ['Nearly different worlds — explaining one day each would take all night.',
+           'More than a thousand years apart, which makes the meeting stranger and nicer.'],
+          ['Ancient meets modern: the museum basically arranged this match.',
+           'You crossed the whole river of time; keep the talk short and the impression long.']
+        ],
+        same:['Both past lives are exhibit No.{n} — that is not chemistry, that is the same person.','Are you sure you two are not the same person?'],
+        copy:'Copy the verdict', copied:'Verdict copied.'
+      }
     }
   };
 
   var lang = 'ko';
-  var state = { birthday:'', country:'KR', current:null, mode:'canon', filter:'all', canonKey:null, canonN:null, card:null, cardUrl:null };
+  var state = { birthday:'', country:'KR', current:null, mode:'canon', filter:'all', canonKey:null, canonN:null, card:null, cardUrl:null, compat:null };
 
   /* ---------- storage ---------- */
   function ls(k){ try{ return localStorage.getItem(K+k); }catch(e){ return null; } }
@@ -842,15 +1040,21 @@ html:not([lang="en"]) .seo-en{display:none !important}
   }
 
   /* ---------- era ---------- */
-  function birthYear(){ var m = /^(\d{4})-/.exec(state.birthday||''); return m ? parseInt(m[1],10) : 0; }
-  function eraPhrase(it){
-    var by = birthYear();
+  function birthYearOf(v){ var m = /^(\d{4})-/.exec(v||''); return m ? parseInt(m[1],10) : 0; }
+  function birthYear(){ return birthYearOf(state.birthday); }
+  function yearLabelOf(it){
+    var L = T[lang], y = it.y;
+    if (typeof y !== 'number' || !isFinite(y)) return L.unk;
+    return y < 0 ? L.bc.replace('{y}', Math.abs(y)) : L.ad.replace('{y}', y);
+  }
+  /* short era label for tight spots (compat cards): the exhibit's own era, else its year */
+  function eraShort(it){ return (it.era && it.era[lang]) ? it.era[lang] : yearLabelOf(it); }
+  function eraPhraseBy(it, by){
     var L = T[lang];
     if (it.era && it.era[lang]) return it.era[lang];
     var y = it.y;
     if (typeof y !== 'number' || !isFinite(y)) return L.unk;
-    var isBC = y < 0;
-    var absY = Math.abs(y);
+    var isBC = y < 0, absY = Math.abs(y);
     var yearLabel = isBC ? L.bc.replace('{y}', absY) : L.ad.replace('{y}', y);
     if (!by) return yearLabel;            // no birthday yet: show the date only
     var diff = isBC ? by + absY : by - y;   // >0: before birth, <0: after birth
@@ -861,8 +1065,8 @@ html:not([lang="en"]) .seo-en{display:none !important}
     else phrase = L.sameYear;
     return phrase + ' · ' + yearLabel;
   }
-  function agoWord(it){
-    var by = birthYear();
+  function eraPhrase(it){ return eraPhraseBy(it, birthYear()); }
+  function agoWordBy(it, by){
     var L = T[lang];
     if (it.era && it.era[lang]) return it.era[lang];
     var y = it.y;
@@ -876,6 +1080,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
     if (diff < 0) return L.afterBirth.replace('{n}', n);
     return L.sameYear;
   }
+  function agoWord(it){ return agoWordBy(it, birthYear()); }
 
   /* ---------- render helpers ---------- */
   function spriteHTML(it, cls){
@@ -889,7 +1094,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
 
   /* ---------- screen switching ---------- */
   function screen(id){
-    ['screenEntry','screenResult','screenBook'].forEach(function(s){
+    ['screenEntry','screenResult','screenBook','screenCompat'].forEach(function(s){
       document.getElementById(s).classList.toggle('on', s===id);
     });
     window.scrollTo({top:0, behavior:'smooth'});
@@ -901,18 +1106,18 @@ html:not([lang="en"]) .seo-en{display:none !important}
     for (var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
-  function canonIndex(){
-    var key = (state.birthday||'')+'|'+(state.country||'');
-    return (hashStr(key) % N) + 1;
+  function canonFor(bday, country){
+    return (hashStr((bday||'')+'|'+(country||'')) % N) + 1;
   }
+  function canonIndex(){ return canonFor(state.birthday, state.country); }
   /* birth input: no default date, and nothing is hashed until a full date is in */
-  function birthValid(){
-    var v = state.birthday || '';
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  function validDateStr(v){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v||'')) return false;
     var y = parseInt(v.slice(0,4),10), m = parseInt(v.slice(5,7),10), d = parseInt(v.slice(8,10),10);
     if (!(y >= 1900 && y <= 2026) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return false;
     return true;
   }
+  function birthValid(){ return validDateStr(state.birthday); }
   function setBirthHint(err){
     var h = document.getElementById('birthHint');
     var inp = document.getElementById('birthday');
@@ -928,6 +1133,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
 
   /* ---------- language ---------- */
   function applyLang(){
+    if (state.compat) cpValues();
     document.documentElement.lang = lang;
     document.getElementById('appTitle').textContent = t('appTitle');
     document.getElementById('appSub').textContent = t('sub');
@@ -940,7 +1146,8 @@ html:not([lang="en"]) .seo-en{display:none !important}
     document.getElementById('summonBtn').textContent = t('summon');
     document.getElementById('noteDet').textContent = t('note');
     document.getElementById('sideLab').textContent = t('side');
-    document.getElementById('againBtn').textContent = t('again');
+    document.getElementById('againLbl').textContent = t('again');
+
     document.getElementById('copyBtn').textContent = t('copy');
     document.getElementById('bookBtn').textContent = t('book');
     document.getElementById('backBtn').textContent = t('back');
@@ -949,6 +1156,12 @@ html:not([lang="en"]) .seo-en{display:none !important}
     document.getElementById('smB1').textContent = t('smB1');
     document.getElementById('smT2').textContent = t('smT2');
     document.getElementById('smB2').textContent = t('smB2');
+    document.getElementById('smT3').textContent = t('smT3');
+    document.getElementById('smB3').textContent = t('smB3');
+    document.getElementById('storyLab').textContent = t('storyLab');
+    document.getElementById('compatBtn').textContent = t('compat');
+    document.getElementById('entryCompatBtn').textContent = t('compat');
+    document.getElementById('entryCompatNote').textContent = t('compatNote');
     document.getElementById('bookEyebrow').textContent = t('bookEb');
     document.getElementById('bookBack').textContent = lang==='ko'?'처음으로':'Back to start';
     document.getElementById('bookTitle').textContent = t('bookT');
@@ -968,6 +1181,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
     updateCounts();
     renderFilters();
     renderCanonBar();
+    if (state.compat) renderCompat();
     if (document.getElementById('screenBook').classList.contains('on')) renderGrid();
     if (state.current) renderResult(state.current, true);
     renderCountryLabel();
@@ -1118,12 +1332,13 @@ html:not([lang="en"]) .seo-en{display:none !important}
 
   /* ---------- counts ---------- */
   function updateCounts(){
-    var c = collectedCount();
-    var s = fmt(t('entryCount'), {a:c,b:N});
+    var cnt = collectedCount();
+    var s = fmt(t('entryCount'), {a:cnt,b:N});
     var el = document.getElementById('entryCount'); if (el) el.textContent = s;
-    var cl = document.getElementById('collectedLine'); if (cl) cl.textContent = fmt(t('countLine'),{a:c,b:N});
-    var bc = document.getElementById('bookCount'); if (bc) bc.textContent = c+' / '+N;
-    var pb = document.getElementById('progressBar'); if (pb) pb.style.width = (c/N*100).toFixed(2)+'%';
+    var cl = document.getElementById('collectedLine'); if (cl) cl.textContent = fmt(t('countLine'),{a:cnt,b:N});
+    var as = document.getElementById('againSub'); if (as) as.textContent = fmt(t('againSub'),{a:cnt,b:N,c:N-cnt});
+    var bc = document.getElementById('bookCount'); if (bc) bc.textContent = cnt+' / '+N;
+    var pb = document.getElementById('progressBar'); if (pb) pb.style.width = (cnt/N*100).toFixed(2)+'%';
   }
 
   /* ---------- book ---------- */
@@ -1178,7 +1393,8 @@ html:not([lang="en"]) .seo-en{display:none !important}
       '<div class="frame '+RCLS[r]+'"><div class="inner">'+spriteHTML(it,'')+
       '<div class="glow"></div></div><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>'+
       plateHTML(it, r) +
-      '<p class="story">'+esc(story)+'</p>'+
+      '<div class="storycard"><div class="storylab"><span class="caps">'+esc(t('storyLab'))+'</span></div>'+
+      '<p class="story">'+esc(story)+'</p></div>'+
       '<div class="sidebox"><span class="seal">⚠</span><span class="lab">'+esc(t('side'))+'</span><div class="txt">'+esc(lang==='ko'?it.koE:it.enE)+'</div></div>'+
       '<div class="actions">'+
         '<button class="btn" id="modalCard">'+esc(t('cardBtn'))+'</button>'+
@@ -1244,6 +1460,197 @@ html:not([lang="en"]) .seo-en{display:none !important}
     if (view) view.onclick = function(){ openDetail(it); };
   }
 
+  /* ---------- past life compatibility (전생 궁합) ---------- */
+  function numComma(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function countrySelHTML(sel){
+    return COUNTRIES.map(function(c){
+      return '<option value="'+c[0]+'"'+(c[0]===sel?' selected':'')+'>'+
+        esc((lang==='ko'?c[1]:c[2])+' · '+c[0])+'</option>';
+    }).join('');
+  }
+  function frameHTML(it, r){
+    return '<div class="frame '+RCLS[r]+'"><div class="inner">'+spriteHTML(it,'')+
+      '<div class="glow"></div></div><span class="corner tl"></span><span class="corner tr"></span>'+
+      '<span class="corner bl"></span><span class="corner br"></span></div>';
+  }
+  /* rarity pairing: two legends adore each other, a legend and a speck of dust make a better story */
+  function comboAdj(ra, rb){
+    var hi = Math.max(ra,rb), lo = Math.min(ra,rb);
+    if (hi===2 && lo===2) return 18;   // SSR × SSR
+    if (hi===2 && lo===0) return 12;   // SSR × 하찮은
+    if (hi===2 && lo===1) return 9;    // SSR × 서사시
+    if (hi===1 && lo===1) return 8;    // 서사시 × 서사시
+    if (hi===1 && lo===0) return -4;   // 서사시 × 하찮은
+    return 2;                          // 하찮은 × 하찮은
+  }
+  function eraGapInfo(a, b){
+    if (typeof a.y !== 'number' || typeof b.y !== 'number') return {gap:null, bucket:4};
+    var g = Math.abs(a.y - b.y);
+    return {gap:g, bucket: g<=60 ? 0 : g<=300 ? 1 : g<=1000 ? 2 : g<=2500 ? 3 : 4};
+  }
+  /* symmetric on purpose: A↔B uses the same pair hash, so the score never depends on who asked */
+  function chemCalc(A, B){
+    var lo = Math.min(A.n,B.n), hi = Math.max(A.n,B.n);
+    var h = hashStr('chem|'+lo+'|'+hi);
+    var eg = eraGapInfo(A, B);
+    if (A.n === B.n) return {same:true, score:100, tier:4, h:h, gap:eg.gap, bucket:eg.bucket};
+    var score = 38 + (h % 58) + comboAdj(rarityOf(A.n), rarityOf(B.n)) + [8,3,-2,-6,-10][eg.bucket];
+    score = Math.max(5, Math.min(100, score));
+    return {same:false, score:score, tier: score>=90?4 : score>=76?3 : score>=60?2 : score>=46?1 : 0,
+            h:h, gap:eg.gap, bucket:eg.bucket};
+  }
+  function chemVerdict(A, B, c){
+    var L = T[lang].chem;
+    if (c.same) return [fmt(L.same[0], {n:A.n}), L.same[1]];
+    var o = {a:L.rw[rarityOf(A.n)], b:L.rw[rarityOf(B.n)]};
+    return [fmt(L.v1[c.tier][c.h % L.v1[c.tier].length], o),
+            fmt(L.v2[c.bucket][(c.h >>> 4) % L.v2[c.bucket].length], o)];
+  }
+  function chemMeta(A, B, c){
+    var L = T[lang].chem;
+    var combo = L.rw[rarityOf(A.n)] + ' × ' + L.rw[rarityOf(B.n)];
+    var gap = (c.gap === null || c.gap === undefined) ? L.gapUnknown : fmt(L.gap, {n:numComma(c.gap)});
+    return combo + ' · ' + gap;
+  }
+  function chemText(p){
+    var A = p.A, B = p.B, c = p.c, L = T[lang].chem;
+    var v = chemVerdict(A, B, c);
+    var head = (lang==='ko') ? '💞 전생 궁합' : '💞 Past Life Chemistry';
+    return head + '\n\nA · ' + A[lang] + ' (' + eraShort(A) + ')\nB · ' + B[lang] + ' (' + eraShort(B) + ')\n\n' +
+      L.scoreLab + ' ' + c.score + ' · ' + L.tier[c.tier] + '\n' + v[0] + '\n' + v[1] + '\n\nchanyang87.github.io/past-life';
+  }
+  function chemOutHTML(p){
+    var L = T[lang].chem, A = p.A, B = p.B, c = p.c;
+    var v = chemVerdict(A, B, c);
+    return '<div class="duo">'+
+        '<div class="duo-card">'+frameHTML(A, rarityOf(A.n))+
+          '<div class="ttl">'+esc(A[lang])+'</div><div class="era">'+esc(eraShort(A))+'</div></div>'+
+        '<div class="duo-mid">💞</div>'+
+        '<div class="duo-card">'+frameHTML(B, rarityOf(B.n))+
+          '<div class="ttl">'+esc(B[lang])+'</div><div class="era">'+esc(eraShort(B))+'</div></div>'+
+      '</div>'+
+      '<div class="cpscore">'+
+        '<div class="lb">'+esc(L.scoreLab)+'</div>'+
+        '<span class="n">'+c.score+'</span>'+
+        '<div class="t">'+esc(L.tier[c.tier])+'</div>'+
+        '<div class="bar"><i style="width:'+c.score+'%"></i></div>'+
+        '<div class="cpmeta">'+esc(chemMeta(A,B,c))+'</div>'+
+      '</div>'+
+      '<div class="verdict"><p>'+esc(v[0])+'</p><p>'+esc(v[1])+'</p></div>'+
+      '<div class="cpacts"><button class="btn ghost" id="cpCopy">'+esc(L.copy)+'</button></div>';
+  }
+  function wireChemCopy(){
+    var b = document.getElementById('cpCopy');
+    if (!b || !state.compat || !state.compat.pair) return;
+    b.onclick = function(){
+      copyToClipboard(chemText(state.compat.pair)).then(function(ok){
+        if (ok){ toast(T[lang].chem.copied); return; }
+        toast(lang==='ko' ? '문구를 직접 선택해 복사해 주세요.' : 'Select the verdict text and copy it.');
+      });
+    };
+  }
+  function cpValues(){
+    var c = state.compat; if (!c) return;
+    var e;
+    e = document.getElementById('cpABirth'); if (e) c.ab = e.value || '';
+    e = document.getElementById('cpACountry'); if (e) c.ac = e.value || 'KR';
+    e = document.getElementById('cpBBirth'); if (e) c.bb = e.value || '';
+    e = document.getElementById('cpBCountry'); if (e) c.bc = e.value || 'KR';
+  }
+  function cpDateField(id, lab, val){
+    return '<div class="cpfield"><label for="'+id+'">'+esc(lab)+'</label>'+
+      '<input type="date" id="'+id+'" min="1900-01-01" max="2026-12-31" value="'+esc(val||'')+'" aria-describedby="'+id+'Hint">'+
+      '<p class="bhint" id="'+id+'Hint">'+esc(T[lang].chem.hint)+'</p></div>';
+  }
+  function cpCountryField(id, val){
+    return '<div class="cpfield"><label for="'+id+'">'+esc(T[lang].chem.country)+'</label>'+
+      '<select class="cpsel" id="'+id+'">'+countrySelHTML(val)+'</select></div>';
+  }
+  function renderCompat(){
+    var c = state.compat; if (!c || !document.getElementById('cpForm')) return;
+    var L = T[lang].chem;
+    document.getElementById('cpEyebrow').textContent = L.eyebrow;
+    document.getElementById('cpTitle').textContent = L.title;
+    document.getElementById('cpIntro').textContent = L.intro;
+    document.getElementById('cpAgain').textContent = L.again;
+    document.getElementById('cpBack').textContent = t('back');
+    var html = '<div class="cpblock'+(c.locked?' fixed':'')+'">'+
+      '<div class="who"><span class="cpbadge">A</span><b>'+esc(L.aLab)+'</b><span class="tag">'+esc(L.aTag)+'</span></div>';
+    if (c.locked && c.a){
+      html += '<div class="cpminiprev">'+frameHTML(c.a, rarityOf(c.a.n))+
+        '<div class="meta"><div class="ttl">'+esc(c.a[lang])+'</div><div class="era">'+esc(eraShort(c.a))+'</div></div></div>';
+    } else {
+      html += cpDateField('cpABirth', L.birth, c.ab) + cpCountryField('cpACountry', c.ac);
+    }
+    html += '</div>'+
+      '<div class="cpblock">'+
+        '<div class="who"><span class="cpbadge">B</span><b>'+esc(L.bLab)+'</b><span class="tag">'+esc(L.bTag)+'</span></div>'+
+        cpDateField('cpBBirth', L.bBirth, c.bb) + cpCountryField('cpBCountry', c.bc)+
+      '</div>'+
+      '<button class="btn" id="cpGo">'+esc(L.go)+'</button>';
+    document.getElementById('cpForm').innerHTML = html;
+    document.getElementById('cpGo').onclick = computeCompat;
+    ['cpABirth','cpBBirth','cpACountry','cpBCountry'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var h = document.getElementById(id+'Hint');
+      var clear = function(){
+        if (h){ h.classList.remove('err'); h.textContent = T[lang].chem.hint; }
+        el.setAttribute('aria-invalid','false');
+        if (state.compat) state.compat.pair = null;
+        var out = document.getElementById('cpOut');
+        if (out) out.innerHTML = '';
+      };
+      el.oninput = clear; el.onchange = clear;
+    });
+    document.getElementById('cpOut').innerHTML = c.pair ? chemOutHTML(c.pair) : '';
+    wireChemCopy();
+  }
+  function cpErr(hintId, msg){
+    var h = document.getElementById(hintId);
+    if (h){ h.classList.add('err'); h.textContent = msg; }
+    var inp = document.getElementById(hintId.replace(/Hint$/,''));
+    if (inp){ inp.setAttribute('aria-invalid','true'); try{ inp.focus(); }catch(e){} }
+  }
+  function computeCompat(){
+    var c = state.compat; if (!c) return;
+    cpValues();
+    var L = T[lang].chem;
+    if (!c.locked){
+      if (!validDateStr(c.ab)){ cpErr('cpABirthHint', L.needA); toast(L.needA); return; }
+      c.a = ITEMS[canonFor(c.ab, c.ac)-1];
+    }
+    if (!c.a){ cpErr('cpABirthHint', L.needA); toast(L.needA); return; }
+    if (!validDateStr(c.bb)){ cpErr('cpBBirthHint', L.needB); toast(L.needB); return; }
+    var B = ITEMS[canonFor(c.bb, c.bc)-1];
+    c.pair = {A:c.a, B:B, c:chemCalc(c.a, B)};
+    document.getElementById('cpOut').innerHTML = chemOutHTML(c.pair);
+    wireChemCopy();
+    try{ document.getElementById('cpOut').scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+  }
+  function openCompat(from){
+    var c = {a:null, ab:'', ac:'KR', bb:'', bc:'KR', locked:false, pair:null};
+    if (from==='result' && state.current && birthValid()){
+      c.a = state.current; c.ab = state.birthday; c.ac = state.country; c.locked = true;
+    } else if (birthValid()){
+      c.ab = state.birthday; c.ac = state.country;
+      c.a = ITEMS[canonFor(c.ab, c.ac)-1]; c.locked = true;
+    } else {
+      c.ab = state.birthday || ''; c.ac = state.country || 'KR';
+    }
+    state.compat = c;
+    renderCompat();
+    screen('screenCompat');
+  }
+  function compatReset(){
+    var c = state.compat; if (!c) return;
+    cpValues();
+    c.bb = ''; c.bc = 'KR'; c.pair = null;
+    renderCompat();
+    var el = document.getElementById('cpBBirth');
+    if (el){ try{ el.focus(); }catch(e){} }
+  }
+
   /* ---------- share text ---------- */
   function buildShare(item){
     var it = item || state.current; if (!it) return '';
@@ -1254,10 +1661,10 @@ html:not([lang="en"]) .seo-en{display:none !important}
     var who = (state.canonN && it.n === state.canonN) ? t('canon') : t('par');
     if (lang==='ko'){
       return '🔮 전생 박물관\n\n' + who + '\n' + stars + ' ' + grade + '\n「' + it.ko + '」\n' + eraPhrase(it) + '\n\n' +
-        '현생 부작용: ' + it.koE + '\n\n내 박물관 ' + c + ' / ' + N + '\nchanyang87.github.io/past-life';
+        '현생 부작용: ' + it.koE + '\n\n내 전생 도감 ' + c + ' / ' + N + '\nchanyang87.github.io/past-life';
     }
     return '🔮 Past Life Museum\n\n' + who + '\n' + stars + ' ' + grade + '\n“' + it.en + '”\n' + eraPhrase(it) + '\n\n' +
-      'Side effect in this life: ' + it.enE + '\n\nMy museum ' + c + ' / ' + N + '\nchanyang87.github.io/past-life';
+      'Side effect in this life: ' + it.enE + '\n\nMy collection ' + c + ' / ' + N + '\nchanyang87.github.io/past-life';
   }
 
   function copyToClipboard(txt){
@@ -1912,6 +2319,10 @@ html:not([lang="en"]) .seo-en{display:none !important}
       });
     };
     document.getElementById('bookBtn').onclick = function(){ renderFilters(); renderCanonBar(); renderGrid(); screen('screenBook'); };
+    document.getElementById('entryCompatBtn').onclick = function(){ openCompat('entry'); };
+    document.getElementById('compatBtn').onclick = function(){ openCompat('result'); };
+    document.getElementById('cpAgain').onclick = compatReset;
+    document.getElementById('cpBack').onclick = function(){ screen('screenEntry'); };
     document.getElementById('toBook').onclick = function(){ renderFilters(); renderCanonBar(); renderGrid(); screen('screenBook'); };
     document.getElementById('backBtn').onclick = function(){ screen('screenEntry'); };
     document.getElementById('bookBack').onclick = function(){ screen('screenEntry'); };
