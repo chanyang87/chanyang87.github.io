@@ -252,6 +252,19 @@ html[lang="en"] .summonbox .word{font-family:'Bodoni Moda',Georgia,serif; letter
 .ctabig{margin-top:12px}
 .ctabig .btn{font-size:16.5px; padding:15px 14px}
 @media (min-width:820px){ .ctabig{margin-top:14px} }
+/* ---------- Ko-fi 후원 (결과 화면 맨 아래) ---------- */
+.kofibox{display:flex; align-items:center; justify-content:center; gap:9px; margin:16px 0 2px;
+  padding:12px 14px; border-radius:11px; text-decoration:none; text-align:center;
+  color:#ffe6cf; background:linear-gradient(180deg,rgba(255,94,58,.15),rgba(255,94,58,.05));
+  border:1px solid rgba(255,132,84,.42); box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif; font-size:13px; font-weight:600;
+  line-height:1.45; letter-spacing:0; transition:border-color .18s, background .18s, transform .08s}
+.kofibox:hover,.kofibox:focus-visible{border-color:rgba(255,170,130,.8); outline:none;
+  background:linear-gradient(180deg,rgba(255,94,58,.24),rgba(255,94,58,.08))}
+.kofibox:active{transform:translateY(1px)}
+.kofibox .kofiic{font-size:15px; line-height:1; flex:none}
+.kofibox .kofitx{min-width:0}
+html[lang="en"] .kofibox{font-family:'Bodoni Moda',Georgia,serif; font-size:13.5px}
 
 /* ---------- compatibility (전생 궁합) ---------- */
 .cpintro{margin:12px 0 0; font-size:13px; line-height:1.65; color:var(--paper-dim)}
@@ -738,6 +751,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
             <button class="btn ghost" id="backBtn">처음으로</button>
           </div>
         </div>
+        <a class="kofibox" id="kofiBtn" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener noreferrer"><span class="kofiic" aria-hidden="true">☕</span><span class="kofitx" id="kofiLbl">재미있게 보셨다면 커피 한 잔 후원하기</span></a>
       </div>
     </div>
   </section>
@@ -890,6 +904,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
       cbNone:'생년월일과 국적이 정하는 단 한 점입니다. 아직 소환하지 않았습니다.',
       cbGo:'본캐 전생 소환하기', cbView:'다시 보기',
       cardBtn:'결과 카드 이미지 저장 · 공유',
+      kofi:'재미있게 보셨다면 커피 한 잔 후원하기',
       shareHead:'결과 카드', shareHint:'카드를 길게 눌러 저장하거나 친구에게 보내세요. 아래 버튼으로도 저장·공유할 수 있습니다.',
       savePng:'이미지 저장 (PNG)', shareBtn:'공유하기', shareTextHead:'공유 문구', copyText:'문구 복사',
       cardFail:'카드 이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.',
@@ -966,6 +981,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
       cbNone:'One single past life, fixed by your birthday and country. Not summoned yet.',
       cbGo:'Summon my canon past life', cbView:'View again',
       cardBtn:'Save / Share Card Image',
+      kofi:'Enjoyed this? Buy me a coffee',
       shareHead:'Result card', shareHint:'Press and hold the card to save it or send it to a friend. The buttons below save and share it too.',
       savePng:'Save PNG', shareBtn:'Share', shareTextHead:'Caption', copyText:'Copy caption',
       cardFail:'Could not build the card image. Please try again in a moment.',
@@ -1152,6 +1168,7 @@ html:not([lang="en"]) .seo-en{display:none !important}
     document.getElementById('bookBtn').textContent = t('book');
     document.getElementById('backBtn').textContent = t('back');
     document.getElementById('cardBtn').textContent = t('cardBtn');
+    document.getElementById('kofiLbl').textContent = t('kofi');
     document.getElementById('smT1').textContent = t('smT1');
     document.getElementById('smB1').textContent = t('smB1');
     document.getElementById('smT2').textContent = t('smT2');

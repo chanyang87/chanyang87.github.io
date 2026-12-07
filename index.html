@@ -334,6 +334,31 @@
     font-size:12.5px;color:var(--dim-2);
   }
 
+  /* ko-fi support band */
+  .kofi-band{
+    display:flex;align-items:center;gap:16px;
+    padding:20px 22px;border-radius:var(--radius);
+    background:linear-gradient(135deg,rgba(255,94,58,.16),rgba(255,209,102,.06) 55%,rgba(21,18,42,.92));
+    border:1px solid rgba(255,132,84,.38);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    color:var(--text);
+  }
+  .kofi-band:hover{text-decoration:none;border-color:rgba(255,170,130,.7)}
+  .kofi-aim{font-size:30px;line-height:1;flex:0 0 auto}
+  .kofi-tx{min-width:0;flex:1 1 auto}
+  .kofi-tx b{display:block;font-size:16px;letter-spacing:-.01em}
+  .kofi-tx small{display:block;margin-top:4px;font-size:13px;color:var(--dim-2);line-height:1.6}
+  .kofi-go{
+    flex:0 0 auto;font-size:13.5px;font-weight:800;color:#2a1206;white-space:nowrap;
+    background:linear-gradient(180deg,#ffd9a8,#ffb27a);
+    padding:10px 16px;border-radius:999px;
+    box-shadow:0 8px 20px rgba(255,120,60,.25);
+  }
+  @media (max-width:560px){
+    .kofi-band{flex-wrap:wrap;gap:12px;padding:18px}
+    .kofi-go{width:100%;text-align:center}
+  }
+
   @media (max-width:860px){
     .game-card{grid-template-columns:1fr}
     .art{min-height:170px;order:-1}
@@ -811,6 +836,19 @@
           <a href="https://github.com/chanyang87/rhythm-drum" target="_blank" rel="noopener">chanyang87/rhythm-drum</a>입니다.
         </p>
       </div>
+    </div>
+  </section>
+  <!-- SUPPORT -->
+  <section id="support">
+    <div class="wrap">
+      <a class="kofi-band" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener noreferrer">
+        <span class="kofi-aim" aria-hidden="true">☕</span>
+        <span class="kofi-tx">
+          <b>재미있게 즐기셨다면 커피 한 잔 후원하기</b>
+          <small>Enjoyed the games? Buy me a coffee on Ko-fi · 광고 수익만으로 이어 가는 작은 아케이드에 큰 힘이 됩니다.</small>
+        </span>
+        <span class="kofi-go">후원하기 →</span>
+      </a>
     </div>
   </section>
 
