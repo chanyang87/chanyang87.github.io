@@ -140,9 +140,13 @@
   .screen{
     position:fixed; inset:0; z-index:20; display:none; flex-direction:column; align-items:center; justify-content:center;
     padding:26px 20px 72px; text-align:center;
-    background:radial-gradient(circle at 50% 40%, rgba(7,12,24,.62), rgba(2,3,7,.90) 74%);
-    -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+    background:radial-gradient(circle at 50% 40%, rgba(7,12,24,.74), rgba(2,3,7,.93) 76%);
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
     overflow-y:auto;
+  }
+  #titleScreen{
+    background:radial-gradient(circle at 50% 44%, rgba(6,10,20,.42), rgba(2,3,7,.87) 80%);
+    -webkit-backdrop-filter:none; backdrop-filter:none;
   }
   .screen.on{ display:flex; animation:fadeIn .28s ease-out; }
   @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
@@ -905,8 +909,8 @@
 
   function bossLayout(){
     var w = W || 360, h = H || 640;
-    var R = Math.max(54, Math.min(Math.min(w * 0.235, h * 0.118), 138));
-    return { R: R, cx: w * 0.5, cy: h * 0.47 };
+    var R = Math.max(54, Math.min(Math.min(w * 0.235, h * 0.133), 152));
+    return { R: R, cx: w * 0.5, cy: h * 0.475 };
   }
 
   function lerp(a, b, k){ return a + (b - a) * k; }
@@ -1124,8 +1128,16 @@
     ctx.stroke();
 
     /* shoulder pauldrons */
-    drawGear(-0.86 * R, -0.46 * R, 0.32 * R, -anim * 0.2, 'rgba(140,230,255,0.45)', 'rgba(10,16,30,0.95)');
-    drawGear(0.86 * R, -0.46 * R, 0.32 * R, anim * 0.2, 'rgba(140,230,255,0.45)', 'rgba(10,16,30,0.95)');
+    drawGear(-0.94 * R, -0.48 * R, 0.36 * R, -anim * 0.2, 'rgba(150,238,255,0.65)', 'rgba(12,20,36,0.98)');
+    drawGear(0.94 * R, -0.48 * R, 0.36 * R, anim * 0.2, 'rgba(150,238,255,0.65)', 'rgba(12,20,36,0.98)');
+    ctx.beginPath();
+    ctx.arc(-0.94 * R, -0.48 * R, 0.36 * R, Math.PI * 0.15, Math.PI * 0.95);
+    ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0.94 * R, -0.48 * R, 0.36 * R, Math.PI * 0.05, Math.PI * 0.85);
+    ctx.stroke();
 
     /* chest plate + clockwork heart */
     roundRect(-0.52 * R, -0.66 * R, 1.04 * R, 1.0 * R, 0.22 * R);
@@ -1244,22 +1256,22 @@
 
     /* left arm: cloak sleeve */
     ctx.beginPath();
-    ctx.moveTo(-0.84 * R, -0.44 * R);
-    ctx.quadraticCurveTo(-1.16 * R, 0.30 * R, -1.04 * R, 1.02 * R);
-    ctx.strokeStyle = 'rgba(20,30,50,1)';
-    ctx.lineWidth = 0.22 * R;
+    ctx.moveTo(-0.95 * R, -0.40 * R);
+    ctx.quadraticCurveTo(-1.24 * R, 0.32 * R, -1.06 * R, 1.02 * R);
+    ctx.strokeStyle = 'rgba(16,25,44,1)';
+    ctx.lineWidth = 0.26 * R;
     ctx.lineCap = 'round';
     ctx.stroke();
-    ctx.strokeStyle = tele ? 'rgba(255,70,90,' + (0.18 + 0.4 * hot) + ')' : 'rgba(110,220,255,0.16)';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = tele ? 'rgba(255,80,100,' + (0.22 + 0.4 * hot) + ')' : 'rgba(126,235,255,0.32)';
+    ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.lineCap = 'butt';
     ctx.beginPath();
-    ctx.arc(-1.04 * R, 1.06 * R, 0.10 * R, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(16,24,42,1)';
+    ctx.arc(-1.06 * R, 1.04 * R, 0.11 * R, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(16,25,44,1)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(110,220,255,0.28)';
-    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = tele ? 'rgba(255,90,110,0.7)' : 'rgba(126,235,255,0.45)';
+    ctx.lineWidth = 1.4;
     ctx.stroke();
 
     /* right arm + clock-hand sword */
@@ -1273,21 +1285,21 @@
     ctx.beginPath();
     ctx.moveTo(shx, shy);
     ctx.lineTo(ex, ey);
-    ctx.strokeStyle = 'rgba(22,32,54,1)';
-    ctx.lineWidth = 0.26 * R;
+    ctx.strokeStyle = 'rgba(18,28,48,1)';
+    ctx.lineWidth = 0.24 * R;
     ctx.lineCap = 'round';
     ctx.stroke();
-    ctx.strokeStyle = tele ? 'rgba(255,90,110,' + (0.25 + 0.55 * hot) + ')' : 'rgba(110,220,255,0.22)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = tele ? 'rgba(255,90,110,' + (0.3 + 0.5 * hot) + ')' : 'rgba(126,235,255,0.34)';
+    ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(ex, ey);
     ctx.lineTo(wx, wy);
-    ctx.strokeStyle = 'rgba(26,36,60,1)';
-    ctx.lineWidth = 0.22 * R;
+    ctx.strokeStyle = 'rgba(22,34,58,1)';
+    ctx.lineWidth = 0.21 * R;
     ctx.stroke();
-    ctx.strokeStyle = tele ? 'rgba(255,90,110,' + (0.3 + 0.6 * hot) + ')' : 'rgba(110,220,255,0.25)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = tele ? 'rgba(255,90,110,' + (0.3 + 0.5 * hot) + ')' : 'rgba(126,235,255,0.34)';
+    ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.lineCap = 'butt';
 
@@ -1366,28 +1378,45 @@
       var sl = S.slashes[i];
       var k = (S.anim - sl.t0) / sl.life;
       if (k < 0 || k > 1) continue;
-      var alpha = Math.pow(1 - k, 1.6);
-      var radius = L.R * (sl.sweep ? 3.0 : 2.3);
-      var span = sl.sweep ? 1.55 : 1.15;
-      ctx.save();
-      ctx.translate(L.cx, L.cy - L.R * 0.25);
-      ctx.rotate(sl.angle);
-      var g = ctx.createLinearGradient(-radius, 0, radius, 0);
-      g.addColorStop(0, 'rgba(255,120,90,0)');
-      g.addColorStop(0.5, 'rgba(255,225,235,' + (0.85 * alpha) + ')');
-      g.addColorStop(1, 'rgba(255,120,90,0)');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = (sl.sweep ? 26 : 16) * (1 - k * 0.55);
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.arc(0, 0, radius, -Math.PI / 2 - span / 2, -Math.PI / 2 + span / 2);
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.9 * alpha) + ')';
-      ctx.lineWidth = (sl.sweep ? 5 : 3.5) * (1 - k * 0.5);
-      ctx.beginPath();
-      ctx.arc(0, 0, radius, -Math.PI / 2 - span / 2, -Math.PI / 2 + span / 2);
-      ctx.stroke();
-      ctx.restore();
+      var alpha = Math.pow(1 - k, 1.5);
+
+      if (sl.sweep) {
+        /* wide horizontal sweep across the whole arena */
+        var hh = L.R * 1.1 * (1 - k * 0.55);
+        var gy = L.cy - L.R * 0.1;
+        var gs = ctx.createLinearGradient(0, gy - hh / 2, 0, gy + hh / 2);
+        gs.addColorStop(0, 'rgba(255,110,130,0)');
+        gs.addColorStop(0.45, 'rgba(255,210,220,' + (0.55 * alpha) + ')');
+        gs.addColorStop(0.5, 'rgba(255,255,255,' + (0.85 * alpha) + ')');
+        gs.addColorStop(0.55, 'rgba(255,210,220,' + (0.55 * alpha) + ')');
+        gs.addColorStop(1, 'rgba(255,110,130,0)');
+        ctx.fillStyle = gs;
+        ctx.fillRect(0, gy - hh / 2, W, hh);
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.75 * alpha) + ')';
+        ctx.fillRect(0, gy - 1.2, W, 2.4);
+      } else {
+        /* blade trail from the sword shoulder */
+        var px = L.cx + 0.80 * L.R, py = L.cy - 0.44 * L.R;
+        var rad = L.R * 1.62;
+        var a0 = -1.55, a1 = 0.95;
+        var gt = ctx.createLinearGradient(
+          px + Math.cos(a0) * rad, py + Math.sin(a0) * rad,
+          px + Math.cos(a1) * rad, py + Math.sin(a1) * rad
+        );
+        gt.addColorStop(0, 'rgba(255,150,170,0)');
+        gt.addColorStop(0.55, 'rgba(255,240,245,' + (0.75 * alpha) + ')');
+        gt.addColorStop(1, 'rgba(255,255,255,' + (0.95 * alpha) + ')');
+        ctx.strokeStyle = gt;
+        ctx.lineWidth = (L.R * 0.14) * (1 - k * 0.6) + 1;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(255,220,235,' + (0.8 * alpha) + ')';
+        ctx.shadowBlur = 18 * alpha;
+        ctx.beginPath();
+        ctx.arc(px, py, rad, a0, a1);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.lineCap = 'butt';
+      }
     }
   }
 
