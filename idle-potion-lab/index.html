@@ -191,7 +191,7 @@ window.addEventListener('unhandledrejection', function (e) {
 
   /* ---------- cauldron ---------- */
   .lab{ display:flex; flex-direction:column; gap:12px; }
-  .cauldronWrap{ position:relative; display:flex; flex-direction:column; align-items:center; }
+  .cauldronWrap{ position:relative; display:flex; flex-direction:column; align-items:center; padding-top:32px; }
   .potBtn{
     position:relative; display:block; width:min(74vw,292px); aspect-ratio:1/1;
     padding:0; border:0; background:none; cursor:pointer; border-radius:50%;
@@ -211,12 +211,15 @@ window.addEventListener('unhandledrejection', function (e) {
   .potGlow{ fill:var(--accent); opacity:.10; filter:blur(9px); transition:fill .45s ease; }
   .potBody{ fill:url(#gBody); stroke:#0a0708; stroke-width:2; }
   .potShine{ fill:none; stroke:rgba(255,255,255,.10); stroke-width:6; stroke-linecap:round; }
+  .potFoot{ fill:none; stroke:rgba(255,255,255,.05); stroke-width:3; stroke-linecap:round; }
   .rimOuter{ fill:url(#gRim); }
-  .rimInner{ fill:#120c11; }
+  .rimInner{ fill:#0e090d; }
+  .rimShadow{ fill:none; stroke:rgba(0,0,0,.5); stroke-width:4; }
   .rimEdge{ fill:none; stroke:rgba(255,255,255,.13); stroke-width:2; }
   .leg{ stroke:#2b2029; stroke-width:9; stroke-linecap:round; }
   .handle{ fill:none; stroke:#4b3943; stroke-width:7; stroke-linecap:round; }
   .liquid{ fill:var(--accent); filter:url(#fGlow); transition:fill .45s ease; }
+  .liquidSheen{ fill:#fff; opacity:.16; }
   .bub{ fill:#fff; opacity:.34; animation:bubbleUp var(--t,2.6s) ease-in infinite; animation-delay:var(--d,0s); }
   @keyframes bubbleUp{
     0%{ transform:translateY(6px) scale(.5); opacity:0; }
@@ -266,7 +269,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   .tapHint{
-    position:absolute; left:50%; top:6%; transform:translateX(-50%);
+    position:absolute; left:50%; top:-31px; transform:translateX(-50%);
     font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,238,214,.72);
     background:rgba(20,14,20,.7); border:1px solid var(--line); border-radius:999px;
     padding:5px 11px; white-space:nowrap; pointer-events:none;
@@ -505,39 +508,42 @@ window.addEventListener('unhandledrejection', function (e) {
               <feGaussianBlur stdDeviation="8" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
-            <clipPath id="clipLiquid"><ellipse cx="130" cy="113" rx="60" ry="13.5"/></clipPath>
+            <clipPath id="clipLiquid"><ellipse cx="130" cy="110" rx="56" ry="11.5"/></clipPath>
           </defs>
 
           <circle class="ringBg" cx="130" cy="130" r="118"/>
           <circle class="ringFg" id="ringFg" cx="130" cy="130" r="118" transform="rotate(-90 130 130)"/>
 
-          <ellipse class="potGlow" cx="130" cy="104" rx="78" ry="36"/>
+          <ellipse class="potGlow" cx="130" cy="100" rx="74" ry="32"/>
 
-          <path class="leg" d="M96 202 L89 221"/>
-          <path class="leg" d="M164 202 L171 221"/>
-          <path class="handle" d="M59 124 q-17 12 -5 28"/>
-          <path class="handle" d="M201 124 q17 12 5 28"/>
+          <path class="leg" d="M104 201 L95 221"/>
+          <path class="leg" d="M156 201 L165 221"/>
+          <path class="handle" d="M61 112 C 45 118, 45 142, 59 149"/>
+          <path class="handle" d="M199 112 C 215 118, 215 142, 201 149"/>
 
-          <path class="potBody" d="M61 113 C58 152 74 199 130 207 C186 199 202 152 199 113 Z"/>
-          <path class="potShine" d="M77 128 C77 162 90 190 112 200"/>
+          <path class="potBody" d="M62 108 C 55 150, 70 197, 130 207 C 190 197, 205 150, 198 108 Z"/>
+          <path class="potShine" d="M79 126 C 77 158, 89 186, 109 198"/>
+          <path class="potFoot" d="M112 206 C 124 209, 136 209, 148 206"/>
 
-          <ellipse class="rimOuter" cx="130" cy="112" rx="72" ry="19"/>
-          <ellipse class="rimInner" cx="130" cy="112" rx="63" ry="15.5"/>
-          <ellipse class="liquid" id="liquid" cx="130" cy="113" rx="60" ry="13.5"/>
+          <ellipse class="rimOuter" cx="130" cy="108" rx="70" ry="18.5"/>
+          <ellipse class="rimInner" cx="130" cy="108" rx="61" ry="14.5"/>
+          <ellipse class="rimShadow" cx="130" cy="108" rx="58" ry="13"/>
+          <ellipse class="liquid" id="liquid" cx="130" cy="110" rx="56" ry="11.5"/>
+          <ellipse class="liquidSheen" cx="130" cy="106.5" rx="38" ry="4.6"/>
 
           <g clip-path="url(#clipLiquid)" id="bubbleLayer">
-            <circle class="bub" cx="110" cy="117" r="3.1" style="--d:0s;--t:2.4s"/>
-            <circle class="bub" cx="126" cy="119" r="2.3" style="--d:.7s;--t:3.1s"/>
-            <circle class="bub" cx="142" cy="116" r="3.6" style="--d:1.4s;--t:2.7s"/>
-            <circle class="bub" cx="152" cy="119" r="2" style="--d:2s;--t:3.4s"/>
+            <circle class="bub" cx="112" cy="115" r="2.7" style="--d:0s;--t:2.4s"/>
+            <circle class="bub" cx="126" cy="117" r="2" style="--d:.7s;--t:3.1s"/>
+            <circle class="bub" cx="141" cy="114" r="3.1" style="--d:1.4s;--t:2.7s"/>
+            <circle class="bub" cx="151" cy="117" r="1.8" style="--d:2s;--t:3.4s"/>
           </g>
 
-          <path class="rimEdge" d="M58 112 A72 19 0 0 0 202 112"/>
+          <path class="rimEdge" d="M60 108 A70 18.5 0 0 0 200 108"/>
 
           <g class="steam" id="steamLayer">
-            <circle cx="110" cy="97" r="7" style="--d:0s"/>
-            <circle cx="132" cy="90" r="9" style="--d:1.2s"/>
-            <circle cx="151" cy="98" r="6" style="--d:2.4s"/>
+            <circle cx="112" cy="94" r="7" style="--d:0s"/>
+            <circle cx="132" cy="88" r="9" style="--d:1.2s"/>
+            <circle cx="150" cy="95" r="6" style="--d:2.4s"/>
           </g>
         </svg>
         <span class="tapHint" id="tapHint">Tap to stir</span>
