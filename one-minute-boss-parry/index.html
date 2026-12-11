@@ -136,6 +136,9 @@
   }
   #muteBtn:active{ transform:scale(.94); }
 
+  #hud,#hearts,#combo{ transition:opacity .28s ease; }
+  body:not(.playing) #hud, body:not(.playing) #hearts, body:not(.playing) #combo{ opacity:0; }
+
   /* ---------- screens ---------- */
   .screen{
     position:fixed; inset:0; z-index:20; display:none; flex-direction:column; align-items:center; justify-content:center;
@@ -215,12 +218,12 @@
 
   #shareNote{ font-size:10.5px; letter-spacing:.12em; color:#7ef3c4; height:14px; margin-top:8px; }
 
-  .footer{ margin-top:auto; padding-top:20px; display:flex; flex-direction:column; align-items:center; gap:10px; }
-  #kofi,.kofi{
+  .footer{ margin-top:28px; padding-top:20px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  #kofi,#kofiResult,.kofi{
     font-size:11.5px; letter-spacing:.06em; color:#b9c3da; text-decoration:none;
     border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:8px 18px; background:rgba(255,255,255,.04);
   }
-  #kofi:active,.kofi:active{ transform:scale(.98); }
+  #kofi:active,#kofiResult:active,.kofi:active{ transform:scale(.98); }
   #adSlot{
     width:min(320px, 78vw); height:50px; border:1px dashed rgba(255,255,255,.16); border-radius:8px;
     display:grid; place-items:center; font-size:8px; letter-spacing:.34em; color:rgba(255,255,255,.22);
@@ -597,6 +600,7 @@
     elCombo.classList.remove('on');
     elCombo.textContent = '';
     updateHUD(true);
+    document.body.classList.add('playing');
     elTutorial.classList.add('on');
     setTimeout(function(){ if (S && S.state === 'battle') elTutorial.classList.remove('on'); }, 3000);
     audioInit();
@@ -755,6 +759,7 @@
   function showResult(win, reason){
     if (!S) return;
     S.state = 'result';
+    document.body.classList.remove('playing');
     var total = S.perfect + S.good + S.miss;
     var pRate = total > 0 ? S.perfect / total : 0;
     var rank = calcRank(win, pRate, S.miss);
