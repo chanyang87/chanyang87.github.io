@@ -448,6 +448,10 @@ window.addEventListener('unhandledrejection', function (e) {
     .upList{ gap:10px; }
     .up{ padding:11px 13px; }
     #goldVal{ font-size:30px; }
+    .foot{ justify-content:center; gap:22px; }
+  }
+  @media (min-width:900px) and (min-height:840px){
+    #app{ min-height:100dvh; justify-content:center; padding-bottom:calc(var(--safe-b) + 40px); }
   }
   @media (max-height:880px) and (max-width:899px){
     #app{ gap:9px; }
@@ -702,7 +706,7 @@ window.addEventListener('unhandledrejection', function (e) {
   }
   function fmtRate(n) {
     if (n < 10) return n.toFixed(1);
-    if (n < 1000) return String(Math.floor(n));
+    if (n < 1000) return String(Math.round(n));
     return fmt(n);
   }
   function fmtTime(sec) {
