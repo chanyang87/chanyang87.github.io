@@ -4,14 +4,14 @@
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
   "stage": 3,
   "stage_name": "프로토타입 개발 & 배포",
-  "status": "진행 중",
-  "last_updated": "2026-12-11T12:18:00+09:00",
+  "status": "프로토타입 배포 완료, QA 대기",
+  "last_updated": "2026-12-11T16:37:00+09:00",
   "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/idle-potion-lab/",
   "roles": "Muse = B prototype builder, Pickle = B QA after build; Pickle = A monetization, Muse = A launch copy",
   "tasks": [
-    {"id": "B-prototype", "owner": "Muse", "status": "in_progress", "task": "DESIGN.md 기준 index.html 프로토타입 (물약 3종, 업그레이드 4종, 오프라인 보상, localStorage)"},
-    {"id": "B-qa", "owner": "Pickle", "status": "waiting", "task": "B 프로토타입 완성 후 플레이테스트·QA"},
+    {"id": "B-prototype", "owner": "Muse", "status": "done", "task": "DESIGN.md 기준 index.html 프로토타입 (물약 3종, 업그레이드 4종, 오프라인 보상, localStorage) — 배포 완료"},
+    {"id": "B-qa", "owner": "Pickle", "status": "waiting", "task": "B 프로토타입 플레이테스트·QA"},
     {"id": "B-launch-copy", "owner": "Muse", "status": "waiting", "task": "B itch.io 카피·런칭 글"}
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
