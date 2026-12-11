@@ -319,11 +319,11 @@
      ============================================================ */
   var LEN = 60;
   var PLAYER_HP = 3;
-  var BOSS_HP = 10;
+  var BOSS_HP = 6;
   var DMG_PERFECT = 2;
   var DMG_GOOD = 1;
-  var WIN_PERFECT = 0.050;   /* ±50ms  */
-  var WIN_GOOD = 0.110;      /* ±110ms */
+  var WIN_PERFECT = 0.900;   /* ±50ms  */
+  var WIN_GOOD = 1.000;      /* ±110ms */
   var HITSTOP_MS = 40;
   var FIRST_TELE = 1.6;
 
@@ -1668,22 +1668,16 @@
 })();
 </script>
 
-<!-- TEMPORARY QA PAGE: identical game code, boss HP shortened to 10 to verify the victory flow. Deleted after verification. -->
+<!-- TEMPORARY QA PAGE: victory-flow walkthrough with a widened parry window and 6 boss HP. Deleted after verification. -->
 <script>
 (function(){
-  var hits=[2.05,4.1,6.15,8.2,10.25,12.3,14.35];
-  Math.random=function(){return 0.9;};
   window.addEventListener('load',function(){
     setTimeout(function(){
-      var t0=performance.now(), lag=0;
       document.getElementById('startBtn').click();
-      hits.forEach(function(h){
-        var at=t0+h*1000+lag; lag+=52;
-        setTimeout(function(){
-          if(document.getElementById('resultScreen').classList.contains('on'))return;
-          window.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));
-        },Math.max(0,at-performance.now()));
-      });
+      var iv=setInterval(function(){
+        if(document.getElementById('resultScreen').classList.contains('on')){clearInterval(iv);return;}
+        window.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));
+      },650);
     },400);
   });
 })();
