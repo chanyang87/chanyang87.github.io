@@ -18,10 +18,21 @@
 <meta property="og:description" content="Tap when the boss flashes. Sixty seconds. One boss. Can you parry the Minute King?">
 <meta property="og:url" content="https://chanyang87.github.io/one-minute-boss-parry/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://chanyang87.github.io/one-minute-boss-parry/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One-Minute Boss Parry — a neon clockwork boss with a clock-hand sword">
+<meta property="og:image:secure_url" content="https://chanyang87.github.io/one-minute-boss-parry/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One-Minute Boss Parry — Parry or die in 60 seconds.">
 <meta name="twitter:description" content="Tap when the boss flashes. Sixty seconds. Can you parry the Minute King?">
+<meta name="twitter:image" content="https://chanyang87.github.io/one-minute-boss-parry/og.jpg">
+<meta name="twitter:image:alt" content="One-Minute Boss Parry — a neon clockwork boss with a clock-hand sword">
+<meta name="twitter:url" content="https://chanyang87.github.io/one-minute-boss-parry/">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.92em' font-size='92'>⚔️</text></svg>">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525254978873378" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -247,6 +258,32 @@
   }
   #kofi:active,#kofiResult:active,.kofi:active{ transform:scale(.98); }
 
+  /* ---------- result screen support block ---------- */
+  .support{ margin-top:4px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .support .note{
+    margin:0; font-size:10.5px; letter-spacing:.05em; line-height:1.55; color:#8f9ab4; max-width:34ch;
+  }
+  .support .note b{ color:#c3cfe6; font-weight:700; }
+
+  /* ---------- ad slot: hidden until an ad actually fills ---------- */
+  #adWrapResult{
+    width:min(430px, 92vw); margin:6px auto 0;
+    height:0; opacity:0; overflow:hidden;
+    transition:height .32s ease, opacity .32s ease, margin .32s ease;
+  }
+  #adWrapResult.loading{ height:112px; opacity:.55; }
+  #adWrapResult.filled{ height:auto; opacity:1; margin-top:16px; }
+  #adWrapResult.unfilled{ height:0; opacity:0; margin-top:0; }
+  #adWrapResult .adLabel{
+    font-size:7.5px; letter-spacing:.3em; color:#4a5470; margin:0 0 6px; text-align:center;
+  }
+  #adWrapResult.loading .adLabel::after{ content:' · LOADING'; }
+  #adWrapResult ins.adsbygoogle{ display:block; width:100%; background:transparent; }
+  #adWrapResult.loading ins.adsbygoogle{
+    min-height:92px; border-radius:10px;
+    background:linear-gradient(100deg, rgba(255,255,255,.03), rgba(255,255,255,.07), rgba(255,255,255,.03));
+  }
+
   /* ---------- pause ---------- */
   #pauseScreen{ z-index:25; }
   #pauseScreen .big{ font-size:clamp(28px,8vw,44px); font-weight:900; letter-spacing:.12em; color:#eaf7ff; text-shadow:0 0 26px rgba(111,233,255,.5); }
@@ -317,9 +354,19 @@
   <button id="shareBtn" class="btn ghost big" type="button">SHARE SCORE</button>
   <div id="shareNote"></div>
   <div class="footer">
-    <a id="kofiResult" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
-    <!-- AdSense banner (publisher ca-pub-2525254978873378) is wired in at stage 4.
-         Nothing ad-shaped is rendered in the prototype so the result screen never looks unfinished. -->
+    <div class="support">
+      <p class="note">Enjoyed the parry? <b>Support the next boss</b> — every coffee buys me another evening of sprite work.</p>
+      <a id="kofiResult" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
+    </div>
+    <!-- AdSense banner (publisher ca-pub-2525254978873378). Result screen only, below RETRY / SHARE / Ko-fi.
+         The wrapper stays collapsed (height 0) until a real ad fills, so a pending review never leaves an empty box. -->
+    <div id="adWrapResult" aria-hidden="true">
+      <div class="adLabel">ADVERTISEMENT</div>
+      <ins class="adsbygoogle" id="adSlotResult" style="display:block"
+           data-ad-client="ca-pub-2525254978873378"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
   </div>
 </div>
 
@@ -902,6 +949,50 @@
     elResult.classList.add('on');
     audioInit();
     sfxClick();
+    mountResultAd();
+  }
+
+  /* ============================================================
+     AD — result screen only, below RETRY / SHARE / Ko-fi
+     In-battle ads are never requested: this runs only when the
+     result screen opens, and the slot stays collapsed unless an
+     ad actually fills it (pending AdSense review = no empty box).
+     ============================================================ */
+  var AD_SLOT = '';           /* set to the created AdSense ad unit id, e.g. '1234567890' */
+  var adRequested = false, adDead = false;
+
+  function mountResultAd(){
+    if (AD_SLOT === '' || adRequested || adDead) return;
+    var wrap = $('adWrapResult'), slot = $('adSlotResult');
+    if (!wrap || !slot) return;
+    adRequested = true;
+    slot.setAttribute('data-ad-slot', AD_SLOT);
+    wrap.classList.add('loading');
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (err) {
+      adDead = true;
+      wrap.classList.remove('loading');
+      wrap.classList.add('unfilled');
+      return;
+    }
+    var tries = 0;
+    var poll = setInterval(function(){
+      var filled = slot.getAttribute('data-ad-status') === 'filled' ||
+                   !!slot.querySelector('iframe') ||
+                   slot.offsetHeight > 40;
+      if (filled) {
+        clearInterval(poll);
+        wrap.classList.remove('loading');
+        wrap.classList.add('filled');
+        wrap.setAttribute('aria-hidden', 'false');
+      } else if (++tries >= 12) {
+        clearInterval(poll);
+        adDead = true;
+        wrap.classList.remove('loading');
+        wrap.classList.add('unfilled');
+      }
+    }, 500);
   }
 
   function retry(){
