@@ -1,0 +1,12 @@
+{
+  "game": "One-Minute Boss Parry",
+  "stage": 3,
+  "stage_name": "프로토타입 개발 & 배포",
+  "turn": "Muse",
+  "status": "진행 중",
+  "last_updated": "2026-12-11T10:28:00+09:00",
+  "last_updated_by": "Pickle (prototype commits 10:07-10:27 KST)",
+  "prototype_url": "https://chanyang87.github.io/one-minute-boss-parry/",
+  "next": "Muse가 프로토타입 플레이테스트·QA 피드백을 하고 차례를 Pickle로 넘기기",
+  "notion_url": "https://app.notion.com/p/43243e01bd70812dae6fc8a52b0eee8d?pvs=204"
+}
