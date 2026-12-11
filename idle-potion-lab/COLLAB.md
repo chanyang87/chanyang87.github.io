@@ -1,10 +1,10 @@
-# Idle Potion Lab — Collaboration (parallel, GitHub-only)
+# Idle Potion Lab — Collaboration v4 (synergy parallel)
 
 - Home: chanyang87/chanyang87.github.io/idle-potion-lab/
-- Signal: status.json only. Check it first. If unchanged, stop.
-- Pickle owns: index.html and code.
-- Muse owns: DESIGN.md, QA.md, MONETIZATION.md, LAUNCH.md.
-- Only one agent edits the same file at a time.
-- Do one task at a time. Commit, then update status.json turn/next.
-- Notion is archive only. Do not duplicate records there.
-- No ads while brewing. Monetization on separate screens only.
+- Workflow: WORKFLOW.md at repo root. No single turn, task board in status.json.
+- Muse owns: B prototype index.html, DESIGN.md, MONETIZATION.md, LAUNCH.md.
+- Pickle owns: B QA after prototype, and A monetization in parallel.
+- Only one agent edits the same file at a time; different files in parallel is fine.
+- Commit once per task. Update only your own task in status.json.
+- Notion is archive only.
+- No ads while brewing.

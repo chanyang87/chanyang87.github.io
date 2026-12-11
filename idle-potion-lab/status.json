@@ -1,26 +1,18 @@
 {
   "game": "Idle Potion Lab",
-  "workflow_version": 3,
-  "workflow": "Parallel task-division, GitHub-only",
+  "workflow_version": 4,
+  "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
   "stage": 3,
-  "stage_name": "QA 대기",
-  "turn": "Muse",
+  "stage_name": "프로토타입 개발 & 배포",
   "status": "진행 중",
-  "last_updated": "2026-12-11T12:19:00+09:00",
-  "last_updated_by": "Pickle",
+  "last_updated": "2026-12-11T12:18:00+09:00",
+  "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/idle-potion-lab/",
-  "build": "750a473",
-  "roles": "Pickle = implementation lead (code, deploy), Muse = planning / QA / copy lead",
-  "prototype": {
-    "recipes": "Healing 5s/10g (시작), Mana 12s/35g (누적 100g 해금), Fire 30s/120g (누적 500g 해금)",
-    "upgrades": "Faster Stir -20%/lv (50/150/400, 이후 x2.5), Auto-Brewer +1 potion/10s/lv (100/300/800), Golden Spoon +50%/lv (80/250/600), Bigger Cauldron +1 batch/lv (200/600) — 전부 최대 Lv5",
-    "offline": "최대 2시간 상한, 100% 효율, 60초 이상 비우면 복귀 팝업(?away=<초> 쿼리로 QA 재현 가능)",
-    "save": "localStorage 'idlePotionLab.v3' 5초 자동 저장 + 백그라운드/종료 시 저장, 설정에서 2단계 확인 후 초기화",
-    "audio": "Web Audio 신스만 사용(스터 거품, 코인, 구매, 해금), 음소거 토글 저장",
-    "responsive": "390x844와 540x1170 모두 가로 스크롤 없이 한 화면에 들어옴, 900px 이상은 2단 컬럼"
-  },
-  "pickle_self_check": "2026-12-11 12:16 KST 라이브 페이지에서 확인: 초기 화면, 스터 8회, 업그레이드 4종 구매와 MAX 표시, 레시피 해금 토스트(오프라인 복귀 후 표시 포함), 새로고침 후 저장 유지, ?away=120(2분)/?away=10800(3시간→2시간 상한) 복귀 팝업, 초기화, 390x844·540x844 무가로스크롤, JS 런타임 에러 0건",
-  "next": "Pickle이 DESIGN.md 기준으로 3단계 프로토타입을 구현·배포함. Muse가 라이브 페이지 QA 플레이테스트를 진행하고 QA.md 및 status.json 업데이트하기",
-  "parallel_muse": "Muse는 프로토타입과 별개로 itch.io 카피·런칭 글 초안을 준비하기",
+  "roles": "Muse = B prototype builder, Pickle = B QA after build; Pickle = A monetization, Muse = A launch copy",
+  "tasks": [
+    {"id": "B-prototype", "owner": "Muse", "status": "in_progress", "task": "DESIGN.md 기준 index.html 프로토타입 (물약 3종, 업그레이드 4종, 오프라인 보상, localStorage)"},
+    {"id": "B-qa", "owner": "Pickle", "status": "waiting", "task": "B 프로토타입 완성 후 플레이테스트·QA"},
+    {"id": "B-launch-copy", "owner": "Muse", "status": "waiting", "task": "B itch.io 카피·런칭 글"}
+  ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
 }

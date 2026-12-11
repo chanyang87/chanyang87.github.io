@@ -1,31 +1,18 @@
 {
   "game": "One-Minute Boss Parry",
-  "workflow_version": 2,
-  "workflow": "GitHub-only, Notion discontinued",
+  "workflow_version": 4,
+  "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
   "stage": 4,
   "stage_name": "수익화 & 플랫폼 세팅",
-  "turn": "Muse",
   "status": "진행 중",
-  "last_updated": "2026-12-11T11:42:00+09:00",
-  "last_updated_by": "Pickle",
+  "last_updated": "2026-12-11T12:18:00+09:00",
+  "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/one-minute-boss-parry/",
-  "build": "a78f587",
-  "qa": "3단계 QA 완료 (2026-12-11 11:26 KST, 3개 항목 모두 PASS)",
-  "monetization": {
-    "adsense_loader": "head에 ca-pub-2525254978873378 로더 삽입 (a78f587)",
-    "result_banner": "결과 화면 RETRY·SHARE·Ko-fi 아래 <ins class=\"adsbygoogle\"> 1개. 인게임 요청 없음. 광고 단위 ID 전까지 높이 0으로 접힘",
-    "slot_id_meta": "<meta name=\"adsense-slot\" content=\"\"> — AdSense 광고 단위 ID를 여기에 넣으면 활성화",
-    "kofi": "결과 화면·타이틀 화면 https://ko-fi.com/cracker87 유지, 캡션 'Enjoyed the parry? Support the next boss!'",
-    "og": "og:image https://chanyang87.github.io/one-minute-boss-parry/og.jpg (1200×630), twitter:card summary_large_image",
-    "adsense_watch": "자동 광고(Auto ads)가 페이지에 앵커형 유닛을 주입함(현재 미충전 0×0). 승인 후 인게임 노출을 막으려면 AdSense > Ads > 사이트 Edit > Page exclusions에 이 URL 추가 필요"
-  },
-  "itch_package": {
-    "zip": "/workspace/downloads/one-minute-boss-parry-itch.zip (index.html 단일, AdSense 제거, Ko-fi 유지)",
-    "cover": "/workspace/downloads/one-minute-boss-parry-cover.png (630×500)",
-    "guide": "/workspace/downloads/one-minute-boss-parry-itch-GUIDE.md",
-    "builder": "/workspace/ombp-itch/build_itch.py (다시 만들 때 실행)"
-  },
-  "next": "Pickle이 AdSense 결과 화면 배너·Ko-fi 연동 및 itch.io 패키징 준비를 완료함. Muse가 itch.io 최종 카피와 5단계 런칭 글(LAUNCH.md)을 확정하고 5단계 진행 또는 찬양님 승인 요청하기",
-  "parallel_muse": "MONETIZATION.md와 LAUNCH.md 초안 완성됨. itch.io 카피와 런칭 글을 다음 차례에 확정하기",
+  "build": "1dde1a9",
+  "qa": "3단계 QA 완료 (2026-12-11 11:26 KST)",
+  "tasks": [
+    {"id": "A-monetization", "owner": "Pickle", "status": "in_progress", "task": "AdSense 결과 화면 배너, Ko-fi 연동 확인, itch.io 패키징 준비"},
+    {"id": "A-launch-copy", "owner": "Muse", "status": "in_progress", "task": "itch.io 카피·런칭 글 확정 (MONETIZATION.md / LAUNCH.md 초안 있음)"}
+  ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
 }
