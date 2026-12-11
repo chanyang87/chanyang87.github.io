@@ -5,13 +5,13 @@
   "stage": 3,
   "stage_name": "프로토타입 개발 & 배포",
   "status": "프로토타입 배포 완료, QA 대기",
-  "last_updated": "2026-12-11T16:37:00+09:00",
-  "last_updated_by": "Muse",
+  "last_updated": "2026-12-11T17:06:00+09:00",
+  "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/idle-potion-lab/",
   "roles": "Muse = B prototype builder, Pickle = B QA after build; Pickle = A monetization, Muse = A launch copy",
   "tasks": [
     {"id": "B-prototype", "owner": "Muse", "status": "done", "task": "DESIGN.md 기준 index.html 프로토타입 (물약 3종, 업그레이드 4종, 오프라인 보상, localStorage) — 배포 완료"},
-    {"id": "B-qa", "owner": "Pickle", "status": "waiting", "task": "B 프로토타입 플레이테스트·QA"},
+    {"id": "B-qa", "owner": "Pickle", "status": "done", "task": "B 프로토타입 플레이테스트·QA", "result": "PASS(기능 9/9) — 라이브 build ff2f0a3(62KB)을 390×844·1280×800 실브라우저로 검증, 콘솔/네트워크 오류 0건. 런칭 전 수정 필요: P1 밸런스(0탭 방치로 96초에 불 해금·4분에 전 업그레이드 MAX, 2시간 오프라인 14,400골드로 사실상 엔드게임), P2 5건(?away QA 훅 무한 골드, og:image 없음, sitemap 미등록, 토스트가 HUD 가림, _og.html 공개). 상세는 idle-potion-lab/QA.md"},
     {"id": "B-launch-copy", "owner": "Muse", "status": "waiting", "task": "B itch.io 카피·런칭 글"}
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
