@@ -1098,23 +1098,24 @@
     drawGear(1.08 * R, -0.02 * R, 0.74 * R, -anim * 0.30, 'rgba(255,90,168,0.16)', 'rgba(255,90,168,0.04)');
 
     /* cloak */
-    var cg = ctx.createLinearGradient(0, -R * 0.8, 0, R * 1.9);
+    var cg = ctx.createLinearGradient(0, -R * 0.8, 0, R * 2.6);
     cg.addColorStop(0, 'rgba(16,24,42,0.99)');
-    cg.addColorStop(0.55, 'rgba(9,13,24,0.99)');
-    cg.addColorStop(1, 'rgba(4,6,12,0.55)');
+    cg.addColorStop(0.45, 'rgba(9,13,24,0.99)');
+    cg.addColorStop(0.72, 'rgba(6,9,17,0.72)');
+    cg.addColorStop(1, 'rgba(4,6,12,0)');
     ctx.beginPath();
     ctx.moveTo(-0.18 * R, -0.66 * R);
-    ctx.bezierCurveTo(-0.92 * R, -0.80 * R, -1.24 * R, -0.05 * R, -1.45 * R, 1.90 * R);
-    ctx.lineTo(1.45 * R, 1.90 * R);
+    ctx.bezierCurveTo(-0.92 * R, -0.80 * R, -1.24 * R, -0.05 * R, -1.42 * R, 2.60 * R);
+    ctx.lineTo(1.42 * R, 2.60 * R);
     ctx.bezierCurveTo(1.24 * R, -0.05 * R, 0.92 * R, -0.80 * R, 0.18 * R, -0.66 * R);
     ctx.closePath();
     ctx.fillStyle = cg;
     ctx.fill();
-    var rim = ctx.createLinearGradient(0, -0.7 * R, 0, 1.9 * R);
+    var rim = ctx.createLinearGradient(0, -0.7 * R, 0, 2.6 * R);
     var rimCol = tele ? '255,70,92' : '110,220,255';
-    rim.addColorStop(0, 'rgba(' + rimCol + ',' + (tele ? (0.35 + 0.55 * hot) : 0.34) + ')');
-    rim.addColorStop(0.55, 'rgba(' + rimCol + ',' + (tele ? (0.2 + 0.4 * hot) : 0.16) + ')');
-    rim.addColorStop(1, 'rgba(' + rimCol + ',0)');
+    rim.addColorStop(0, 'rgba(' + rimCol + ',' + (tele ? (0.40 + 0.55 * hot) : 0.42) + ')');
+    rim.addColorStop(0.35, 'rgba(' + rimCol + ',' + (tele ? (0.22 + 0.45 * hot) : 0.20) + ')');
+    rim.addColorStop(0.62, 'rgba(' + rimCol + ',0)');
     ctx.lineWidth = 1.7;
     ctx.strokeStyle = rim;
     ctx.shadowColor = tele ? 'rgba(255,60,80,' + (0.4 + 0.5 * hot) + ')' : 'rgba(110,220,255,0.3)';
@@ -1125,9 +1126,9 @@
     /* collar / cape fold lines */
     ctx.beginPath();
     ctx.moveTo(-0.19 * R, -0.62 * R);
-    ctx.quadraticCurveTo(-0.55 * R, 0.25 * R, -0.72 * R, 1.7 * R);
+    ctx.quadraticCurveTo(-0.55 * R, 0.25 * R, -0.70 * R, 2.4 * R);
     ctx.moveTo(0.19 * R, -0.62 * R);
-    ctx.quadraticCurveTo(0.55 * R, 0.25 * R, 0.72 * R, 1.7 * R);
+    ctx.quadraticCurveTo(0.55 * R, 0.25 * R, 0.70 * R, 2.4 * R);
     ctx.strokeStyle = 'rgba(120,200,255,0.10)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
@@ -1402,8 +1403,8 @@
       } else {
         /* blade trail from the sword shoulder */
         var px = L.cx + 0.80 * L.R, py = L.cy - 0.44 * L.R;
-        var rad = L.R * 1.62;
-        var a0 = -1.55, a1 = 0.95;
+        var rad = L.R * 1.40;
+        var a0 = -1.55, a1 = 0.85;
         var gt = ctx.createLinearGradient(
           px + Math.cos(a0) * rad, py + Math.sin(a0) * rad,
           px + Math.cos(a1) * rad, py + Math.sin(a1) * rad
@@ -1412,7 +1413,7 @@
         gt.addColorStop(0.55, 'rgba(255,240,245,' + (0.75 * alpha) + ')');
         gt.addColorStop(1, 'rgba(255,255,255,' + (0.95 * alpha) + ')');
         ctx.strokeStyle = gt;
-        ctx.lineWidth = (L.R * 0.14) * (1 - k * 0.6) + 1;
+        ctx.lineWidth = (L.R * 0.085) * (1 - k * 0.6) + 1;
         ctx.lineCap = 'round';
         ctx.shadowColor = 'rgba(255,220,235,' + (0.8 * alpha) + ')';
         ctx.shadowBlur = 18 * alpha;
