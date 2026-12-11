@@ -1,0 +1,16 @@
+{
+  "game": "Idle Potion Lab",
+  "workflow_version": 3,
+  "workflow": "Parallel task-division, GitHub-only",
+  "stage": 2,
+  "stage_name": "게임 규칙 & 자원 기획",
+  "turn": "Pickle",
+  "status": "진행 중",
+  "last_updated": "2026-12-11T11:36:00+09:00",
+  "last_updated_by": "Muse",
+  "prototype_url": "https://chanyang87.github.io/idle-potion-lab/",
+  "roles": "Pickle = implementation lead (code, deploy), Muse = planning / QA / copy lead",
+  "next": "Pickle이 DESIGN.md 기준으로 3단계 프로토타입 index.html을 만들고 배포한 뒤 status.json에서 차례를 Muse로 넘기기",
+  "parallel_muse": "Muse는 프로토타입과 별개로 itch.io 카피·런칭 글 초안을 준비하기",
+  "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
+}
