@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>OG card</title>
+<style>
+  @font-face{font-family:"x";src:local("Georgia")}
+  html,body{margin:0;padding:0;background:#0e0b10}
+  #card{
+    position:relative; width:1200px; height:630px; overflow:hidden;
+    display:flex; align-items:center; gap:20px; padding:0 76px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:#f7efe3;
+    background:
+      radial-gradient(90% 90% at 78% 42%, rgba(87,224,140,.20) 0%, rgba(87,224,140,0) 58%),
+      radial-gradient(120% 70% at 20% -10%, #3d2635 0%, rgba(61,38,53,0) 62%),
+      radial-gradient(90% 50% at 50% 112%, #16271f 0%, rgba(22,39,31,0) 60%),
+      #0e0b10;
+  }
+  #card::after{ content:""; position:absolute; inset:0; background:radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); }
+  .copy{ position:relative; z-index:2; flex:1 1 auto; max-width:620px; }
+  .eyebrow{
+    display:inline-block; font-size:15px; letter-spacing:.34em; text-transform:uppercase;
+    color:rgba(255,209,102,.85); border:1px solid rgba(255,209,102,.35);
+    padding:7px 14px; border-radius:999px; margin-bottom:26px;
+    background:rgba(255,209,102,.07);
+  }
+  h1{
+    margin:0; font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    font-size:86px; line-height:1.02; font-weight:600; letter-spacing:-.5px;
+    text-shadow:0 10px 40px rgba(0,0,0,.6);
+  }
+  .tag{ margin:22px 0 0; font-size:33px; font-weight:700; color:#ffd166; letter-spacing:.2px; }
+  .tag2{ margin:6px 0 0; font-size:25px; color:#b9a89f; }
+  .chips{ margin-top:30px; display:flex; gap:10px; flex-wrap:wrap; }
+  .chips span{
+    font-size:16px; color:#c9b9af; padding:8px 15px; border-radius:999px;
+    background:rgba(255,238,214,.06); border:1px solid rgba(255,238,214,.13);
+  }
+  .art{ position:relative; z-index:2; width:520px; height:520px; flex:0 0 auto; }
+  .art svg{ width:100%; height:100%; display:block; overflow:visible }
+  .ringBg{ fill:none; stroke:rgba(255,238,214,.08); stroke-width:7 }
+  .ringFg{ fill:none; stroke:#57e08c; stroke-width:7; stroke-linecap:round; stroke-dasharray:741.4 741.4; stroke-dashoffset:150;
+    filter:drop-shadow(0 0 9px rgba(87,224,140,.75)) }
+  .potGlow{ fill:#57e08c; opacity:.13; filter:blur(10px) }
+  .potBody{ fill:url(#gBody); stroke:#0a0708; stroke-width:2 }
+  .potShine{ fill:none; stroke:rgba(255,255,255,.10); stroke-width:6; stroke-linecap:round }
+  .rimOuter{ fill:url(#gRim) }
+  .rimInner{ fill:#0e090d }
+  .rimShadow{ fill:none; stroke:rgba(0,0,0,.5); stroke-width:4 }
+  .rimEdge{ fill:none; stroke:rgba(255,255,255,.13); stroke-width:2 }
+  .leg{ stroke:#2b2029; stroke-width:9; stroke-linecap:round }
+  .handle{ fill:none; stroke:#4b3943; stroke-width:7; stroke-linecap:round }
+  .liquid{ fill:#57e08c; filter:url(#fGlow) }
+  .liquidSheen{ fill:#fff; opacity:.16 }
+  .foot{ position:absolute; z-index:3; left:78px; bottom:34px; font-size:17px; color:#6f615c; letter-spacing:.04em }
+</style></head>
+<body>
+<div id="card">
+  <div class="copy">
+    <span class="eyebrow">A cozy idle game</span>
+    <h1>Idle Potion&nbsp;Lab</h1>
+    <p class="tag">Brew. Sell. Grow.</p>
+    <p class="tag2">Even while you sleep.</p>
+    <div class="chips"><span>3 potions</span><span>4 upgrades</span><span>2h offline brewing</span></div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 260 260" aria-hidden="true">
+      <defs>
+        <radialGradient id="gBody" cx="42%" cy="22%" r="84%">
+          <stop offset="0%" stop-color="#4a3943"/><stop offset="45%" stop-color="#2b2029"/><stop offset="100%" stop-color="#15100f"/>
+        </radialGradient>
+        <linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7d6673"/><stop offset="55%" stop-color="#3a2c35"/><stop offset="100%" stop-color="#211a20"/>
+        </linearGradient>
+        <filter id="fGlow" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="gEdge" cx="50%" cy="36%" r="70%">
+          <stop offset="52%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".5"/>
+        </radialGradient>
+        <clipPath id="clipLiquid"><ellipse cx="130" cy="110" rx="56" ry="11.5"/></clipPath>
+      </defs>
+      <circle class="ringBg" cx="130" cy="130" r="118"/>
+      <circle class="ringFg" cx="130" cy="130" r="118" transform="rotate(-90 130 130)"/>
+      <ellipse class="potGlow" cx="130" cy="100" rx="74" ry="32"/>
+      <path class="leg" d="M104 201 L95 221"/><path class="leg" d="M156 201 L165 221"/>
+      <path class="handle" d="M61 112 C 45 118, 45 142, 59 149"/><path class="handle" d="M199 112 C 215 118, 215 142, 201 149"/>
+      <path class="potBody" d="M62 108 C 55 150, 70 197, 130 207 C 190 197, 205 150, 198 108 Z"/>
+      <path class="potShine" d="M79 126 C 77 158, 89 186, 109 198"/>
+      <ellipse class="rimOuter" cx="130" cy="108" rx="70" ry="18.5"/>
+      <ellipse class="rimInner" cx="130" cy="108" rx="61" ry="14.5"/>
+      <ellipse class="rimShadow" cx="130" cy="108" rx="58" ry="13"/>
+      <ellipse class="liquid" cx="130" cy="110" rx="56" ry="11.5"/>
+      <ellipse cx="130" cy="110" rx="56" ry="11.5" fill="url(#gEdge)"/>
+      <ellipse class="liquidSheen" cx="130" cy="106.5" rx="38" ry="4.6"/>
+      <g clip-path="url(#clipLiquid)">
+        <circle cx="112" cy="114" r="3" fill="#fff" opacity=".35"/>
+        <circle cx="141" cy="113" r="3.4" fill="#fff" opacity=".3"/>
+      </g>
+      <path class="rimEdge" d="M60 108 A70 18.5 0 0 0 200 108" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"/>
+    </svg>
+  </div>
+  <div class="foot">chanyang87.github.io/idle-potion-lab</div>
+</div>
+</body></html>
