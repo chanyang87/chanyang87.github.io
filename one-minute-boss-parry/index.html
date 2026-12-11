@@ -100,12 +100,19 @@
   .life.lost{ border-color:rgba(255,255,255,.14); background:rgba(255,255,255,.02); box-shadow:none; opacity:.32; transform:rotate(45deg) scale(.86); }
 
   /* ---------- judgement ---------- */
-  #judge{ position:fixed; inset:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+  #judge{
+    position:fixed; left:0; right:0; top:calc(126px + var(--safe-t)); z-index:6;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    pointer-events:none;
+  }
   #judgeText{
-    font-size:clamp(38px, 11.5vw, 88px); font-weight:900; letter-spacing:.01em; opacity:0;
+    font-size:clamp(30px, 8vw, 56px); font-weight:900; letter-spacing:.02em; opacity:0;
     line-height:1; will-change:transform, opacity;
   }
-  #judgeSub{ margin-top:10px; font-size:clamp(10px,2.9vw,13px); letter-spacing:.28em; color:#9aa3bd; opacity:0; }
+  #judgeSub{
+    margin-top:6px; font-size:clamp(11px,3vw,13.5px); letter-spacing:.22em; color:#dbe5fa; opacity:0;
+    font-weight:700; text-shadow:0 0 10px rgba(0,0,0,0.8);
+  }
   #judgeSub.show{ animation:subIn .9s ease-out forwards; }
   @keyframes subIn{ 0%{opacity:0} 15%{opacity:.9} 65%{opacity:.75} 100%{opacity:0} }
   #judgeText.perfect{ color:#fff; text-shadow:0 0 20px #6fe9ff, 0 0 60px rgba(111,233,255,.75), 0 0 120px rgba(111,233,255,.4); }
@@ -169,10 +176,20 @@
   }
   .tagline{ margin:16px 0 0; color:#c9d2ea; font-size:clamp(12.5px, 3.5vw, 17px); letter-spacing:.03em; line-height:1.5; }
   .tagline b{ color:#fff; }
-  .howline{ margin:22px 0 0; font-size:11.5px; letter-spacing:.06em; color:#8b93ac; line-height:1.8; }
+  .howline{
+    margin:20px auto 0; max-width:min(450px, 92vw);
+    font-size:12px; letter-spacing:.04em; color:#d8e4fc; line-height:1.75;
+    background:rgba(8, 16, 28, 0.78);
+    border:1px solid rgba(111, 233, 255, 0.28);
+    border-radius:12px; padding:12px 18px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.45), inset 0 0 16px rgba(111,233,255,0.06);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .howline b{ color:#6fe9ff; font-weight:700; text-shadow:0 0 8px rgba(111,233,255,0.4); }
   .howline kbd{
-    display:inline-block; padding:2px 7px; border-radius:5px; border:1px solid rgba(255,255,255,.2);
-    background:rgba(255,255,255,.07); font:inherit; font-size:10.5px; color:#dbe4fa; letter-spacing:.1em;
+    display:inline-block; padding:2px 8px; border-radius:5px; border:1px solid rgba(111,233,255,.35);
+    background:rgba(111,233,255,.14); font:inherit; font-size:11px; color:#ffffff; letter-spacing:.08em;
+    font-weight:700;
   }
 
   .btn{
@@ -729,7 +746,15 @@
       var a = Math.abs(d);
       if (a < bestAbs) { bestAbs = a; cand = s; }
     }
-    if (!cand) return; /* idle tap: no cost, no reward */
+    if (!cand) {
+      /* Idle tap while no strike is in wind-up */
+      if (!S.practiceDone) {
+        showJudge('PRACTICE', 'early', 'PRACTICE · NO HEART LOST');
+        sfxWhiff();
+        setTip('WAIT FOR RED FLASH — FIRST MISS IS FREE', 0);
+      }
+      return;
+    }
 
     if (bestAbs <= WIN_PERFECT)      perfectParry(cand);
     else if (bestAbs <= WIN_GOOD)    goodParry(cand);
@@ -781,7 +806,7 @@
     S.shake = Math.max(S.shake, 3);
     S.flash = Math.max(S.flash, 0.14); S.flashCol = '255,200,90';
     addRing(0.42, '255,192,67', 0.9);
-    showJudge('TOO SOON', 'early', s.practice ? 'NO PENALTY — TRY THE NEXT ONE' : 'WHIFF — NO LIFE LOST');
+    showJudge('TOO SOON', 'early', s.practice ? 'PRACTICE · NO HEART LOST' : 'WHIFF — NO LIFE LOST');
     sfxWhiff();
     if (s.practice) setTip('TOO SOON — TAP WHEN THE RING CLOSES ON THE BLADE', 0);
   }
