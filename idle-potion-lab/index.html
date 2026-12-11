@@ -686,6 +686,7 @@ window.addEventListener('unhandledrejection', function (e) {
   var lastTap = 0;
   var lastCoinSfx = 0;
   var lastStirSfx = 0;
+  var pendingUnlockCheck = false;
   var started = false;
 
   /* ============================================================
@@ -1322,7 +1323,16 @@ window.addEventListener('unhandledrejection', function (e) {
     save();
   }
 
-  $('offClose').addEventListener('click', function () { closeModal('offlineModal'); audioReady(); });
+  $('offClose').addEventListener('click', dismissOffline);
+
+  function dismissOffline() {
+    closeModal('offlineModal');
+    audioReady();
+    if (pendingUnlockCheck) {
+      pendingUnlockCheck = false;
+      checkUnlocks(true);
+    }
+  }
 
   // settings
   
@@ -1373,7 +1383,7 @@ window.addEventListener('unhandledrejection', function (e) {
     (function (m) {
       m.addEventListener('click', function (e) {
         if (e.target === m) {
-          if (m.id === 'offlineModal') $('offClose').click();
+          if (m.id === 'offlineModal') dismissOffline();
           else closeModal(m.id);
         }
       });
@@ -1382,7 +1392,10 @@ window.addEventListener('unhandledrejection', function (e) {
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     for (var i = 0; i < modals.length; i++) {
-      if (!modals[i].hidden) { modals[i].hidden = true; document.body.style.overflow = ''; save(); }
+      if (!modals[i].hidden) {
+        if (modals[i].id === 'offlineModal') { dismissOffline(); }
+        else { modals[i].hidden = true; document.body.style.overflow = ''; save(); }
+      }
     }
   });
 
@@ -1461,6 +1474,7 @@ window.addEventListener('unhandledrejection', function (e) {
     prog = clamp(prog, 0, 0.9999);
     refreshAll();
     if (rep && rep.gain >= 1) {
+      pendingUnlockCheck = true;
       setTimeout(function () { showOffline(rep); }, 260);
     }
   } else {
@@ -1469,7 +1483,7 @@ window.addEventListener('unhandledrejection', function (e) {
     setTimeout(function () { toast('Tap the cauldron to brew your first potion.'); }, 700);
   }
 
-  checkUnlocks(false);
+  if (!pendingUnlockCheck) checkUnlocks(false);
   refreshAll();
   save();
   requestAnimationFrame(loop);
