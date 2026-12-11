@@ -1158,9 +1158,13 @@ window.addEventListener('unhandledrejection', function (e) {
   }
 
   function checkUnlocks(announce) {
+    var offOpen = $('offlineModal') && !$('offlineModal').hidden;
     for (var i = 1; i < RECIPES.length; i++) {
       var r = RECIPES[i];
       if (state.earned >= r.unlock && state.notified.indexOf(r.id) < 0) {
+        // keep it quiet (and un-notified) while the welcome-back card is up;
+        // dismissOffline() then announces it where the player can see it
+        if (announce && offOpen) { pendingUnlockCheck = true; return; }
         state.notified.push(r.id);
         if (announce) {
           toast(r.icon + ' New recipe: ' + r.name + ' — ' + r.base + ' gold a bottle', 'unlock');
