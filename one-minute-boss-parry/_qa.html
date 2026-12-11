@@ -1673,7 +1673,8 @@
 (function(){
   var hits=[2.05,4.1,6.15,8.2,10.25,12.3,14.35,16.4,16.75,18.4,18.75,20.4,20.75,22.4,22.75,24.4,24.75,26.4,26.75,28.4,28.75,30.4,30.75,32.4,32.75,34.4,34.75,36.65,38.25,39.85,41.45,43.05,44.65,46.25,47.85,49.45,50.95,52.25,53.55,54.85,56.15,57.45,58.75];
   Math.random=function(){return 0.9;};
-  function hp(){ return parseInt(document.getElementById('bossHPText').textContent,10)||0; }
+  var jt=function(){return document.getElementById('judgeText').textContent||'';};
+  var js=function(){return document.getElementById('judgeSub').textContent||'';};
   window.addEventListener('load',function(){
     setTimeout(function(){
       var t0=performance.now(), k=0, lag=0, log=[];
@@ -1681,23 +1682,21 @@
       function step(){
         if(k>=hits.length) return;
         if(document.getElementById('resultScreen').classList.contains('on')) return;
-        var at=t0+hits[k]*1000+lag;
-        var d=at-performance.now();
-        if(d<-400){ k++; lag-=0; setTimeout(step,20); return; }
+        var at=t0+hits[k]*1000+lag, d=at-performance.now();
+        if(d<-400){ k++; setTimeout(step,16); return; }
         setTimeout(function(){
-          var before=hp();
+          var prev=jt()+js();
           window.dispatchEvent(new KeyboardEvent('keydown',{code:'Space',key:' ',bubbles:true}));
           setTimeout(function(){
-            var after=hp(), dmg=before-after;
-            var sub=(document.getElementById('judgeSub').textContent||'');
-            log.push(dmg+':'+sub);
-            if(dmg===2) lag+=28;                        /* perfect: our model of one hitstop */
-            else if(dmg===1) lag+=34;                   /* good: slightly early/late, nudge */
-            else if(sub.indexOf('SOON')>=0) lag-=45;    /* too soon: we were early */
-            else lag+=45;                               /* unparried: we were late */
+            var now=jt(), sub=js(), fresh=(now+sub)!==prev;
+            if(!fresh){ log.push('idle:'+lag); }
+            else if(now.indexOf('PERFECT')>=0){ lag+=52; log.push('P'); }
+            else if(now.indexOf('GOOD')>=0){ lag+=52; log.push('G'); }
+            else if(sub.indexOf('SOON')>=0){ lag+=45; log.push('e'); }
+            else { lag-=45; log.push('l'); }
             k++;
-            setTimeout(step,20);
-          },95);
+            setTimeout(step,16);
+          },45);
         },Math.max(0,d));
       }
       step();
