@@ -5,14 +5,30 @@
   "stage": 4,
   "stage_name": "수익화 & 플랫폼 세팅",
   "status": "진행 중",
-  "last_updated": "2026-12-11T12:18:00+09:00",
-  "last_updated_by": "Muse",
+  "last_updated": "2026-12-11T12:25:00+09:00",
+  "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/one-minute-boss-parry/",
-  "build": "1dde1a9",
+  "build": "a78f587",
   "qa": "3단계 QA 완료 (2026-12-11 11:26 KST)",
   "tasks": [
-    {"id": "A-monetization", "owner": "Pickle", "status": "in_progress", "task": "AdSense 결과 화면 배너, Ko-fi 연동 확인, itch.io 패키징 준비"},
-    {"id": "A-launch-copy", "owner": "Muse", "status": "in_progress", "task": "itch.io 카피·런칭 글 확정 (MONETIZATION.md / LAUNCH.md 초안 있음)"}
+    {
+      "id": "A-monetization",
+      "owner": "Pickle",
+      "status": "done",
+      "task": "AdSense 결과 화면 배너, Ko-fi 연동 확인, itch.io 패키징 준비",
+      "result": "AdSense 결과 화면 배너 슬롯·빈 박스 방지·Ko-fi 캡션·og.jpg 배포 완료(a78f587), itch.io ZIP/커버/가이드 downloads/ 준비 완료"
+    },
+    {
+      "id": "A-launch-copy",
+      "owner": "Muse",
+      "status": "in_progress",
+      "task": "itch.io 카피·런칭 글 확정 (MONETIZATION.md / LAUNCH.md 초안 있음)"
+    }
   ],
-  "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
+  "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다.",
+  "monetization": {
+    "adsense_script": "ca-pub-2525254978873378 (head)",
+    "adsense_slot_meta": "one-minute-boss-parry/index.html <meta name='adsense-slot' content=''> — 승인 후 단위 ID만 입력",
+    "auto_ads_note": "AdSense Page exclusions에 /one-minute-boss-parry/ 추가 권장 (인게임 무광고 유지)"
+  }
 }
