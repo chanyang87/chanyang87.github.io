@@ -80,12 +80,16 @@
   #bossTrack{ position:relative; height:9px; border-radius:9px; background:rgba(255,255,255,.075); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); overflow:hidden; }
   #bossLag{ position:absolute; left:0; top:0; bottom:0; width:100%; background:rgba(255,255,255,.5); transition:width .42s cubic-bezier(.2,.8,.2,1) .16s; }
   #bossFill{ position:absolute; left:0; top:0; bottom:0; width:100%; background:linear-gradient(90deg,#ff4d9d,#a855f7 52%,#6fe9ff); box-shadow:0 0 14px rgba(255,77,157,.65); transition:width .1s linear; }
+  #timingGuide{
+    margin-top:8px; font-size:9.5px; letter-spacing:.15em; color:#9fb0d0; text-align:center; white-space:nowrap;
+  }
+  #timingGuide b{ color:#d6ecff; font-weight:700; }
 
   #hearts{
     position:fixed; left:0; right:0; bottom:calc(16px + var(--safe-b)); z-index:5; pointer-events:none;
     display:flex; justify-content:center; align-items:center; gap:14px;
   }
-  #hearts .cap{ font-size:9px; letter-spacing:.3em; color:#7e88a3; margin-right:2px; }
+  #hearts .cap{ font-size:9px; letter-spacing:.3em; color:#a8b6d2; margin-right:2px; }
   .life{
     width:24px; height:24px; border-radius:5px; transform:rotate(45deg);
     border:2px solid var(--cyan);
@@ -107,6 +111,7 @@
   #judgeText.perfect{ color:#fff; text-shadow:0 0 20px #6fe9ff, 0 0 60px rgba(111,233,255,.75), 0 0 120px rgba(111,233,255,.4); }
   #judgeText.good{ color:#ffe6a1; text-shadow:0 0 16px rgba(255,192,67,.8), 0 0 50px rgba(255,192,67,.35); }
   #judgeText.miss{ color:#ff5566; text-shadow:0 0 18px rgba(255,77,94,.8), 0 0 50px rgba(255,77,94,.35); }
+  #judgeText.early{ font-size:clamp(22px,6.4vw,42px); letter-spacing:.14em; color:#ffcf6a; text-shadow:0 0 14px rgba(255,192,67,.75), 0 0 46px rgba(255,192,67,.3); }
   #judgeText.show{ animation:jpop .62s cubic-bezier(.16,1,.3,1) forwards; }
   @keyframes jpop{ 0%{opacity:0; transform:scale(1.65)} 16%{opacity:1; transform:scale(1)} 68%{opacity:1; transform:scale(1)} 100%{opacity:0; transform:scale(.94)} }
   #combo{
@@ -224,10 +229,6 @@
     border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:8px 18px; background:rgba(255,255,255,.04);
   }
   #kofi:active,#kofiResult:active,.kofi:active{ transform:scale(.98); }
-  #adSlot{
-    width:min(320px, 78vw); height:50px; border:1px dashed rgba(255,255,255,.16); border-radius:8px;
-    display:grid; place-items:center; font-size:8px; letter-spacing:.34em; color:rgba(255,255,255,.22);
-  }
 
   /* ---------- pause ---------- */
   #pauseScreen{ z-index:25; }
@@ -255,6 +256,7 @@
     <div id="bossLabel"><b>MINUTE KING</b><span id="bossHPText">70 / 70</span></div>
     <div id="bossTrack"><div id="bossLag"></div><div id="bossFill"></div></div>
   </div>
+  <div id="timingGuide">PERFECT <b>±50ms</b> &nbsp;·&nbsp; GOOD <b>±110ms</b></div>
 </div>
 
 <div id="hearts"><span class="cap">LIFE</span><div class="life" data-i="0"></div><div class="life" data-i="1"></div><div class="life" data-i="2"></div></div>
@@ -272,7 +274,8 @@
   <p class="tagline"><b>Parry or die in 60 seconds.</b></p>
   <p class="howline">
     Red flash = wind-up. Tap when the blade lands.<br>
-    <kbd>SPACE</kbd> or <kbd>TAP</kbd> &nbsp;·&nbsp; Perfect hits hurt him double
+    <kbd>SPACE</kbd> or <kbd>TAP</kbd> &nbsp;·&nbsp; Perfect hits hurt him double<br>
+    Perfect <b>±50ms</b> · Good <b>±110ms</b> · early taps cost no life
   </p>
   <button id="startBtn" class="btn primary" type="button">START</button>
   <div id="bestLine"></div>
@@ -298,9 +301,8 @@
   <div id="shareNote"></div>
   <div class="footer">
     <a id="kofiResult" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">☕ Support on Ko-fi</a>
-    <!-- AdSense banner slot reserved for stage 4 (publisher ca-pub-2525254978873378).
-         No ad script is loaded in the prototype, and nothing here is ever visible during play. -->
-    <div id="adSlot" aria-hidden="true">AD SPACE</div>
+    <!-- AdSense banner (publisher ca-pub-2525254978873378) is wired in at stage 4.
+         Nothing ad-shaped is rendered in the prototype so the result screen never looks unfinished. -->
   </div>
 </div>
 
@@ -328,7 +330,8 @@
   var WIN_PERFECT = 0.050;   /* ±50ms  */
   var WIN_GOOD = 0.110;      /* ±110ms */
   var HITSTOP_MS = 40;
-  var FIRST_TELE = 1.6;
+  var FIRST_TELE = 3.0;      /* grace before the first wind-up so nobody dies at second one */
+  var WHIFF_LOCK_MS = 160;   /* spam guard after an early (TOO SOON) tap */
 
   var PHASES = [
     { until: 15, gap: 1.60, pool: ['single'] },
@@ -496,6 +499,12 @@
     var t = ac.currentTime + 0.001;
     tone('square', 720, 900, t, 0.05, 0.002, 0.06);
   }
+  function sfxWhiff(){
+    if (!ac || muted) return;
+    var t = ac.currentTime + 0.001;
+    tone('triangle', 300, 220, t, 0.045, 0.004, 0.09);
+    noiseHit(t, 0.045, 0.004, 0.10, 'bandpass', 2600, 1600, 1.4);
+  }
 
   /* --- BGM: driving 8th-note clock pulse, 112 BPM --- */
   var BGM = { timer: null, next: 0, step: 0, bpm: 112 };
@@ -540,11 +549,41 @@
      ============================================================ */
   var S = null;
   var rafId = null;
+  var BEST_KEY = 'ombp_best_v1';
   var best = null;
   try {
-    var raw = localStorage.getItem('ombp_best_v1');
+    var raw = localStorage.getItem(BEST_KEY);
     if (raw) best = JSON.parse(raw);
   } catch(e){ best = null; }
+  if (!best || typeof best.time !== 'number' || !isFinite(best.time)) {
+    best = null;
+  } else if (best.won === undefined) {
+    best.won = true;   /* older builds only ever stored a win */
+  }
+
+  /* A run beats the record only when it is a win over a loss, or a quicker win,
+     or a longer survival when neither run won. A shorter run never is a best. */
+  function isBestRun(won, time){
+    if (!best) return true;
+    if (won && !best.won) return true;
+    if (!won && best.won) return false;
+    if (won) return time < best.time - 0.05;
+    return time > best.time + 0.05;
+  }
+  function saveBest(won, time, rank){
+    best = { time: time, rank: rank, won: !!won };
+    try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch(e){}
+  }
+  function renderBestLine(){
+    if (!elBest) return;
+    if (best && typeof best.time === 'number') {
+      elBest.innerHTML = best.won
+        ? 'BEST CLEAR <b>' + best.time.toFixed(1) + 's</b> · RANK <b>' + best.rank + '</b>'
+        : 'BEST SURVIVAL <b>' + best.time.toFixed(1) + 's</b> · NOT CLEARED YET';
+    } else {
+      elBest.textContent = 'NO RECORD YET — SET ONE IN 60 SECONDS';
+    }
+  }
 
   function phaseAt(t){
     for (var i = 0; i < PHASES.length; i++) if (t < PHASES[i].until) return PHASES[i];
@@ -568,7 +607,8 @@
           resolved: false,
           burned: false,
           teleSeen: false,
-          hitSeen: false
+          hitSeen: false,
+          practice: list.length === 0   /* the very first swing is a free practice swing */
         });
       }
       t = list[list.length - 1].hitAt + ph.gap;
@@ -593,7 +633,9 @@
       hitstopUntil: 0,
       slashes: [], parts: [], rings: [],
       paused: false, ended: false, deadAt: 0,
-      lastBeat: 0
+      lastBeat: 0,
+      lockUntil: 0,
+      practiceDone: false
     };
     elJudge.className = '';
     elJudge.textContent = '';
@@ -603,11 +645,31 @@
     elCombo.textContent = '';
     updateHUD(true);
     document.body.classList.add('playing');
-    elTutorial.classList.add('on');
-    setTimeout(function(){ if (S && S.state === 'battle') elTutorial.classList.remove('on'); }, 3000);
+    setTip('PRACTICE SWING — YOUR FIRST MISS IS FREE', 0);
     audioInit();
     bgmStart();
     if (!rafId) { S.lastMs = performance.now(); rafId = requestAnimationFrame(loop); }
+  }
+
+  /* ============================================================
+     TIPS (tutorial pill)
+     ============================================================ */
+  var tipTimer = null;
+  function setTip(text, hold){
+    if (!elTutorial) return;
+    if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+    elTutorial.textContent = text;
+    elTutorial.classList.add('on');
+    if (hold) tipTimer = setTimeout(hideTip, hold);
+  }
+  function hideTip(){
+    if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+    if (elTutorial) elTutorial.classList.remove('on');
+  }
+  function practiceDone(){
+    if (!S || S.practiceDone) return;
+    S.practiceDone = true;
+    setTip('PRACTICE OVER — WATCH THE RED FLASH', 2000);
   }
 
   /* ============================================================
@@ -643,6 +705,7 @@
     S.flashCol = '255,60,80';
     if (s.sweep) S.shake = Math.max(S.shake, 3.5);
     addRing(0.55, '255,70,90', s.sweep ? 1.5 : 1.0);
+    if (s.practice) setTip('RED FLASH = WIND-UP · TAP AS THE RING CLOSES', 0);
   }
 
   function onSwing(s){
@@ -654,6 +717,7 @@
 
   function judgeInput(){
     if (!S || S.state !== 'battle' || S.paused || S.ended) return;
+    if (performance.now() < S.lockUntil) return;   /* whiff cooldown */
     var t = S.t;
     var cand = null, bestAbs = Infinity;
     for (var i = 0; i < S.strikes.length; i++) {
@@ -683,9 +747,10 @@
     var L = bossLayout();
     spawnBurst(L.cx + (Math.random() - 0.5) * L.R * 0.6, L.cy - L.R * 0.4, 26, '190,245,255', 1);
     addRing(0.85, '190,245,255', 1.35);
-    showJudge('PERFECT!', 'perfect', '');
+    showJudge('PERFECT!', 'perfect', s.practice ? 'PRACTICE' : '');
     sfxPerfect();
     updateHUD();
+    if (s.practice) practiceDone();
     if (S.hp <= 0) endBattle(true);
   }
 
@@ -698,28 +763,39 @@
     S.flash = Math.max(S.flash, 0.34); S.flashCol = '255,236,180';
     var L = bossLayout();
     spawnBurst(L.cx + (Math.random() - 0.5) * L.R * 0.7, L.cy - L.R * 0.3, 12, '255,214,140', 0.8);
-    showJudge('GOOD', 'good', '');
+    showJudge('GOOD', 'good', s.practice ? 'PRACTICE' : '');
     sfxGood();
     updateHUD();
+    if (s.practice) practiceDone();
     if (S.hp <= 0) endBattle(true);
   }
 
   function earlyParry(s){
-    s.resolved = true;
-    s.burned = true;
+    /* Tapped during the wind-up, too early for Good. The swing is wasted (a whiff,
+       so mashing cannot win) but the player pays nothing: no heart, no miss on the
+       board, no combo on the line. A short lock stops repeat taps within the same
+       wind-up, and the practice swing stays open so the tutorial can be retried. */
+    if (!s.practice) { s.resolved = true; s.burned = true; }
     S.combo = 0;
-    S.miss++;
-    S.php = Math.max(0, S.php - 1);
-    S.shake = Math.max(S.shake, 8);
-    S.flash = Math.max(S.flash, 0.42); S.flashCol = '255,50,70';
-    showJudge('MISS', 'miss', 'TOO SOON');
-    sfxMiss();
-    updateHUD();
-    if (S.php <= 0) endBattle(false, 'dead');
+    S.lockUntil = performance.now() + WHIFF_LOCK_MS;
+    S.shake = Math.max(S.shake, 3);
+    S.flash = Math.max(S.flash, 0.14); S.flashCol = '255,200,90';
+    addRing(0.42, '255,192,67', 0.9);
+    showJudge('TOO SOON', 'early', s.practice ? 'NO PENALTY — TRY THE NEXT ONE' : 'WHIFF — NO LIFE LOST');
+    sfxWhiff();
+    if (s.practice) setTip('TOO SOON — TAP WHEN THE RING CLOSES ON THE BLADE', 0);
   }
 
   function resolveMiss(s, why){
     S.combo = 0;
+    if (s.practice) {
+      /* Tutorial swing: the miss is shown so the landing moment is learned,
+         but no heart is lost and no miss is counted against the run. */
+      S.flash = Math.max(S.flash, 0.20); S.flashCol = '255,220,120';
+      showJudge('MISS', 'miss', 'PRACTICE · NO HEART LOST');
+      practiceDone();
+      return;
+    }
     S.miss++;
     S.php = Math.max(0, S.php - 1);
     S.shake = Math.max(S.shake, 13);
@@ -786,14 +862,11 @@
     $('stParry').textContent = S.parried;
     $('stMiss').textContent = S.miss;
 
-    var isBest = false;
-    if (win) {
-      if (!best) { best = { time: clearT, rank: rank }; isBest = true; }
-      else if (clearT < best.time - 0.05) { best = { time: clearT, rank: rank }; isBest = true; }
-      else if (rank === 'S' && best.rank !== 'S') { best = { time: best.time, rank: 'S' }; isBest = true; }
-      if (isBest) { try { localStorage.setItem('ombp_best_v1', JSON.stringify(best)); } catch(e){} }
-    }
-    $('newBest').className = isBest ? 'on' : '';
+    var isNewBest = isBestRun(win, clearT);
+    if (isNewBest) saveBest(win, clearT, rank);
+    var nb = $('newBest');
+    nb.textContent = win ? 'NEW BEST TIME' : 'NEW BEST SURVIVAL';
+    nb.className = isNewBest ? 'on' : '';
 
     S.shareText = win
       ? 'I parried the Minute King in ' + tStr + 's (Rank ' + rank + ', ' + Math.round(pRate * 100) + '% Perfect). Can you?'
@@ -809,6 +882,7 @@
   function retry(){
     elResult.classList.remove('on');
     elPause.classList.remove('on');
+    hideTip();
     if (!S || !rafId) { newGame(); return; }
     S = null;
     newGame();
@@ -1656,11 +1730,7 @@
   function boot(){
     resize();
     elMute.textContent = muted ? '🔇' : '🔊';
-    if (best && best.time) {
-      elBest.innerHTML = 'BEST <b>' + best.time.toFixed(1) + 's</b> · RANK <b>' + best.rank + '</b>';
-    } else {
-      elBest.textContent = 'NO RECORD YET — SET ONE IN 60 SECONDS';
-    }
+    renderBestLine();
     /* idle title scene: draw the boss behind the title overlay */
     S = {
       state: 'title', t: 0, anim: 0, lastMs: performance.now(),
