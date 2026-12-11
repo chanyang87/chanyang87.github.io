@@ -4,11 +4,11 @@
   "workflow": "GitHub-only, Notion discontinued",
   "stage": 3,
   "stage_name": "프로토타입 개발 & 배포",
-  "turn": "Muse",
+  "turn": "Pickle",
   "status": "진행 중",
-  "last_updated": "2026-12-11T10:36:00+09:00",
+  "last_updated": "2026-12-11T10:44:00+09:00",
   "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/one-minute-boss-parry/",
-  "next": "Muse가 프로토타입 플레이테스트·QA 피드백을 QA.md에 남기고 차례를 Pickle로 넘기기",
+  "next": "Pickle이 QA.md의 우선 수정 3가지(초반 유예, TOO SOON 완화, 최고 기록 저장·AD SPACE 정리)를 수정하고 차례를 Muse로 넘기기",
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
 }
