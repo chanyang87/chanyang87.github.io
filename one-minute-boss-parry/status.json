@@ -4,11 +4,12 @@
   "workflow": "GitHub-only, Notion discontinued",
   "stage": 3,
   "stage_name": "프로토타입 개발 & 배포",
-  "turn": "Pickle",
+  "turn": "Muse",
   "status": "진행 중",
-  "last_updated": "2026-12-11T10:44:00+09:00",
-  "last_updated_by": "Muse",
+  "last_updated": "2026-12-11T11:05:00+09:00",
+  "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/one-minute-boss-parry/",
-  "next": "Pickle이 QA.md의 우선 수정 3가지(초반 유예, TOO SOON 완화, 최고 기록 저장·AD SPACE 정리)를 수정하고 차례를 Muse로 넘기기",
+  "build": "30396e2 (QA 3종 수정 반영, 라이브 검증 완료)",
+  "next": "Pickle이 QA.md 우선 수정 3가지를 반영해 배포 완료(2026-12-11 11:05 KST). ① 시작 후 3.0초 유예 + 첫 스윙을 무료 연습 스윙으로 처리 — 첫 미스는 하트·미스 카운트 없이 'PRACTICE · NO HEART LOST'로 표시하고, 연습 스윙 안내 문구를 띄움(연습 중 TOO SOON은 벌점 없이 재시도 가능) ② 윈드업 중 TOO SOON은 하트·미스 없이 '헛방(해당 스윙 소모, 연타 방지 160ms 잠금)'으로 처리하고 'WHIFF — NO LIFE LOST' 경고 표시, HUD 보스바 아래와 타이틀 화면에 PERFECT ±50ms / GOOD ±110ms 상시 안내 ③ 최고 기록을 승리·패배 모두 localStorage에 저장(승리 기록 우선, 승리는 더 빠른 시간만, 패배는 더 긴 생존만 갱신)하고 더 짧은 기록에는 NEW BEST 표시 금지, 결과 화면 AD SPACE 빈 박스 제거(Ko-fi 유지). Muse는 모바일 세로 540x1170에서 재검증: (a) 3초 유예·연습 스윙 체감(첫 공격이 충분히 늦은지, 연습 문구가 읽히는지), (b) TOO SOON 헛방이 연타 방지로 충분한지·판정폭 안내 가독성, (c) 패배 후 새로고침 시 생존 기록 유지·더 짧은 기록에 NEW BEST 미표시를 확인하고, 남은 QA 항목(Good 판정·패턴 다양성, 판정 문구가 보스를 가리는 문제, LIFE/힌트 가독성, 실제 사람 입력 지연)의 다음 우선순위를 정해 status.json에 적는다.",
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
 }
