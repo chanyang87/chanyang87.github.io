@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dungeon Draft — 던전 드래프트</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#17131f;--panel:#241d33;--panel2:#2e2542;--text:#f2ecff;--muted:#b8add4;--accent:#ffb84d;--good:#6fe08a;--bad:#ff7a7a;--line:#453a63}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:14px 14px 28px}
+h1{font-size:34px;letter-spacing:.5px;text-align:center;margin-top:36px}
+.sub{text-align:center;color:var(--muted);font-size:16px;margin:8px 0 22px;line-height:1.5}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--accent);color:#2a1a00;font-size:19px;font-weight:800;cursor:pointer;padding:14px}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:16px;min-height:50px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:15px;font-weight:700;white-space:nowrap}
+.iconbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;min-width:48px;min-height:48px;font-size:20px;cursor:pointer}
+h2{font-size:22px;margin:10px 0 6px}
+.guide{color:var(--muted);font-size:16px;line-height:1.5;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;color:var(--text);width:100%;min-height:104px}
+.card:active{border-color:var(--accent)}
+.card .head{display:flex;align-items:center;gap:12px}
+.emoji{font-size:44px;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#00000033;flex:none}
+.card .name{font-size:20px;font-weight:800}
+.card .meta{color:var(--muted);font-size:15px;margin-top:3px;line-height:1.45}
+.card .stats{font-size:16px;font-weight:700;margin-top:8px}
+.el{display:inline-block;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:800;color:#16121f}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
+.slot{background:var(--panel);border:1px dashed var(--line);border-radius:12px;min-height:86px;padding:7px 3px;text-align:center;font-size:12px;color:var(--muted)}
+.slot.filled{border-style:solid;color:var(--text)}
+.slot .emoji{font-size:30px;width:100%;height:40px;background:none}
+.slot .nm{font-weight:700;font-size:12px;line-height:1.25;word-break:keep-all}
+.slot.selectable{cursor:pointer;border-color:var(--accent)}
+.battlefield{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.side h3{font-size:16px;text-align:center;margin-bottom:8px;color:var(--muted)}
+.unit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:8px;font-size:14px}
+.unit.dead{opacity:.35}
+.unit .uhead{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.unit .emoji{font-size:28px;width:40px;height:40px}
+.hpbar{height:12px;background:#100c18;border-radius:999px;overflow:hidden;margin:7px 0 4px}
+.hpfill{height:100%;background:var(--good);transition:width .35s}
+.enemy .hpfill{background:var(--bad)}
+.status{font-size:13px;color:var(--accent);min-height:17px;font-weight:700}
+#log{background:#100c18;border:1px solid var(--line);border-radius:14px;padding:12px;height:190px;overflow-y:auto;font-size:15px;line-height:1.55}
+#log div{margin-bottom:4px}
+.result{text-align:center;padding:28px 8px}
+.result .big{font-size:38px;font-weight:900;margin-bottom:12px}
+.result p{font-size:17px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.hidden{display:none!important}
+.footer{color:var(--muted);font-size:13px;text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- 타이틀 -->
+  <section id="screen-title">
+    <div class="topbar"><span class="pill">🏆 최고 라운드 <span id="best-round">0</span></span>
+      <button class="iconbtn" id="sound-btn" aria-label="소리 켜기/끄기">🔇</button></div>
+    <h1>🏰 Dungeon Draft</h1>
+    <p class="sub">몬스터를 뽑아 팀을 짜고,<br>모험가 팀과 자동으로 싸우세요.<br>10라운드를 버티면 승리!</p>
+    <button class="btn" id="start-btn">게임 시작</button>
+    <p class="footer">3장 중 1장 선택 × 5기 구성 · 같은 몬스터를 또 뽑으면 레벨업<br>v0.1 프로토타입</p>
+  </section>
+
+  <!-- 드래프트 -->
+  <section id="screen-draft" class="hidden">
+    <div class="topbar"><span class="pill" id="draft-round">라운드 1</span><span class="pill">❤️ <span id="draft-lives">3</span></span><span class="pill">🪙 <span id="draft-gold">0</span></span></div>
+    <h2 id="draft-title">몬스터를 고르세요</h2>
+    <p class="guide" id="draft-guide">카드를 누르면 바로 팀에 들어갑니다.</p>
+    <div class="team" id="draft-team"></div>
+    <div class="cards" id="draft-cards"></div>
+    <div style="height:12px"></div>
+    <div class="row">
+      <button class="btn secondary" id="reroll-btn">🔄 리롤 (무료 1회)</button>
+      <button class="btn secondary hidden" id="skip-btn">교체하지 않기</button>
+    </div>
+  </section>
+
+  <!-- 전투 -->
+  <section id="screen-battle" class="hidden">
+    <div class="topbar"><span class="pill" id="battle-round">라운드 1</span><span class="pill">❤️ <span id="battle-lives">3</span></span>
+      <button class="iconbtn" id="speed-btn" aria-label="전투 속도">1×</button></div>
+    <div class="battlefield">
+      <div class="side"><h3>내 몬스터 팀</h3><div id="my-team"></div></div>
+      <div class="side enemy"><h3>모험가 팀</h3><div id="enemy-team"></div></div>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <div style="height:12px"></div>
+    <button class="btn hidden" id="battle-next-btn">다음</button>
+  </section>
+
+  <!-- 결산 -->
+  <section id="screen-result" class="hidden">
+    <div class="result">
+      <div class="big" id="result-title">승리!</div>
+      <p id="result-text"></p>
+      <button class="btn" id="again-btn">다시 플레이</button>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* 몬스터 24종: Lair For Rent QA_REQUEST.md 표 수치 근거 (비용/HP/ATK) */
+const EL_COLOR={물:"#7ac7ff",바람:"#b8f0c8",암흑:"#c9a7ff",화염:"#ffb08a",독:"#a8e063",대지:"#e0c48a",빙결:"#a8ecff",번개:"#ffe97a",마력:"#ff9ad5",빛:"#fff3a8"};
+const MONSTERS=[
+ {name:"슬라임 전사",role:"탱커",el:"물",cost:40,hp:52,atk:7,emoji:"🟢",desc:"체력이 높고 잘 버틴다"},
+ {name:"고블린 도적",role:"근접 딜러",el:"바람",cost:55,hp:38,atk:11,emoji:"🗡️",desc:"빠른 연타"},
+ {name:"스켈레톤 궁수",role:"원거리 딜러",el:"암흑",cost:60,hp:34,atk:13,emoji:"🏹",desc:"약한 적부터 노린다"},
+ {name:"불꽃 임프",role:"광역 딜러",el:"화염",cost:70,hp:40,atk:15,emoji:"🔥",desc:"공격 시 화상 부여"},
+ {name:"독거미",role:"근접 딜러",el:"독",cost:65,hp:44,atk:9,emoji:"🕷️",desc:"공격 시 화상(독) 부여"},
+ {name:"고블린 덫꾼",role:"트랩퍼",el:"바람",cost:70,hp:30,atk:8,emoji:"🪤",desc:"공격 시 둔화 부여"},
+ {name:"사냥 늑대",role:"암살자",el:"바람",cost:95,hp:46,atk:17,emoji:"🐺",desc:"가장 약한 적을 문다"},
+ {name:"치유 이끼",role:"힐러",el:"대지",cost:90,hp:52,atk:4,emoji:"🌿",desc:"아군을 회복한다"},
+ {name:"고블린 북장수",role:"서포터",el:"대지",cost:85,hp:40,atk:6,emoji:"🥁",desc:"아군 공격 +25% 오라"},
+ {name:"암석 골렘",role:"탱커",el:"대지",cost:120,hp:140,atk:16,emoji:"🪨",desc:"체력 140의 대형 탱커"},
+ {name:"거미 여왕",role:"소환사",el:"독",cost:110,hp:80,atk:12,emoji:"👑",desc:"공격 시 화상(독) 부여"},
+ {name:"브레스 드레이크",role:"원거리 딜러",el:"화염",cost:130,hp:90,atk:22,emoji:"🐉",desc:"가장 센 원거리 화력, 화상 부여"},
+ {name:"망각의 손아귀",role:"컨트롤러",el:"암흑",cost:115,hp:60,atk:8,emoji:"✋",desc:"공격 시 기절 부여"},
+ {name:"꽃가루 트렌트",role:"디버퍼",el:"대지",cost:95,hp:75,atk:9,emoji:"🌸",desc:"공격 시 둔화 부여"},
+ {name:"그림자 임프",role:"암살자",el:"암흑",cost:100,hp:40,atk:19,emoji:"👤",desc:"가장 약한 적 뒤통수"},
+ {name:"늑대 무리장",role:"근접 딜러",el:"바람",cost:85,hp:70,atk:20,emoji:"🐺",desc:"체력과 공격이 모두 높다"},
+ {name:"촉수 심연체",role:"탱커",el:"암흑",cost:50,hp:68,atk:7,emoji:"🦑",desc:"길목을 버틴다, 기절 부여"},
+ {name:"포자 버섯",role:"광역 딜러",el:"독",cost:50,hp:33,atk:12,emoji:"🍄",desc:"포자구름, 화상(독) 부여"},
+ {name:"씨앗 발사",role:"원거리 딜러",el:"대지",cost:50,hp:31,atk:11,emoji:"🌱",desc:"약한 적부터 노린다"},
+ {name:"수정 골렘",role:"탱커",el:"빙결",cost:120,hp:148,atk:15,emoji:"💎",desc:"체력 148로 버틴다"},
+ {name:"고블린 주술사",role:"원거리 딜러",el:"번개",cost:80,hp:53,atk:15,emoji:"⚡",desc:"주술 저격, 기절 부여"},
+ {name:"정령 소환사",role:"소환사",el:"마력",cost:125,hp:74,atk:14,emoji:"🔮",desc:"균열의 힘, 기절 부여"},
+ {name:"임프 폭염술사",role:"광역 딜러",el:"화염",cost:125,hp:75,atk:25,emoji:"☄️",desc:"폭염 광역, 화상 부여"},
+ {name:"슬라임 방패체",role:"탱커",el:"물",cost:80,hp:95,atk:12,emoji:"🛡️",desc:"점액방패로 버틴다"}
+];
+const HEROES=[
+ {name:"기사",emoji:"⚔️",hp:70,atk:12},{name:"궁수",emoji:"🏹",hp:45,atk:14},
+ {name:"마법사",emoji:"🧙",hp:42,atk:16},{name:"성직자",emoji:"✨",hp:50,atk:8},
+ {name:"도적",emoji:"🥷",hp:48,atk:15},{name:"전사",emoji:"🪓",hp:78,atk:13},
+ {name:"닌자",emoji:"🌟",hp:46,atk:16},{name:"여사제",emoji:"🕊️",hp:52,atk:9}
+];
+const $=id=>document.getElementById(id);
+const rand=n=>Math.floor(Math.random()*n);
+const sample=(arr,n)=>{const a=[...arr],out=[];while(out.length<n&&a.length)out.push(a.splice(rand(a.length),1)[0]);return out;};
+
+let S=null;
+function newGame(){
+  S={round:1,lives:3,gold:0,team:[],rerolls:1,sound:false,speed:1,phase:"draft",pendingCard:null,battleTimer:null};
+}
+function show(id){["screen-title","screen-draft","screen-battle","screen-result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+function bestRound(){return Number(localStorage.getItem("dungeonDraftBest")||0);}
+function saveBest(r){if(r>bestRound())localStorage.setItem("dungeonDraftBest",String(r));}
+
+/* ---------- 드래프트 ---------- */
+function makeUnit(m){return {...m,level:1,maxHp:m.hp,curHp:m.hp,curAtk:m.atk,stun:0,burn:0,slow:0,dead:false};}
+function renderTeamSlots(selectable){
+  const box=$("draft-team");box.innerHTML="";
+  for(let i=0;i<5;i++){
+    const u=S.team[i],d=document.createElement("div");
+    d.className="slot"+(u?" filled":"")+(selectable&&u?" selectable":"");
+    d.innerHTML=u?`<div class="emoji">${u.emoji}</div><div class="nm">${u.name}${u.level>1?" Lv"+u.level:""}</div><div>HP ${u.maxHp} · ATK ${u.curAtk}</div>`:`<div class="emoji">·</div><div class="nm">빈 자리</div>`;
+    if(selectable&&u)d.onclick=()=>replaceWith(i);
+    box.appendChild(d);
+  }
+}
+function offerCards(){
+  const picks=sample(MONSTERS,3),box=$("draft-cards");box.innerHTML="";
+  picks.forEach(m=>{
+    const owned=S.team.find(u=>u.name===m.name);
+    const b=document.createElement("button");b.className="card";
+    b.innerHTML=`<div class="head"><div class="emoji">${m.emoji}</div><div>
+      <div class="name">${m.name}${owned?" ⭐ 레벨업!":""}</div>
+      <div class="meta"><span class="el" style="background:${EL_COLOR[m.el]}">${m.el}</span> ${m.role} · ${m.desc}</div></div></div>
+      <div class="stats">HP ${m.hp} · ATK ${m.atk} · 가치 ${m.cost}G${owned?" → HP/ATK +30%":""}</div>`;
+    b.onclick=()=>pickCard(m);
+    box.appendChild(b);
+  });
+}
+function updateDraftUI(){
+  $("draft-round").textContent="라운드 "+S.round+" / 10";
+  $("draft-lives").textContent=S.lives;$("draft-gold").textContent=S.gold;
+  $("reroll-btn").disabled=S.rerolls<=0;
+  $("reroll-btn").textContent=S.rerolls>0?`🔄 리롤 (무료 ${S.rerolls}회)`:"🔄 리롤 없음";
+}
+function startDraft(replaceMode){
+  S.phase=replaceMode?"replace":"draft";S.pendingCard=null;
+  show("screen-draft");updateDraftUI();renderTeamSlots(false);
+  $("skip-btn").classList.toggle("hidden",!replaceMode);
+  if(replaceMode){
+    $("draft-title").textContent="교체할 몬스터를 고르세요";
+    $("draft-guide").textContent="카드를 누른 뒤, 바꿀 팀원을 누르면 교체됩니다. 같은 몬스터면 레벨업합니다.";
+  }else{
+    $("draft-title").textContent=`몬스터를 고르세요 (${S.team.length+1}/5)`;
+    $("draft-guide").textContent="카드를 누르면 바로 팀에 들어갑니다. 같은 몬스터를 또 고르면 레벨업합니다.";
+  }
+  offerCards();
+}
+function levelUp(u){u.level++;u.maxHp=Math.round(u.maxHp*1.3);u.curHp=u.maxHp;u.curAtk=Math.round(u.curAtk*1.3);}
+function pickCard(m){
+  const owned=S.team.find(u=>u.name===m.name);
+  if(S.phase==="replace"&&!owned){
+    S.pendingCard=m;
+    $("draft-guide").textContent=`${m.name} 선택됨 — 바꿀 팀원을 눌러주세요.`;
+    renderTeamSlots(true);return;
+  }
+  if(owned)levelUp(owned);else S.team.push(makeUnit(m));
+  afterPick();
+}
+function replaceWith(i){
+  if(!S.pendingCard)return;
+  S.team[i]=makeUnit(S.pendingCard);S.pendingCard=null;afterPick();
+}
+function afterPick(){
+  if(S.phase==="replace"){startBattle();return;}
+  if(S.team.length>=5){startBattle();return;}
+  updateDraftUI();renderTeamSlots(false);
+  $("draft-title").textContent=`몬스터를 고르세요 (${S.team.length+1}/5)`;
+  offerCards();
+}
+$("reroll-btn").onclick=()=>{if(S.rerolls>0){S.rerolls--;S.pendingCard=null;renderTeamSlots(false);updateDraftUI();offerCards();}};
+$("skip-btn").onclick=()=>startBattle();
+
+/* ---------- 전투 ---------- */
+function enemyTeam(round){
+  const count=Math.min(3+Math.floor((round-1)/3),5);
+  const hpMul=1+(round-1)*0.14, atkMul=1+(round-1)*0.09;
+  return sample(HEROES,count).map(h=>({name:h.name,role:"모험가",el:"빛",emoji:h.emoji,level:1,
+    maxHp:Math.round(h.hp*hpMul),curHp:Math.round(h.hp*hpMul),curAtk:Math.round(h.atk*atkMul),
+    stun:0,burn:0,slow:0,dead:false}));
+}
+let myUnits=[],foeUnits=[],turnQueue=[],battleOver=false;
+function statusText(u){
+  const s=[];if(u.stun>0)s.push("💫기절");if(u.burn>0)s.push("🔥화상"+u.burn);if(u.slow>0)s.push("🐌둔화");
+  return s.join(" ");
+}
+function renderUnits(){
+  const render=(box,units)=>{box.innerHTML=units.map(u=>`
+    <div class="unit${u.dead?" dead":""}"><div class="uhead"><span class="emoji">${u.emoji}</span>
+    <span>${u.name}${u.level>1?" Lv"+u.level:""}</span></div>
+    <div class="hpbar"><div class="hpfill" style="width:${Math.max(0,u.curHp/u.maxHp*100)}%"></div></div>
+    <div>HP ${Math.max(0,u.curHp)}/${u.maxHp} · ATK ${u.curAtk}</div>
+    <div class="status">${u.dead?"💀 쓰러짐":statusText(u)}</div></div>`).join("");};
+  render($("my-team"),myUnits);render($("enemy-team"),foeUnits);
+}
+function log(msg){const d=document.createElement("div");d.textContent=msg;$("log").appendChild(d);$("log").scrollTop=$("log").scrollHeight;}
+function alive(units){return units.filter(u=>!u.dead);}
+function pickTarget(attacker,foes){
+  const a=alive(foes);if(!a.length)return null;
+  if(["원거리 딜러","암살자"].includes(attacker.role))return a.reduce((x,y)=>y.curHp<x.curHp?y:x);
+  return a[0];
+}
+function dealDamage(target,amount,sourceName){
+  let dmg=amount,note="";
+  if(target.stun>0){dmg=Math.round(dmg*1.3);note=" (기절 중 +30%)";}
+  target.curHp-=dmg;
+  log(`${sourceName} → ${target.name}에게 ${dmg} 피해${note}`);
+  if(target.curHp<=0&&!target.dead){target.dead=true;log(`💀 ${target.name} 쓰러짐!`);}
+}
+function applyStatus(attacker,target){
+  if(target.dead)return;
+  if(["불꽃 임프","독거미","거미 여왕","브레스 드레이크","포자 버섯","임프 폭염술사"].includes(attacker.name)){
+    target.burn=Math.max(target.burn,2);log(`🔥 ${target.name} 화상! (턴마다 최대HP 5% 피해)`);
+  }
+  if(["망각의 손아귀","촉수 심연체","고블린 주술사","정령 소환사"].includes(attacker.name)&&Math.random()<0.45){
+    target.stun=1;log(`💫 ${target.name} 기절! (다음 턴 행동 불가, 받는 피해 +30%)`);
+  }
+  if(["고블린 덫꾼","꽃가루 트렌트"].includes(attacker.name)){
+    target.slow=2;log(`🐌 ${target.name} 둔화! (공격력 -30%)`);
+  }
+}
+function takeTurn(unit,allies,foes){
+  if(unit.dead||battleOver)return;
+  if(unit.burn>0){const d=Math.max(1,Math.round(unit.maxHp*0.05));unit.curHp-=d;unit.burn--;
+    log(`🔥 ${unit.name} 화상 피해 ${d}`);if(unit.curHp<=0){unit.dead=true;log(`💀 ${unit.name} 쓰러짐!`);renderUnits();return;}}
+  if(unit.stun>0){unit.stun--;log(`💫 ${unit.name} 기절해서 움직일 수 없다`);renderUnits();return;}
+  if(unit.role==="힐러"){
+    const hurt=alive(allies).filter(u=>u.curHp<u.maxHp).sort((a,b)=>a.curHp/a.maxHp-b.curHp/b.maxHp)[0];
+    if(hurt){const heal=Math.round(hurt.maxHp*0.18);hurt.curHp=Math.min(hurt.maxHp,hurt.curHp+heal);
+      log(`🌿 ${unit.name} → ${hurt.name} HP ${heal} 회복`);renderUnits();return;}
+  }
+  const target=pickTarget(unit,foes);if(!target)return;
+  let atk=unit.curAtk;
+  if(allies.some(u=>!u.dead&&u.name==="고블린 북장수")&&unit.name!=="고블린 북장수")atk=Math.round(atk*1.25);
+  if(unit.slow>0){atk=Math.round(atk*0.7);unit.slow--;}
+  dealDamage(target,atk,`${unit.emoji} ${unit.name}`);
+  applyStatus(unit,target);
+  if(unit.role==="광역 딜러"){
+    alive(foes).filter(u=>u!==target).slice(0,1).forEach(u=>dealDamage(u,Math.round(atk*0.5),`${unit.emoji} ${unit.name} 광역`));
+  }
+  renderUnits();
+}
+function checkEnd(){
+  if(!alive(foeUnits).length){endBattle(true);return true;}
+  if(!alive(myUnits).length){endBattle(false);return true;}
+  return false;
+}
+function battleStep(){
+  if(battleOver)return;
+  if(!turnQueue.length){
+    turnQueue=[...alive(myUnits).map(u=>[u,myUnits,foeUnits]),...alive(foeUnits).map(u=>[u,foeUnits,myUnits])]
+      .sort(()=>Math.random()-0.5);
+  }
+  const [unit,allies,foes]=turnQueue.shift();
+  takeTurn(unit,allies,foes);
+  if(checkEnd())return;
+  S.battleTimer=setTimeout(battleStep,S.speed===2?420:850);
+}
+function startBattle(){
+  show("screen-battle");
+  $("battle-round").textContent="라운드 "+S.round+" / 10";
+  $("battle-lives").textContent=S.lives;
+  $("battle-next-btn").classList.add("hidden");
+  $("log").innerHTML="";battleOver=false;turnQueue=[];
+  myUnits=S.team.map(u=>({...u,curHp:u.maxHp,stun:0,burn:0,slow:0,dead:false}));
+  foeUnits=enemyTeam(S.round);
+  renderUnits();
+  log(`⚔️ 라운드 ${S.round} 전투 시작! 모험가 ${foeUnits.length}명 등장`);
+  clearTimeout(S.battleTimer);
+  S.battleTimer=setTimeout(battleStep,700);
+}
+function endBattle(won){
+  battleOver=true;clearTimeout(S.battleTimer);saveBest(S.round);
+  const btn=$("battle-next-btn");btn.classList.remove("hidden");
+  if(won){
+    const reward=40+S.round*15;S.gold+=reward;
+    log(`🎉 승리! 골드 +${reward} (보유 ${S.gold}G)`);
+    if(S.round>=10){btn.textContent="최종 결산 보기";btn.onclick=()=>finish(true);}
+    else{btn.textContent="다음 라운드 준비 (교체 1장)";btn.onclick=()=>{S.round++;S.rerolls=1;startDraft(true);};}
+  }else{
+    S.lives--;log(`😖 패배... 체력 -1 (남은 체력 ${S.lives})`);
+    $("battle-lives").textContent=S.lives;
+    if(S.lives<=0){btn.textContent="최종 결산 보기";btn.onclick=()=>finish(false);}
+    else{btn.textContent="다시 도전 (교체 1장)";btn.onclick=()=>{S.rerolls=1;startDraft(true);};}
+  }
+}
+function finish(won){
+  show("screen-result");
+  $("result-title").textContent=won?"🏆 던전 방어 성공!":"💀 던전 함락...";
+  $("result-text").innerHTML=`도달 라운드 <b>${S.round} / 10</b> · 보유 골드 <b>${S.gold}G</b><br>최고 라운드 기록 <b>${bestRound()}</b><br>팀: ${S.team.map(u=>u.emoji+" "+u.name+(u.level>1?" Lv"+u.level:"")).join(", ")}`;
+}
+$("speed-btn").onclick=()=>{S.speed=S.speed===1?2:1;$("speed-btn").textContent=S.speed+"×";};
+$("sound-btn").onclick=()=>{S.sound=!S.sound;$("sound-btn").textContent=S.sound?"🔊":"🔇";};
+$("start-btn").onclick=()=>{newGame();startDraft(false);};
+$("again-btn").onclick=()=>{newGame();startDraft(false);};
+newGame();
+$("best-round").textContent=bestRound();
+</script>
+</body>
+</html>
