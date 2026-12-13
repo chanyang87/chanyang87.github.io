@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a14">
+<title>전생 박물관 도감 가이드 — 160점 구성·등급 확률·궁합 계산 | 찬양의 미니 웹게임 아케이드</title>
+<meta name="description" content="전생 박물관의 160점 전시품 구성(SSR 9·서사시 74·하찮은 77), 생년월일 해시로 본캐 전생이 정해지는 원리, 다른 전생 뽑기 확률 5%·45%·50%, 도감과 1080×1680 소장 카드, 전생 궁합 점수 계산법을 실제 코드 기준으로 정리했습니다.">
+<meta name="author" content="찬양">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chanyang87.github.io/guides/past-life-museum/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="찬양의 미니 웹게임 아케이드">
+<meta property="og:title" content="전생 박물관 도감 가이드 — 160점 구성·등급 확률·궁합 계산 | 찬양의 미니 웹게임 아케이드">
+<meta property="og:description" content="전생 박물관의 160점 전시품 구성(SSR 9·서사시 74·하찮은 77), 생년월일 해시로 본캐 전생이 정해지는 원리, 다른 전생 뽑기 확률 5%·45%·50%, 도감과 1080×1680 소장 카드, 전생 궁합 점수 계산법을 실제 코드 기준으로 정리했습니다.">
+<meta property="og:url" content="https://chanyang87.github.io/guides/past-life-museum/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://chanyang87.github.io/past-life/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전생 박물관 도감 가이드 — 160점 구성·등급 확률·궁합 계산 | 찬양의 미니 웹게임 아케이드">
+<meta name="twitter:description" content="전생 박물관의 160점 전시품 구성(SSR 9·서사시 74·하찮은 77), 생년월일 해시로 본캐 전생이 정해지는 원리, 다른 전생 뽑기 확률 5%·45%·50%, 도감과 1080×1680 소장 카드, 전생 궁합 점수 계산법을 실제 코드 기준으로 정리했습니다.">
+<meta name="twitter:image" content="https://chanyang87.github.io/past-life/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>">
+<link rel="stylesheet" href="/assets/site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525254978873378" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"전생 박물관 도감 가이드 — 160점 구성·등급 확률·궁합 계산 | 찬양의 미니 웹게임 아케이드","description":"전생 박물관의 160점 전시품 구성(SSR 9·서사시 74·하찮은 77), 생년월일 해시로 본캐 전생이 정해지는 원리, 다른 전생 뽑기 확률 5%·45%·50%, 도감과 1080×1680 소장 카드, 전생 궁합 점수 계산법을 실제 코드 기준으로 정리했습니다.","url":"https://chanyang87.github.io/guides/past-life-museum/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"찬양의 미니 웹게임 아케이드","url":"https://chanyang87.github.io/"},"headline":"전생 박물관 도감 가이드","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"찬양","url":"https://chanyang87.github.io/about/"},"publisher":{"@type":"Organization","name":"찬양의 미니 웹게임 아케이드","url":"https://chanyang87.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://chanyang87.github.io/guides/past-life-museum/"},"articleSection":"전생 박물관"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://chanyang87.github.io/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://chanyang87.github.io/guides/"},{"@type":"ListItem","position":3,"name":"전생 박물관 도감 가이드"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<header class="site">
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="brand" href="/">
+      <span class="logo" aria-hidden="true">🥁</span>
+      <span>찬양의 미니 아케이드</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">홈</a>
+      <a href="/#games">게임</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+    </div>
+  </nav>
+</header>
+<main id="content" class="wrap">
+<nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">›</span> <a href="/guides/">가이드</a> <span aria-hidden="true">›</span> <span>전생 박물관 도감 가이드</span></nav>
+<section class="page-head">
+  <span class="eyebrow">Past Life Museum · 도감 가이드</span>
+  <h1>전생 박물관 도감 가이드</h1>
+  <p class="lead">
+    160점의 전시품이 어떻게 나뉘어 있고, 내 본캐 전생은 어떤 규칙으로 정해지며, 다른 전생 뽑기는
+    몇 퍼센트의 확률로 어떤 등급을 데려오는지. 게임 파일의 실제 데이터와 코드를 기준으로 정리했습니다.
+  </p>
+  <ul class="meta-line">
+    <li>2026년 12월 13일</li>
+    <li><span class="dot">·</span> 약 8분</li>
+    <li><span class="dot">·</span> 대상: 《전생 박물관》</li>
+  </ul>
+</section>
+
+<section class="article">
+  <div class="article-grid">
+    <div class="prose">
+
+      <p class="lead-in">
+        《전생 박물관》은 사주나 점괘 대신, 이미 생을 마감한 160점의 픽셀아트 전생 중 하나를 골라
+        짧은 이야기와 시대, 현생 부작용으로 들려주는 작은 박물관입니다. 이 글은 "왜 같은 생일이면
+        같은 전생이 나오는지", "SSR은 정말 9점뿐인지", "도감을 다 채우려면 몇 번을 뽑아야 하는지"에
+        대한 답을 담았습니다.
+      </p>
+
+      <h2 id="what">전생 박물관의 기본 구조</h2>
+      <p>
+        게임은 두 가지 방식으로 전생을 만납니다.
+      </p>
+      <ul>
+        <li><strong>내 본캐 전생</strong> — 생년월일과 국적을 넣으면 160점 중 한 점이 정해집니다. 같은 값을 넣으면 언제 다시 와도 같은 전생이 나옵니다.</li>
+        <li><strong>다른 전생 또 뽑아보기 🎲</strong> — 누를 때마다 등급 확률에 따라 새로운 전생을 데려옵니다. 이렇게 만난 전생도 도감에 쌓입니다.</li>
+      </ul>
+      <p>
+        결과 화면에는 초상화, 등급(하찮은·역사적 서사시·SSR 전설 히든), 시대 문구, 짧은 이야기,
+        현생 부작용이 나옵니다. 만난 전생은 <strong>내 평행우주 박물관</strong>(도감)에 전시되고,
+        같은 기기로 다시 들어오면 이어집니다. 한국어와 영어를 모두 지원합니다.
+      </p>
+
+      <h2 id="grades">160점의 구성 — 등급 세 가지</h2>
+      <p>전시품은 세 등급으로 나뉘고, 등급에 따라 액자 색과 별 표시가 달라집니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>전생 박물관 등급 구성 (2026년 12월 기준)</caption>
+          <thead>
+            <tr><th scope="col">등급</th><th scope="col" class="num">개수</th><th scope="col">별 표시</th><th scope="col">액자</th><th scope="col">성격</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SSR 전설 히든</td>
+              <td class="num">9</td>
+              <td>★ 4개</td>
+              <td>금빛 발광</td>
+              <td>아주 낮은 확률로만 만나는 히든 전생</td>
+            </tr>
+            <tr>
+              <td>역사적 서사시</td>
+              <td class="num">74</td>
+              <td>★ 3개</td>
+              <td>로열블루 + 브론즈</td>
+              <td>역사의 한 장면을 차지했던 삶</td>
+            </tr>
+            <tr>
+              <td>하찮은 전생</td>
+              <td class="num">77</td>
+              <td>★ 1개</td>
+              <td>실버 슬레이트</td>
+              <td>이름 없이 지나간, 그래서 더 웃긴 삶</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        74 + 77 + 9 = <strong>160</strong>. 숫자만 보면 하찮은 전생이 가장 많아 보이지만, 실제 뽑기
+        확률은 등급별로 따로 정해져 있어서 서사시가 가장 자주 나옵니다(아래 5항).
+      </p>
+
+      <h3>SSR 9점의 정체</h3>
+      <p>
+        SSR은 '위대한 삶'만 뜻하지 않습니다. 왕의 검과 위대한 왕의 벼루도 있지만, 세탁기에 녹은
+        복권 종이조각이나 자판기 맨 아래 걸린 과자봉지처럼 아주 사소한 물건도 SSR로 들어 있습니다.
+        공통점은 시대와 사연이 또렷해 한 편의 이야기로 남는다는 점입니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col" class="num">No.</th><th scope="col">전시품</th><th scope="col" class="num">연도</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">041</td><td>아서왕의 엑스칼리버</td><td class="num">500</td></tr>
+            <tr><td class="num">049</td><td>다빈치 작업실의 모나리자 붓끝</td><td class="num">1503</td></tr>
+            <tr><td class="num">050</td><td>외계 행성에서 날아온 우주먼지</td><td class="num">기원전 38,000</td></tr>
+            <tr><td class="num">068</td><td>세종대왕 책상 위 벼루</td><td class="num">1443</td></tr>
+            <tr><td class="num">077</td><td>클레오파트라의 진주 귀걸이</td><td class="num">기원전 48</td></tr>
+            <tr><td class="num">086</td><td>베토벤의 부러진 피아노 건반</td><td class="num">1824</td></tr>
+            <tr><td class="num">101</td><td>세탁기에서 녹아버린 로또 1등 종이조각</td><td class="num">2003</td></tr>
+            <tr><td class="num">131</td><td>자판기 맨 아래 걸린 마지막 과자봉지</td><td class="num">2019</td></tr>
+            <tr><td class="num">152</td><td>이사 간 집 옷장 속 전 세입자의 쪽지</td><td class="num">2015</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">
+        연도는 전시품 데이터에 기록된 값입니다. 기원전은 음수로 저장되어 있고, 화면에는 '기원전 38,000년'처럼 표시됩니다.
+      </p>
+
+      <h2 id="map">번호대별 등급 지도</h2>
+      <p>
+        등급은 전시품 번호로도 알 수 있습니다. 아래 구간표는 게임 코드의 등급 판정 함수를 그대로
+        옮긴 것입니다. SSR 번호는 서사시·하찮은 구간 사이에 끼어 있습니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">번호 구간</th><th scope="col">등급</th><th scope="col" class="num">개수</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>001 – 020</td><td>서사시</td><td class="num">20</td></tr>
+            <tr><td>021 – 040</td><td>하찮은</td><td class="num">20</td></tr>
+            <tr><td>041</td><td><span class="badge ssr">SSR</span></td><td class="num">1</td></tr>
+            <tr><td>042 – 048</td><td>서사시</td><td class="num">7</td></tr>
+            <tr><td>049 – 050</td><td><span class="badge ssr">SSR</span></td><td class="num">2</td></tr>
+            <tr><td>051 – 067</td><td>서사시</td><td class="num">17</td></tr>
+            <tr><td>068</td><td><span class="badge ssr">SSR</span></td><td class="num">1</td></tr>
+            <tr><td>069 – 076</td><td>서사시</td><td class="num">8</td></tr>
+            <tr><td>077</td><td><span class="badge ssr">SSR</span></td><td class="num">1</td></tr>
+            <tr><td>078 – 085</td><td>서사시</td><td class="num">8</td></tr>
+            <tr><td>086</td><td><span class="badge ssr">SSR</span></td><td class="num">1</td></tr>
+            <tr><td>087 – 100</td><td>서사시</td><td class="num">14</td></tr>
+            <tr><td>101</td><td><span class="badge ssr">SSR</span></td><td class="num">1</td></tr>
+            <tr><td>102 – 130</td><td>하찮은</td><td class="num">29</td></tr>
+            <tr><td>131</td><td><span class="badge ssr">SSR</span></td><td class="num">1</td></tr>
+            <tr><td>132 – 151</td><td>하찮은</td><td class="num">20</td></tr>
+            <tr><td>152</td><td><span class="badge ssr">SSR</span></td><td class="num">1</td></tr>
+            <tr><td>153 – 160</td><td>하찮은</td><td class="num">8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        이 표를 도감에 대입하면 "내가 아직 못 만난 번호가 SSR인지 아닌지"를 바로 알 수 있습니다.
+        도감의 '미발굴' 필터로 빈 칸을 확인하고, 그 번호가 위 표의 SSR 구간에 있는지 보세요.
+      </p>
+
+      <h2 id="canon">본캐 전생은 어떻게 정해지나요</h2>
+      <p>
+        본캐 전생은<strong> 생년월일과 국적을 하나의 문자열로 합친 뒤 해시(hash)로 바꾸고, 160으로 나눈 나머지</strong>로
+        정해집니다. 게임에 쓰인 방식은 FNV-1a 32비트 해시입니다.
+      </p>
+      <ul>
+        <li>입력 문자열: <code>생년월일|국적 코드</code> (예: <code>1990-01-01|KR</code>)</li>
+        <li>해시 초기값: <code>2166136261</code>, 글자마다 XOR 후 <code>16777619</code>를 곱해 32비트로 유지</li>
+        <li>전시품 번호: <code>(해시 % 160) + 1</code></li>
+      </ul>
+      <p>
+        그래서 <strong>같은 생일·같은 국적이면 언제 다시 해도 같은 전생</strong>이 나오고, 국적만 바꿔도
+        결과가 달라집니다. 생일이 하루만 달라져도 해시가 완전히 달라져서 전혀 다른 번호가 나옵니다.
+        《전생 박물관》이 "운명"처럼 느껴지는 이유는 이 결정론 때문입니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>입력에 따른 결과 예시 (실제 계산값)</caption>
+          <thead>
+            <tr><th scope="col">생년월일</th><th scope="col">국적</th><th scope="col" class="num">번호</th><th scope="col">나오는 전생</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1990-01-01</td><td>KR</td><td class="num">088</td><td>1893년 시카고 박람회 최초의 팝콘 한 알 <span class="badge epic">서사시</span></td></tr>
+            <tr><td>1995-05-05</td><td>KR</td><td class="num">111</td><td>택배 상자 속 터지지 않은 에어캡 한 칸 <span class="badge trivial">하찮은</span></td></tr>
+            <tr><td>2000-12-31</td><td>US</td><td class="num">009</td><td>1603년 에도성 우물가의 두꺼비 <span class="badge epic">서사시</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        국적은 57개국 중에서 고를 수 있고, 생년월일은 1900년부터 2026년까지의 날짜만 받습니다.
+        입력값은 서버로 보내지 않고 브라우저 안에서만 계산됩니다.
+      </p>
+
+      <h2 id="odds">다른 전생 뽑기 확률과 도감 완성</h2>
+      <p>
+        '다른 전생 또 뽑아보기 🎲'는 누를 때마다 아래 확률로 등급을 먼저 정하고, 그 등급 안에서
+        전시품 하나를 무작위로 고릅니다. 바로 직전에 나온 전시품은 후보에서 빠지므로, 연속으로
+        같은 전시품이 나오지는 않습니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">등급</th><th scope="col" class="num">확률</th><th scope="col" class="num">후보 수</th><th scope="col">체감</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="badge ssr">SSR</span> 전설 히든</td><td class="num">5%</td><td class="num">9점</td><td>평균 20번에 1번</td></tr>
+            <tr><td><span class="badge epic">서사시</span> 역사적 서사시</td><td class="num">45%</td><td class="num">74점</td><td>두 번 중 한 번 가까이</td></tr>
+            <tr><td><span class="badge trivial">하찮은</span> 하찮은 전생</td><td class="num">50%</td><td class="num">77점</td><td>절반</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        SSR이 5%라면 9종을 모두 모으는 데는 생각보다 오래 걸립니다. 각 등급을 다 모을 때까지
+        필요한 뽑기 횟수의 기댓값을 계산하면(같은 등급 안에서 균등하게 나온다고 가정),
+        SSR 9종에 약 509회, 서사시 74종에 약 804회, 하찮은 77종에 약 759회로,
+        <strong>도감 160점을 모두 채우려면 평균 약 2,070회</strong>가 필요합니다.
+      </p>
+      <div class="callout note">
+        <p><span class="ico" aria-hidden="true">🎲</span><b>참고</b> — 위 계산은 '직전 전시품 제외' 규칙과 첫 본캐 전생을 넣지 않은 이론값입니다. 실제로는 그 규칙 덕분에 조금 더 빨리 채워집니다. 어차피 확률이라 2,000회보다 훨씬 빨리 끝날 수도, 더 걸릴 수도 있습니다.</p>
+      </div>
+      <p>
+        확률은 재미를 위한 장치입니다. 도감을 다 채우는 것을 목표로 삼아도 좋고, 하루에 몇 번씩
+        뽑아 보는 정도로 즐겨도 좋습니다.
+      </p>
+
+      <h2 id="museum">내 평행우주 박물관(도감) 활용</h2>
+      <p>
+        만난 전생은 자동으로 도감에 전시됩니다. 이미 만난 전시품이 다시 나오면 새로 추가되지는
+        않지만, 결과 화면에는 그대로 표시됩니다. 도감 화면에서는 다음 필터로 볼 수 있습니다.
+      </p>
+      <ul>
+        <li><strong>전체</strong> — 160칸 전체</li>
+        <li><strong>SSR · 서사시 · 하찮은</strong> — 등급별로 모아 보기</li>
+        <li><strong>미발굴</strong> — 아직 만나지 못한 전시품만 보기</li>
+      </ul>
+      <p>
+        도감 진행도는 '도감 N / 160'으로 표시되고, 다른 전생 뽑기 버튼 아래에도 남은 개수가 함께
+        나옵니다. 기록은 브라우저의 <code>localStorage</code>(<code>plv1.item.1</code> ~ <code>plv1.item.160</code>)에만
+        저장되므로, 브라우저 데이터를 지우거나 다른 기기로 옮기면 도감은 처음부터 다시 시작합니다.
+      </p>
+
+      <h2 id="card">소장 카드 1080×1680 읽는 법</h2>
+      <p>
+        결과 화면의 '결과 카드 이미지 저장 · 공유'를 누르면 세로로 긴 소장 카드가 만들어집니다.
+        카드에는 다음이 담깁니다.
+      </p>
+      <ul>
+        <li><strong>머리말</strong> — 박물관 마크, 'PAST LIFE MUSEUM · 160 EXHIBITS', 전시품 번호(No.088 형식)</li>
+        <li><strong>초상화</strong> — 픽셀아트 전시품. SSR은 금빛 테두리와 'SSR' 인장이 붙습니다.</li>
+        <li><strong>명판</strong> — 시대 문구(내 생일보다 몇 년 전인지 + 연도), 별 4칸, 등급 이름, 전시품 이름</li>
+        <li><strong>이야기</strong> — 두 줄로 요약된 전생 서사</li>
+        <li><strong>현생 부작용</strong> — 지금 삶에 남은 웃긴 습관</li>
+        <li><strong>꼬리말</strong> — 사이트 주소와 현재 도감 진행도</li>
+      </ul>
+      <p>
+        저장은 PNG 파일로 됩니다. 휴대폰에서는 이미지가 저장 폴더에 들어가거나 공유 시트로 넘어가고,
+        PC에서는 내려받기 폴더에 저장됩니다. 카드가 만들어지지 않으면 결과 화면을 한 번 더 열어
+        다시 시도해 보세요. 그래도 안 되면 <a href="/contact/">문의 페이지</a>로 기기와 브라우저를 알려 주세요.
+      </p>
+
+      <h2 id="chem">전생 궁합 점수는 어떻게 계산되나요</h2>
+      <p>
+        '전생 궁합 보기 💞'는 두 사람의 생년월일·국적을 각각 넣어 두 전생을 뽑고, 그 둘의 궁합 지수를
+        0~100으로 보여 줍니다. 같은 두 사람이면 언제 해도 같은 점수가 나오고, A와 B의 순서를 바꿔도
+        결과가 같습니다.
+      </p>
+      <p>점수는 다음 네 가지를 더해 만들고, 5~100 사이로 맞춥니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">요소</th><th scope="col">값</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>기본값</td><td>38 + (두 전시품 번호로 만든 해시 % 58) → 38~95</td></tr>
+            <tr><td>등급 조합</td><td>SSR×SSR +18 · SSR×하찮은 +12 · SSR×서사시 +9 · 서사시×서사시 +8 · 서사시×하찮은 −4 · 하찮은×하찮은 +2</td></tr>
+            <tr><td>시대 차이</td><td>60년 이내 +8 · 300년 이내 +3 · 1,000년 이내 −2 · 2,500년 이내 −6 · 그 이상 −10</td></tr>
+            <tr><td>같은 전시품</td><td>무조건 100점</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        점수 구간에 따라 다섯 가지 인연으로 나뉩니다: <strong>90 이상 운명급 인연</strong>,
+        <strong>76 이상 찰떡 인연</strong>, <strong>60 이상 무난한 인연</strong>,
+        <strong>46 이상 애매한 인연</strong>, 그 아래는 <strong>글쎄 인연</strong>입니다.
+      </p>
+      <p>
+        예를 들어 1990-01-01/KR(No.088 팝콘 한 알, 서사시)과 1995-05-05/KR(No.111 에어캡 한 칸, 하찮은)을
+        넣으면 해시 값 39, 등급 조합 −4, 시대 차이 120년 +3이 더해져 <strong>76점 · 찰떡 인연</strong>이 됩니다.
+        서사시와 하찮은 조합은 −4를 받지만, 시대가 가까우면 충분히 만회된다는 것을 보여 주는 예입니다.
+      </p>
+      <div class="callout">
+        <p><b>재미로만 봐 주세요.</b> 궁합 점수는 두 사람의 실제 관계나 성격을 평가하지 않습니다. 전시품 번호와 해시로 만든 고정된 숫자일 뿐이니, 낮게 나와도 기분 상하지 마세요.</p>
+      </div>
+
+      <h2 id="faq">자주 묻는 질문</h2>
+      <details>
+        <summary>생일을 바꾸면 전생도 바뀌나요?</summary>
+        <div class="body"><p>네. 생년월일이나 국적 중 하나만 달라져도 해시가 달라져 다른 전시품이 나옵니다. 반대로 같은 값을 넣으면 언제나 같은 전생이 나옵니다.</p></div>
+      </details>
+      <details>
+        <summary>SSR이 본캐로 나올 수도 있나요?</summary>
+        <div class="body"><p>가능합니다. 본캐 전생은 160점 중 하나를 고르므로, 생일과 국적에 따라 9점의 SSR이 본캐로 나올 수 있습니다. 확률은 160분의 9, 약 5.6%입니다.</p></div>
+      </details>
+      <details>
+        <summary>도감은 서버에 저장되나요?</summary>
+        <div class="body"><p>아니요. 브라우저의 <code>localStorage</code>에만 저장됩니다. 다른 기기나 브라우저와 공유되지 않고, 사이트 데이터를 지우면 함께 사라집니다.</p></div>
+      </details>
+      <details>
+        <summary>영어로도 볼 수 있나요?</summary>
+        <div class="body"><p>화면 오른쪽 위 KO/EN 버튼으로 전환할 수 있습니다. 전시품 이름과 이야기, 현생 부작용, 소장 카드까지 영어로 바뀝니다.</p></div>
+      </details>
+      <details>
+        <summary>뽑기 확률이 정말 공개된 그대로인가요?</summary>
+        <div class="body"><p>네. 이 글의 5%·45%·50%는 게임 코드에 적힌 난수 구간을 그대로 옮긴 값입니다. 등급을 먼저 정하고 그 안에서 전시품을 고르는 방식도 코드와 같습니다.</p></div>
+      </details>
+
+      <div class="cta-box">
+        <h2>내 전생을 아직 못 만났다면</h2>
+        <p>생년월일과 국적만 넣으면 10초 안에 결과가 나옵니다. 도감도 함께 채워 보세요.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/past-life/">전생 박물관 열기 →</a>
+          <a class="btn btn-ghost" href="/guides/stop-on-time/">다른 공략 보기</a>
+        </div>
+      </div>
+
+    </div>
+
+    <aside>
+      <nav class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#what">기본 구조</a></li>
+          <li><a href="#grades">160점의 구성</a></li>
+          <li><a href="#map">번호대별 등급 지도</a></li>
+          <li><a href="#canon">본캐 전생의 원리</a></li>
+          <li><a href="#odds">뽑기 확률과 도감 완성</a></li>
+          <li><a href="#museum">도감 활용</a></li>
+          <li><a href="#card">소장 카드 읽기</a></li>
+          <li><a href="#chem">전생 궁합 계산</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ol>
+        <div class="back"><a href="/guides/">← 가이드 전체</a></div>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="pager">
+    <a href="/guides/">
+      <span class="lab">가이드</span>
+      <b>← 전체 목록</b>
+    </a>
+    <a class="next" href="/guides/stop-on-time/">
+      <span class="lab">다음 글</span>
+      <b>딱! 그 시간 공략 →</b>
+    </a>
+  </div>
+
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brandline"><span class="logo" aria-hidden="true">🥁</span> 찬양의 미니 웹게임 아케이드</div>
+        <p>설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 아케이드입니다. 모든 게임과 가이드는 개인이 만들고 운영합니다.</p>
+        <p class="ad-note">이 사이트는 Google AdSense 광고로 운영됩니다. 광고와 쿠키에 대한 내용은 <a href="/privacy/">개인정보처리방침</a>에서 확인할 수 있습니다. 광고 게재 정보는 <a href="/ads.txt">ads.txt</a>에 있습니다.</p>
+      </div>
+      <div>
+        <h2>가이드</h2>
+        <ul>
+            <li><a href="/guides/">가이드 전체</a></li>
+            <li><a href="/guides/past-life-museum/">전생 박물관 도감 가이드</a></li>
+            <li><a href="/guides/stop-on-time/">딱! 그 시간 공략</a></li>
+            <li><a href="/guides/one-minute-boss-parry/">보스 패리 패턴 가이드</a></li>
+            <li><a href="/guides/rhythm-drum/">쿵짝 리듬 북치기 공략</a></li>
+            <li><a href="/guides/web-audio-arcade-notes/">아케이드 개발 노트</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>게임</h2>
+        <ul>
+            <li><a href="https://chanyang87.github.io/rhythm-drum/" target="_blank" rel="noopener">🥁 쿵짝 리듬 북치기</a></li>
+            <li><a href="https://chanyang87.github.io/stop-on-time/">⏱️ 딱! 그 시간</a></li>
+            <li><a href="https://chanyang87.github.io/past-life/">🏛️ 전생 박물관</a></li>
+            <li><a href="https://chanyang87.github.io/one-minute-boss-parry/">⚔️ One-Minute Boss Parry</a></li>
+        </ul>
+        <h2 style="margin-top:18px">사이트</h2>
+        <ul>
+          <li><a href="/about/">아케이드 소개</a></li>
+          <li><a href="/contact/">문의 · 오류 제보</a></li>
+          <li><a href="/sitemap.xml">사이트맵</a></li>
+          <li><a href="https://github.com/chanyang87/chanyang87.github.io" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 찬양의 미니 웹게임 아케이드 · 개인이 만드는 무료 게임 페이지입니다.</span>
+      <span>곡과 효과음은 브라우저에서 실시간으로 만들어지며, 저작권이 있는 음원을 사용하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a14">
+<title>가이드 — 공략·도감·개발 노트 | 찬양의 미니 웹게임 아케이드</title>
+<meta name="description" content="전생 박물관 도감과 확률, 딱! 그 시간 판정 등급과 블라인드 훈련, One-Minute Boss Parry 패턴, 쿵짝 리듬 북치기 BPM·판정, 정적 아케이드 개발 노트까지 다섯 편의 가이드를 모았습니다.">
+<meta name="author" content="찬양">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chanyang87.github.io/guides/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="찬양의 미니 웹게임 아케이드">
+<meta property="og:title" content="가이드 — 공략·도감·개발 노트 | 찬양의 미니 웹게임 아케이드">
+<meta property="og:description" content="전생 박물관 도감과 확률, 딱! 그 시간 판정 등급과 블라인드 훈련, One-Minute Boss Parry 패턴, 쿵짝 리듬 북치기 BPM·판정, 정적 아케이드 개발 노트까지 다섯 편의 가이드를 모았습니다.">
+<meta property="og:url" content="https://chanyang87.github.io/guides/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://chanyang87.github.io/past-life/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="가이드 — 공략·도감·개발 노트 | 찬양의 미니 웹게임 아케이드">
+<meta name="twitter:description" content="전생 박물관 도감과 확률, 딱! 그 시간 판정 등급과 블라인드 훈련, One-Minute Boss Parry 패턴, 쿵짝 리듬 북치기 BPM·판정, 정적 아케이드 개발 노트까지 다섯 편의 가이드를 모았습니다.">
+<meta name="twitter:image" content="https://chanyang87.github.io/past-life/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>">
+<link rel="stylesheet" href="/assets/site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525254978873378" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"가이드 — 공략·도감·개발 노트 | 찬양의 미니 웹게임 아케이드","description":"전생 박물관 도감과 확률, 딱! 그 시간 판정 등급과 블라인드 훈련, One-Minute Boss Parry 패턴, 쿵짝 리듬 북치기 BPM·판정, 정적 아케이드 개발 노트까지 다섯 편의 가이드를 모았습니다.","url":"https://chanyang87.github.io/guides/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"찬양의 미니 웹게임 아케이드","url":"https://chanyang87.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://chanyang87.github.io/"},{"@type":"ListItem","position":2,"name":"가이드"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<header class="site">
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="brand" href="/">
+      <span class="logo" aria-hidden="true">🥁</span>
+      <span>찬양의 미니 아케이드</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">홈</a>
+      <a href="/#games">게임</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+    </div>
+  </nav>
+</header>
+<main id="content" class="wrap">
+<nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">›</span> <span>가이드</span></nav>
+<section class="page-head">
+  <span class="eyebrow">Guides</span>
+  <h1>게임 가이드</h1>
+  <p class="lead">
+    게임의 판정 기준, 확률, 보스 패턴처럼 화면에 잘 드러나지 않는 규칙을 정리한 글입니다.
+    모두 실제 게임 코드와 데이터를 확인해 썼기 때문에, 플레이할 때 보이는 숫자와 그대로 맞아떨어집니다.
+  </p>
+  <ul class="meta-line">
+    <li>다섯 편</li>
+    <li><span class="dot">·</span> 2026년 12월 13일 기준</li>
+    <li><span class="dot">·</span> 실제 구현 기준</li>
+  </ul>
+</section>
+
+<section class="article">
+  <div class="prose">
+
+    <p class="lead-in">
+      가이드는 두 종류입니다. 하나는 <strong>더 잘 하고 싶을 때</strong> 보는 공략(딱! 그 시간, 보스 패리, 리듬 북치기)이고,
+      다른 하나는 <strong>게임이 어떻게 만들어졌는지</strong> 알고 싶을 때 보는 글(전생 박물관 도감, 개발 노트)입니다.
+      필요한 글부터 골라 읽어 보세요.
+    </p>
+
+    <div class="cards" style="gap:14px">
+
+      <a class="guide-card" href="/guides/past-life-museum/">
+        <span class="num" aria-hidden="true">🏛️</span>
+        <div>
+          <h3>전생 박물관 도감 가이드 — 160점 구성과 등급 확률</h3>
+          <p>SSR 9점·서사시 74점·하찮은 77점의 실제 구성, 생년월일로 본캐 전생이 정해지는 해시 원리, 다른 전생 뽑기의 5%·45%·50% 확률, 도감 완성에 드는 예상 횟수, 전생 궁합 점수 계산법까지.</p>
+          <span class="card-meta">약 8분 · 전생 박물관</span>
+        </div>
+      </a>
+
+      <a class="guide-card" href="/guides/stop-on-time/">
+        <span class="num" aria-hidden="true">⏱️</span>
+        <div>
+          <h3>딱! 그 시간 공략 — 목표 16종과 10초 블라인드 훈련</h3>
+          <p>매일 자정 바뀌는 목표 16종의 정체와 날짜별 배정 규칙, 0.005초부터 시작하는 판정 등급표, 연습 모드의 숫자 숨김 3단계, 블라인드 모드에서 오차를 줄이는 훈련 순서.</p>
+          <span class="card-meta">약 7분 · 딱! 그 시간</span>
+        </div>
+      </a>
+
+      <a class="guide-card" href="/guides/one-minute-boss-parry/">
+        <span class="num" aria-hidden="true">⚔️</span>
+        <div>
+          <h3>One-Minute Boss Parry 공략 — 패턴 4종과 S랭크 조건</h3>
+          <p>60초·하트 3개·보스 HP 70의 구조, PERFECT ±50ms와 GOOD ±110ms, 예비동작 4종의 길이와 시간대별 페이즈, 실수 없이 70을 깎는 계산, S/A/B/C 랭크 조건.</p>
+          <span class="card-meta">약 7분 · One-Minute Boss Parry</span>
+        </div>
+      </a>
+
+      <a class="guide-card" href="/guides/rhythm-drum/">
+        <span class="num" aria-hidden="true">🥁</span>
+        <div>
+          <h3>쿵짝 리듬 북치기 공략 — 3곡 BPM과 판정 62ms</h3>
+          <p>105·125·145 BPM 세 곡의 노트 수와 길이, PERFECT ±62ms·GOOD ±125ms 판정, 정확도와 점수 계산식, S~C 등급 기준, 키보드·모바일 세팅과 곡별 요령.</p>
+          <span class="card-meta">약 6분 · 쿵짝 리듬 북치기</span>
+        </div>
+      </a>
+
+      <a class="guide-card" href="/guides/web-audio-arcade-notes/">
+        <span class="num" aria-hidden="true">🛠️</span>
+        <div>
+          <h3>서버 없이 40초 웹게임을 만드는 법 — 아케이드 개발 노트</h3>
+          <p>GitHub Pages 정적 사이트 구조, Web Audio API로 곡과 효과음을 실시간 합성하는 방법, performance.now 기반 판정 엔진, FNV-1a 해시로 같은 날짜에 같은 결과를 만드는 법, localStorage 기록 설계.</p>
+          <span class="card-meta">약 9분 · 개발 노트</span>
+        </div>
+      </a>
+
+    </div>
+
+    <h2 id="order">어떤 글부터 읽으면 좋을까요</h2>
+    <ul>
+      <li><strong>처음 방문했다면</strong> — <a href="/about/">아케이드 소개</a>에서 네 게임을 훑어보고, 마음에 드는 게임의 공략을 골라 읽으세요.</li>
+      <li><strong>점수가 안 오른다면</strong> — 판정 창(ms)과 등급 기준을 먼저 확인하세요. 어느 정도 오차까지 인정되는지 알면 연습 방향이 달라집니다.</li>
+      <li><strong>전생 박물관을 다 모으고 싶다면</strong> — 도감 가이드의 등급 분포와 뽑기 확률을 보세요. 무작정 누르는 것보다 남은 전시품이 몇 점인지 아는 편이 낫습니다.</li>
+      <li><strong>만드는 과정이 궁금하다면</strong> — 개발 노트가 게임 넷을 관통하는 공통 구조를 설명합니다.</li>
+    </ul>
+
+    <h2 id="policy">가이드를 쓰는 원칙</h2>
+    <p>
+      가이드의 숫자는 추측이 아니라 게임 파일에서 확인한 값입니다. 판정 창, 확률, 곡의 BPM과 노트 수,
+      보스의 예비동작 길이처럼 플레이에 직접 영향을 주는 값은 코드에 적힌 그대로 옮겼습니다.
+      화면에 표시되는 '상위 몇 %' 같은 문구가 실제 통계가 아니라 재미를 위한 고정 눈금인 경우에는
+      글에서도 그렇게 밝힙니다.
+    </p>
+    <p>
+      게임이 업데이트되어 규칙이 바뀌면 가이드도 함께 고칩니다. 가이드의 내용과 실제 게임이 다르게
+      느껴진다면 <a href="/contact/">문의 페이지</a>로 알려 주세요.
+    </p>
+
+    <div class="cta-box">
+      <h2>규칙을 읽었으니 한 판</h2>
+      <p>가이드는 게임 옆에 두고 봐도 좋습니다. 네 게임 모두 설치 없이 바로 시작됩니다.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/#games">게임 둘러보기 →</a>
+        <a class="btn btn-ghost" href="/about/">아케이드 소개</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brandline"><span class="logo" aria-hidden="true">🥁</span> 찬양의 미니 웹게임 아케이드</div>
+        <p>설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 아케이드입니다. 모든 게임과 가이드는 개인이 만들고 운영합니다.</p>
+        <p class="ad-note">이 사이트는 Google AdSense 광고로 운영됩니다. 광고와 쿠키에 대한 내용은 <a href="/privacy/">개인정보처리방침</a>에서 확인할 수 있습니다. 광고 게재 정보는 <a href="/ads.txt">ads.txt</a>에 있습니다.</p>
+      </div>
+      <div>
+        <h2>가이드</h2>
+        <ul>
+            <li><a href="/guides/">가이드 전체</a></li>
+            <li><a href="/guides/past-life-museum/">전생 박물관 도감 가이드</a></li>
+            <li><a href="/guides/stop-on-time/">딱! 그 시간 공략</a></li>
+            <li><a href="/guides/one-minute-boss-parry/">보스 패리 패턴 가이드</a></li>
+            <li><a href="/guides/rhythm-drum/">쿵짝 리듬 북치기 공략</a></li>
+            <li><a href="/guides/web-audio-arcade-notes/">아케이드 개발 노트</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>게임</h2>
+        <ul>
+            <li><a href="https://chanyang87.github.io/rhythm-drum/" target="_blank" rel="noopener">🥁 쿵짝 리듬 북치기</a></li>
+            <li><a href="https://chanyang87.github.io/stop-on-time/">⏱️ 딱! 그 시간</a></li>
+            <li><a href="https://chanyang87.github.io/past-life/">🏛️ 전생 박물관</a></li>
+            <li><a href="https://chanyang87.github.io/one-minute-boss-parry/">⚔️ One-Minute Boss Parry</a></li>
+        </ul>
+        <h2 style="margin-top:18px">사이트</h2>
+        <ul>
+          <li><a href="/about/">아케이드 소개</a></li>
+          <li><a href="/contact/">문의 · 오류 제보</a></li>
+          <li><a href="/sitemap.xml">사이트맵</a></li>
+          <li><a href="https://github.com/chanyang87/chanyang87.github.io" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 찬양의 미니 웹게임 아케이드 · 개인이 만드는 무료 게임 페이지입니다.</span>
+      <span>곡과 효과음은 브라우저에서 실시간으로 만들어지며, 저작권이 있는 음원을 사용하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

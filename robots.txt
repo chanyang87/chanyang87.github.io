@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# 내부 협업 문서·상태 파일은 검색 결과에 노출하지 않습니다.
+Disallow: /*.md$
+Disallow: /*.json$
+Disallow: /idle-potion-lab/_og.html
+
 Sitemap: https://chanyang87.github.io/sitemap.xml

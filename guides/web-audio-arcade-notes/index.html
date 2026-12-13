@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a14">
+<title>서버 없이 40초 웹게임을 만드는 법 — 아케이드 개발 노트 | 찬양의 미니 웹게임 아케이드</title>
+<meta name="description" content="GitHub Pages 정적 아케이드의 구조, Web Audio API 실시간 합성, performance.now 판정 엔진, FNV-1a 해시로 만드는 결정론적 결과, localStorage 기록 설계와 애드센스 운영 메모를 정리한 개발 노트입니다.">
+<meta name="author" content="찬양">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chanyang87.github.io/guides/web-audio-arcade-notes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="찬양의 미니 웹게임 아케이드">
+<meta property="og:title" content="서버 없이 40초 웹게임을 만드는 법 — 아케이드 개발 노트 | 찬양의 미니 웹게임 아케이드">
+<meta property="og:description" content="GitHub Pages 정적 아케이드의 구조, Web Audio API 실시간 합성, performance.now 판정 엔진, FNV-1a 해시로 만드는 결정론적 결과, localStorage 기록 설계와 애드센스 운영 메모를 정리한 개발 노트입니다.">
+<meta property="og:url" content="https://chanyang87.github.io/guides/web-audio-arcade-notes/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://chanyang87.github.io/past-life/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서버 없이 40초 웹게임을 만드는 법 — 아케이드 개발 노트 | 찬양의 미니 웹게임 아케이드">
+<meta name="twitter:description" content="GitHub Pages 정적 아케이드의 구조, Web Audio API 실시간 합성, performance.now 판정 엔진, FNV-1a 해시로 만드는 결정론적 결과, localStorage 기록 설계와 애드센스 운영 메모를 정리한 개발 노트입니다.">
+<meta name="twitter:image" content="https://chanyang87.github.io/past-life/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>">
+<link rel="stylesheet" href="/assets/site.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525254978873378" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"서버 없이 40초 웹게임을 만드는 법 — 아케이드 개발 노트 | 찬양의 미니 웹게임 아케이드","description":"GitHub Pages 정적 아케이드의 구조, Web Audio API 실시간 합성, performance.now 판정 엔진, FNV-1a 해시로 만드는 결정론적 결과, localStorage 기록 설계와 애드센스 운영 메모를 정리한 개발 노트입니다.","url":"https://chanyang87.github.io/guides/web-audio-arcade-notes/","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"찬양의 미니 웹게임 아케이드","url":"https://chanyang87.github.io/"},"headline":"서버 없이 40초 웹게임을 만드는 법","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"찬양","url":"https://chanyang87.github.io/about/"},"publisher":{"@type":"Organization","name":"찬양의 미니 웹게임 아케이드","url":"https://chanyang87.github.io/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://chanyang87.github.io/guides/web-audio-arcade-notes/"},"articleSection":"개발 노트"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://chanyang87.github.io/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://chanyang87.github.io/guides/"},{"@type":"ListItem","position":3,"name":"아케이드 개발 노트"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<header class="site">
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="brand" href="/">
+      <span class="logo" aria-hidden="true">🥁</span>
+      <span>찬양의 미니 아케이드</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">홈</a>
+      <a href="/#games">게임</a>
+      <a href="/guides/" aria-current="page">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+    </div>
+  </nav>
+</header>
+<main id="content" class="wrap">
+<nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a> <span aria-hidden="true">›</span> <a href="/guides/">가이드</a> <span aria-hidden="true">›</span> <span>아케이드 개발 노트</span></nav>
+<section class="page-head">
+  <span class="eyebrow">개발 노트</span>
+  <h1>서버 없이 40초 웹게임을 만드는 법</h1>
+  <p class="lead">
+    이 아케이드의 네 게임은 서버도, 데이터베이스도, 음원 파일도 쓰지 않습니다. 정적 파일만으로
+    리듬·타이밍·수집·액션 게임을 만든 구조와, 그 과정에서 정한 규칙을 정리한 개발 노트입니다.
+  </p>
+  <ul class="meta-line">
+    <li>2026년 12월 13일</li>
+    <li><span class="dot">·</span> 약 9분</li>
+    <li><span class="dot">·</span> 대상: 아케이드 전체</li>
+  </ul>
+</section>
+
+<section class="article">
+  <div class="article-grid">
+    <div class="prose">
+
+      <p class="lead-in">
+        작은 웹게임을 오래 굴리려면 유지비와 관리 포인트가 적어야 합니다. 그래서 이 아케이드는
+        <strong>HTML·CSS·JavaScript 파일을 GitHub Pages에 올리는 방식</strong>만 씁니다. 서버가 없으니
+        트래픽이 늘어도 서버비가 들지 않고, 관리할 계정·DB·백업도 없습니다. 대신 서버가 해 주던 일을
+        브라우저 안에서 해결해야 합니다.
+      </p>
+
+      <h2 id="why">왜 정적 사이트인가</h2>
+      <ul>
+        <li><strong>비용</strong> — GitHub Pages는 공개 저장소의 정적 파일을 무료로 제공합니다. 게임을 몇 번 열어도 호스팅 비용이 늘지 않습니다.</li>
+        <li><strong>보안</strong> — 로그인과 결제가 없고, 서버에서 실행되는 코드가 없습니다. 지킬 개인정보도 거의 없습니다.</li>
+        <li><strong>배포</strong> — 파일을 커밋해 <code>main</code> 브랜치에 올리면 몇 분 뒤 그대로 사이트가 됩니다. 빌드 도구나 서버 재시작이 필요 없습니다.</li>
+        <li><strong>수명</strong> — 서버가 꺼지거나 요금제가 바뀌어도 정적 파일은 남습니다. 저장소만 있으면 언제든 다시 열 수 있습니다.</li>
+      </ul>
+      <p>
+        반대로 서버가 없어서 포기한 것도 있습니다. 순위표, 계정, 실시간 대전, 서버 저장은 없습니다.
+        기록은 브라우저에만 남고, 기기를 바꾸면 이어지지 않습니다. 이 제약을 감수하고 '혼자서 한 판'
+        하는 재미에 집중했습니다.
+      </p>
+
+      <h2 id="structure">사이트 구조</h2>
+      <p>루트 저장소는 아케이드 홈과 세 게임, 그리고 이 가이드를 담고 있습니다.</p>
+      <pre><code>chanyang87.github.io/
+├─ index.html               아케이드 홈
+├─ ads.txt                  AdSense 게시자 정보
+├─ robots.txt               크롤러 규칙
+├─ sitemap.xml              색인용 URL 목록
+├─ assets/site.css          소개·가이드 공통 스타일
+├─ about/  privacy/  contact/
+├─ guides/                  가이드 허브 + 글 5편
+├─ stop-on-time/index.html  딱! 그 시간
+├─ past-life/
+│   ├─ index.html           전생 박물관
+│   ├─ data.js              160점 전시품 데이터
+│   └─ images/001–160.webp  픽셀아트 160장
+└─ one-minute-boss-parry/index.html</code></pre>
+      <p>
+        첫 번째 게임 《쿵짝 리듬 북치기》는 별도 저장소
+        <a href="https://github.com/chanyang87/rhythm-drum" target="_blank" rel="noopener">chanyang87/rhythm-drum</a>에
+        있고, 같은 도메인의 <code>/rhythm-drum/</code>에서 열립니다. 게임 하나가 파일 하나로 끝나는
+        구조라, 새 게임을 추가할 때도 폴더 하나와 링크 몇 개만 늘리면 됩니다.
+      </p>
+      <p>
+        《전생 박물관》만 예외적으로 데이터를 <code>data.js</code>로 분리했습니다. 160점의 이름·연도·이야기·현생
+        부작용을 HTML 안에 넣으면 파일이 너무 커져서, 데이터와 화면 코드를 나눴습니다. 이미지 160장은
+        WebP로 약 13MB이며, 필요한 이미지는 화면에 나타날 때 지연 로딩합니다.
+      </p>
+
+      <h2 id="sound">소리를 파일 없이 만드는 법</h2>
+      <p>
+        게임에는 외부 음원 파일이 하나도 없습니다. 곡과 효과음은 <strong>Web Audio API</strong>로
+        브라우저에서 실시간 합성합니다. 기본은 진동수와 파형을 지정해 소리를 만드는 함수 하나입니다.
+      </p>
+      <pre><code>// 파형(type), 시작·끝 진동수(f0→f1), 시작 시각, 길이, 음량
+tone("sine", 155, 46, t, 0.19, 0.85, bus, 0.004);</code></pre>
+      <p>
+        《쿵짝 리듬 북치기》는 이 함수 위에 드럼·베이스·패드·멜로디를 쌓아 곡을 만듭니다. 화음은
+        C·G·Am·F 네 가지를 마디마다 돌리고, 네 개의 짧은 멜로디 패턴을 곡의 난이도에 맞춰 섞습니다.
+        난이도가 올라가면 킥과 하이햇이 촘촘해지고, 16분음표 멜로디가 추가됩니다.
+      </p>
+      <p>
+        이 방식의 장점은 세 가지입니다. 첫째, 저작권 음원을 쓰지 않아 언제 어디서나 같은 소리를 낼 수
+        있습니다. 둘째, 음원 파일이 없으니 첫 로딩이 가볍고 데이터를 아낍니다. 셋째, BPM과 패턴을
+        숫자로 바꾸면 새 곡을 쉽게 만들 수 있습니다. 단점은 합성음 특유의 단순한 질감입니다.
+        보컬이나 실제 악기 소리는 나지 않습니다.
+      </p>
+
+      <h2 id="judge">판정 엔진 — performance.now와 판정 창</h2>
+      <p>
+        리듬·타이밍 게임의 핵심은 "얼마나 정확했는가"를 재는 일입니다. 네 게임 모두 브라우저의
+        고해상도 타이머 <code>performance.now()</code>로 경과 시간을 밀리초 단위까지 재고, 입력이
+        들어온 순간과 노트·타격 시각의 차이를 계산합니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">게임</th><th scope="col">최고 판정</th><th scope="col">좋음 판정</th><th scope="col">실패</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>쿵짝 리듬 북치기</td><td>PERFECT ±62ms</td><td>GOOD ±125ms</td><td>MISS</td></tr>
+            <tr><td>딱! 그 시간</td><td>완벽 5ms</td><td>신의 감각 50ms</td><td>1초 초과</td></tr>
+            <tr><td>One-Minute Boss Parry</td><td>PERFECT ±50ms</td><td>GOOD ±110ms</td><td>늦은 탭 = 하트 −1</td></tr>
+            <tr><td>전생 박물관</td><td colspan="3">판정 없음 (해시로 결과 결정)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        《One-Minute Boss Parry》에는 '히트 스톱'도 넣었습니다. PERFECT로 받아치면 40ms 동안 화면과
+        시간이 멈춰 타격감을 만듭니다. 판정 자체는 멈추기 전에 이미 끝나므로, 연출이 판정을 바꾸지는
+        않습니다.
+      </p>
+
+      <h2 id="hash">같은 날, 같은 결과 — FNV-1a 해시</h2>
+      <p>
+        《전생 박물관》의 본캐 전생과 《딱! 그 시간》의 오늘의 목표는 '누가 언제 해도 같은 결과'여야
+        합니다. 이를 위해 두 게임 모두 문자열을 숫자로 바꾸는 <strong>FNV-1a 32비트 해시</strong>를
+        씁니다.
+      </p>
+      <pre><code>function hashStr(s){
+  var h = 2166136261;
+  for (var i = 0; i &lt; s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h &gt;&gt;&gt; 0;
+}</code></pre>
+      <ul>
+        <li><strong>전생 박물관</strong> — <code>"1990-01-01|KR"</code> 같은 문자열을 해시해 160으로 나눈 나머지로 전시품을 정합니다.</li>
+        <li><strong>딱! 그 시간</strong> — <code>"dt.pool.v1|2026-12-13"</code>을 해시해 16개 목표 중 하나를 고르고, 날짜의 홀짝으로 이웃한 날이 같은 목표를 받지 않게 합니다.</li>
+        <li><strong>전생 궁합</strong> — 두 전시품 번호를 정렬해 만든 문자열을 해시하므로, A와 B의 순서를 바꿔도 같은 점수가 나옵니다.</li>
+      </ul>
+      <p>
+        해시는 암호가 아니라 '같은 입력을 같은 숫자로 바꾸는 함수'입니다. 결과를 서버에 저장하지 않고도
+        모두에게 같은 결과를 보여 줄 수 있어서, 로그인 없는 게임에 잘 맞습니다.
+      </p>
+
+      <h2 id="storage">기록은 브라우저에만</h2>
+      <p>
+        모든 기록은 <code>localStorage</code>에 저장하고, 키 앞에 게임별 접두사를 붙여 서로 섞이지 않게
+        했습니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">게임</th><th scope="col">접두사</th><th scope="col">예</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>쿵짝 리듬 북치기</td><td><code>rhythm_best_</code></td><td><code>rhythm_best_1</code> (1번 곡 최고 점수)</td></tr>
+            <tr><td>딱! 그 시간</td><td><code>dt.</code></td><td><code>dt.daily.2026-12-13.bestErr</code></td></tr>
+            <tr><td>전생 박물관</td><td><code>plv1.</code></td><td><code>plv1.item.88 = 1</code> (88번 전시품 발견)</td></tr>
+            <tr><td>One-Minute Boss Parry</td><td><code>ombp_</code></td><td><code>ombp_best_v1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        저장이 실패해도 게임이 멈추지 않도록 모든 접근을 <code>try/catch</code>로 감쌌습니다. 시크릿 모드나
+        저장 공간이 막힌 브라우저에서도 플레이는 그대로 됩니다. 대신 그런 환경에서는 기록이 남지 않습니다.
+      </p>
+
+      <h2 id="ads">광고를 넣는 위치</h2>
+      <p>
+        애드센스는 <code>ads.txt</code>에 게시자 정보를 두고, 사이트 전체에 스크립트를 넣는 방식으로
+        운영합니다. 원칙은 하나입니다. <strong>플레이를 방해하는 위치에는 광고를 넣지 않는다.</strong>
+      </p>
+      <ul>
+        <li>《One-Minute Boss Parry》는 결과 화면 아래에만 광고 자리를 둡니다. 플레이 중에는 광고를 요청하지 않습니다.</li>
+        <li>광고가 채워지지 않으면 빈 상자가 남지 않도록, 광고 높이가 0인 상태로 접어 둡니다.</li>
+        <li>가이드와 소개 페이지에는 현재 광고 단위를 넣지 않았습니다. 넣게 되면 글을 읽는 흐름을 끊지 않도록 글 맨 아래에만 둡니다.</li>
+      </ul>
+      <p>
+        광고는 사이트 운영비를 대는 수단이지 게임의 일부가 아닙니다. 광고를 차단해도 게임 기능이
+        잠기지 않습니다.
+      </p>
+
+      <h2 id="a11y">모바일과 접근성</h2>
+      <ul>
+        <li><strong>세로 화면 우선</strong> — 휴대폰 세로 화면에 맞춰 버튼을 크게 두고, PC에서는 키보드로 같은 조작을 할 수 있게 했습니다.</li>
+        <li><strong>고해상도 화면</strong> — 보스 패리의 캔버스는 기기 픽셀 비율을 최대 2배까지 반영해 흐릿함을 줄였습니다.</li>
+        <li><strong>움직임 줄이기</strong> — 홈과 일부 게임은 운영체제의 '동작 줄이기(prefers-reduced-motion)' 설정을 존중해 장식 애니메이션을 멈춥니다.</li>
+        <li><strong>키보드</strong> — 리듬 게임은 <span class="kbd">D</span>·<span class="kbd">F</span>·<span class="kbd">J</span>·<span class="kbd">K</span>와 방향키, 타이밍 게임과 보스 패리는 <span class="kbd">Space</span>·<span class="kbd">Enter</span>로 조작합니다.</li>
+        <li><strong>화면 전환</strong> — 보스 패리는 탭을 벗어나면 자동으로 일시정지합니다.</li>
+      </ul>
+
+      <h2 id="log">업데이트 기록</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">날짜</th><th scope="col">내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2026. 12. 04</td><td>루트 아케이드 공개, 《쿵짝 리듬 북치기》·《딱! 그 시간》 배포</td></tr>
+            <tr><td>2026. 12. 05</td><td>《전생 박물관》 160점 공개, 소장 카드·궁합 기능 추가</td></tr>
+            <tr><td>2026. 12. 07</td><td>Ko-fi 후원 버튼 연결</td></tr>
+            <tr><td>2026. 12. 11</td><td>《One-Minute Boss Parry》 공개, 결과 화면 광고 자리 정리</td></tr>
+            <tr><td>2026. 12. 13</td><td>소개·개인정보·문의 독립 페이지, 가이드 5편, 사이트맵·robots 정비</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="next">다음에 해 보고 싶은 것</h2>
+      <ul>
+        <li>게임별 접근성 점검 — 화면 낭독기에서 버튼 이름이 제대로 읽히는지, 키보드만으로 모든 화면을 오갈 수 있는지</li>
+        <li>느린 기기에서의 판정 안정성 — 프레임이 떨어질 때 판정이 흔들리지 않는지 확인</li>
+        <li>가이드와 게임 화면의 연결 — 게임 안에서 해당 공략으로 바로 갈 수 있는 링크</li>
+        <li>새 게임 — 지금은 아이디어를 모으는 단계입니다.</li>
+      </ul>
+      <p>
+        만들면서 알게 된 것은 이렇게 짧게 정리해 둘 예정입니다. 특정 구현이 궁금하거나, 이 구조를
+        참고해 직접 만들어 보고 싶다면 <a href="/contact/">문의 페이지</a>로 알려 주세요. 코드는
+        <a href="https://github.com/chanyang87/chanyang87.github.io" target="_blank" rel="noopener">GitHub</a>에 공개되어 있습니다.
+      </p>
+
+      <div class="cta-box">
+        <h2>만든 결과물 구경하기</h2>
+        <p>구조를 읽었으니 실제 게임에서 어떻게 느껴지는지 확인해 보세요.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/#games">게임 둘러보기 →</a>
+          <a class="btn btn-ghost" href="/guides/">가이드 전체</a>
+        </div>
+      </div>
+
+    </div>
+
+    <aside>
+      <nav class="toc" aria-label="목차">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#why">왜 정적 사이트인가</a></li>
+          <li><a href="#structure">사이트 구조</a></li>
+          <li><a href="#sound">소리 합성</a></li>
+          <li><a href="#judge">판정 엔진</a></li>
+          <li><a href="#hash">FNV-1a 해시</a></li>
+          <li><a href="#storage">기록 저장</a></li>
+          <li><a href="#ads">광고 위치</a></li>
+          <li><a href="#a11y">모바일·접근성</a></li>
+          <li><a href="#log">업데이트 기록</a></li>
+          <li><a href="#next">다음 계획</a></li>
+        </ol>
+        <div class="back"><a href="/guides/">← 가이드 전체</a></div>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="pager">
+    <a href="/guides/rhythm-drum/">
+      <span class="lab">이전 글</span>
+      <b>← 쿵짝 리듬 북치기 공략</b>
+    </a>
+    <a class="next" href="/guides/">
+      <span class="lab">가이드</span>
+      <b>전체 목록 →</b>
+    </a>
+  </div>
+
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brandline"><span class="logo" aria-hidden="true">🥁</span> 찬양의 미니 웹게임 아케이드</div>
+        <p>설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 아케이드입니다. 모든 게임과 가이드는 개인이 만들고 운영합니다.</p>
+        <p class="ad-note">이 사이트는 Google AdSense 광고로 운영됩니다. 광고와 쿠키에 대한 내용은 <a href="/privacy/">개인정보처리방침</a>에서 확인할 수 있습니다. 광고 게재 정보는 <a href="/ads.txt">ads.txt</a>에 있습니다.</p>
+      </div>
+      <div>
+        <h2>가이드</h2>
+        <ul>
+            <li><a href="/guides/">가이드 전체</a></li>
+            <li><a href="/guides/past-life-museum/">전생 박물관 도감 가이드</a></li>
+            <li><a href="/guides/stop-on-time/">딱! 그 시간 공략</a></li>
+            <li><a href="/guides/one-minute-boss-parry/">보스 패리 패턴 가이드</a></li>
+            <li><a href="/guides/rhythm-drum/">쿵짝 리듬 북치기 공략</a></li>
+            <li><a href="/guides/web-audio-arcade-notes/">아케이드 개발 노트</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>게임</h2>
+        <ul>
+            <li><a href="https://chanyang87.github.io/rhythm-drum/" target="_blank" rel="noopener">🥁 쿵짝 리듬 북치기</a></li>
+            <li><a href="https://chanyang87.github.io/stop-on-time/">⏱️ 딱! 그 시간</a></li>
+            <li><a href="https://chanyang87.github.io/past-life/">🏛️ 전생 박물관</a></li>
+            <li><a href="https://chanyang87.github.io/one-minute-boss-parry/">⚔️ One-Minute Boss Parry</a></li>
+        </ul>
+        <h2 style="margin-top:18px">사이트</h2>
+        <ul>
+          <li><a href="/about/">아케이드 소개</a></li>
+          <li><a href="/contact/">문의 · 오류 제보</a></li>
+          <li><a href="/sitemap.xml">사이트맵</a></li>
+          <li><a href="https://github.com/chanyang87/chanyang87.github.io" target="_blank" rel="noopener">GitHub 저장소</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 찬양의 미니 웹게임 아케이드 · 개인이 만드는 무료 게임 페이지입니다.</span>
+      <span>곡과 효과음은 브라우저에서 실시간으로 만들어지며, 저작권이 있는 음원을 사용하지 않습니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
