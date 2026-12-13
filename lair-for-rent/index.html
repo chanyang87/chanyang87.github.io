@@ -8178,7 +8178,7 @@ function showGameOver(){
 function resetRun(){
   S.round = 1; S.gold = START_GOLD; S.rep = 0; S.skillCharges = 1; S.speed = 1;
   S.heroes = []; S.heroesTotal = 0; S.heroesKilled = 0; S.steps = 0; S.placedMonsters = 0;
-  S.totalKills = 0; S.totalGold = 0; S.roundKills = 0; S.roundGold = 0;
+  S.totalKills = 0; S.totalGold = 0; S.roundKills = 0; S.roundGold = 0; S.stDmg = 0;
   if (S.mode === 'endless'){ S.mode = 'main'; S.maxRounds = V9_MAIN_ROUNDS; }
   resetRelics();
   S.goblinDone = false; S.bossLv = 0; S.log = [];

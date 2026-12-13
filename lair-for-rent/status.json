@@ -8,7 +8,7 @@
   "last_updated": "2026-12-14T08:10:00+09:00",
   "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v1.0 (2026-12-14, index.html 499,098바이트 / 66파일 / 약 15MB, BGM 4곡 포함)",
+  "build": "v1.0 (2026-12-14, index.html 499,111바이트 / 66파일 / 약 15MB, BGM 4곡 포함)",
   "qa_request": "lair-for-rent/QA_FIXES_v10.md — 이번에 바뀐 3덩어리 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
   "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/함정 매핑/웨이브·보스전/저장 복원/밸런스 수치), Muse = 라이브 빌드 교차 QA",
   "tasks": [
