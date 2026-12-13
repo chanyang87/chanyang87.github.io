@@ -179,6 +179,43 @@
         과감히 힘을 빼고 판정선만 보세요. S는 181개 중 90% 이상을 PERFECT로 쳐야 나옵니다.
       </p>
 
+      <h2 id="practice">판정 감각을 맞추는 연습 순서</h2>
+      <p>
+        판정 창이 ±62ms·±125ms라는 것은, 사람이 느끼기에 거의 동시에 눌러도 0.06초 안쪽이면
+        PERFECT, 0.125초 안쪽이면 GOOD이라는 뜻입니다. 문제는 내가 지금 어느 쪽으로 치우치는지
+        알기 어렵다는 점입니다. 다음 순서로 확인해 보세요.
+      </p>
+      <ol>
+        <li><strong>Lv.1에서 GOOD이 나오는지 봅니다.</strong> MISS 없이 GOOD만 섞인다면 박자는 맞지만 미세하게 빠르거나 느린 상태입니다. 화면의 노트가 판정선에 닿는 순간보다 살짝 앞서 누르고 있다면 손을 조금 늦추세요.</li>
+        <li><strong>같은 구간을 반복합니다.</strong> 어려운 구간만 계속 틀린다면 손가락 배치 문제입니다. 왼손과 오른손의 담당을 바꿔 보면 금방 드러납니다.</li>
+        <li><strong>콤보 50을 유지합니다.</strong> 콤보 보너스는 50에서 멈추므로, 50을 넘긴 뒤에는 보너스보다 정확도가 점수에 더 크게 작용합니다. 콤보를 이어 가되 GOOD을 줄이는 쪽을 목표로 하세요.</li>
+        <li><strong>Lv.3은 마지막에.</strong> Lv.1·Lv.2에서 S를 받은 뒤에 도전하면, 16분음표가 나와도 박자를 놓치지 않습니다.</li>
+      </ol>
+
+      <h3>점수 계산 예시</h3>
+      <p>
+        노트 100개를 콤보를 끊지 않고 쳤다고 가정해 보겠습니다. 콤보 보너스는 50에서 최대가 되므로
+        노트마다 <strong>+100</strong>이 붙습니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">구성</th><th scope="col">계산</th><th scope="col" class="num">점수</th><th scope="col">정확도·등급</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PERFECT 100</td><td>100 × (300 + 100)</td><td class="num">40,000</td><td>100% · S</td></tr>
+            <tr><td>PERFECT 90 + GOOD 10</td><td>90 × 400 + 10 × 250</td><td class="num">38,500</td><td>95% · S</td></tr>
+            <tr><td>PERFECT 80 + GOOD 20</td><td>80 × 400 + 20 × 250</td><td class="num">37,000</td><td>90% · A</td></tr>
+            <tr><td>PERFECT 90 + MISS 10</td><td>90 × 300 + 콤보 보너스(끊긴 구간만큼 감소)</td><td class="num">콤보에 따라 변동</td><td>90% · A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        같은 90%라도 <strong>GOOD 10개</strong>와 <strong>MISS 10개</strong>는 점수와 등급이 다릅니다.
+        GOOD은 기본 점수의 절반을 받고 콤보도 이어지지만, MISS는 점수를 받지 못하고 콤보를 0으로
+        되돌립니다. 그래서 어려운 구간에서는 과감히 힘을 빼서라도 MISS를 피하는 편이 낫습니다.
+      </p>
+
       <h2 id="record">기록과 공유</h2>
       <p>
         곡별 최고 점수는 브라우저에 저장되어, 같은 기기로 다시 들어오면 곡 선택 화면에 표시됩니다.
@@ -224,6 +261,7 @@
           <li><a href="#grade">등급 기준</a></li>
           <li><a href="#controls">키보드·모바일</a></li>
           <li><a href="#per-song">곡별 요령</a></li>
+          <li><a href="#practice">연습 순서</a></li>
           <li><a href="#record">기록과 공유</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
         </ol>
