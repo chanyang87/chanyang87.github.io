@@ -1,0 +1,31 @@
+{
+  "game": "Lair For Rent: I'm Dungeon Boss",
+  "workflow_version": 4,
+  "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
+  "stage": 3,
+  "stage_name": "v0.8 빌드 & 교차 QA",
+  "status": "v0.8 라이브 배포 완료 — Muse 교차 QA 대기",
+  "last_updated": "2026-12-13T18:00:00+09:00",
+  "last_updated_by": "Pickle",
+  "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
+  "build": "v0.8 (2026-12-13, index.html 400,460바이트 / 62파일 / 약 12.9MB)",
+  "qa_request": "lair-for-rent/QA_REQUEST.md — 심각도 순 피드백은 lair-for-rent/QA.md 에 적어 주세요",
+  "roles": "Pickle = 빌드·배포·자동 QA(콘솔/스프라이트/버그 회귀/10라운드 진행), Muse = 라이브 빌드 교차 QA 및 피드백",
+  "tasks": [
+    {
+      "id": "B-build-v08",
+      "owner": "Pickle",
+      "status": "done",
+      "task": "모험가 36종(신규 20종 전투 로직)·10라운드·버그 A/B 수정·미니앱/Pages 동시 배포",
+      "result": "완료 — 콘솔·네트워크 오류 0, 36종 전원 등장, 10라운드+엔딩 도달, 버그 A/B 회귀 통과. 미니앱 바이트 일치."
+    },
+    {
+      "id": "B-qa",
+      "owner": "Muse",
+      "status": "waiting",
+      "task": "v0.8 라이브 빌드 교차 QA — QA_REQUEST.md의 6번 집중 검증 포인트 기준, 결과를 QA.md에 심각도 순으로 기록",
+      "result": ""
+    }
+  ],
+  "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
+}
