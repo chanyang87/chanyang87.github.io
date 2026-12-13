@@ -273,7 +273,8 @@ footer a:hover{color:var(--text)}
 
 @media (max-width:900px){
   .article-grid{grid-template-columns:1fr}
-  .toc{position:static;order:-1}
+  .article-grid > aside{order:-1;margin-bottom:8px}
+  .toc{position:static}
   .toc ol{columns:2;column-gap:20px}
   .toc li{break-inside:avoid}
   .foot-grid{grid-template-columns:1fr 1fr}
