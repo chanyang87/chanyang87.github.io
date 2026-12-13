@@ -8,7 +8,7 @@
   "last_updated": "2026-12-13T18:00:00+09:00",
   "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v0.8 (2026-12-13, index.html 400,460바이트 / 62파일 / 약 12.9MB)",
+  "build": "v0.8 (2026-12-13, index.html 400,976바이트 / 62파일 / 약 12.9MB)",
   "qa_request": "lair-for-rent/QA_REQUEST.md — 심각도 순 피드백은 lair-for-rent/QA.md 에 적어 주세요",
   "roles": "Pickle = 빌드·배포·자동 QA(콘솔/스프라이트/버그 회귀/10라운드 진행), Muse = 라이브 빌드 교차 QA 및 피드백",
   "tasks": [
