@@ -297,7 +297,9 @@ footer a:hover{color:var(--text)}
   .guide-card .num{width:44px;height:44px;font-size:20px;border-radius:12px}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
-  .toc ol{columns:1}
+  .toc{padding:14px 16px}
+  .toc ol{columns:auto;display:flex;flex-wrap:wrap;gap:6px;padding-left:0;list-style:none;font-size:12.5px}
+  .toc li{margin:0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.4}
   .cta-box{padding:20px}
 }
 @media print{
