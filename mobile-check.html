@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>mobile layout check</title>
+<style>html,body{margin:0;background:#222;display:flex;justify-content:center}iframe{width:390px;height:1000px;border:0;background:#0b0a14}</style>
+</head>
+<body>
+<iframe id="f" title="mobile preview"></iframe>
+<script>
+  var p = decodeURIComponent(location.hash.slice(1)) || '/';
+  document.getElementById('f').src = p;
+</script>
+</body>
+</html>
