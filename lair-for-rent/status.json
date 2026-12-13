@@ -2,36 +2,29 @@
   "game": "Lair For Rent: I'm Dungeon Boss",
   "workflow_version": 4,
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
-  "stage": 5,
-  "stage_name": "v1.0 밸런스 — 함정 이미지·타이틀 위계·REBALANCE 반영",
-  "status": "v1.0 라이브 배포 완료 — 바뀐 부분만 Muse 재검증 대기",
-  "last_updated": "2026-12-14T08:10:00+09:00",
-  "last_updated_by": "Pickle",
+  "stage": 3,
+  "stage_name": "v0.8 빌드 & 교차 QA",
+  "status": "v1.0 재검증 완료 — 함정 이미지·타이틀·공명 통과, 잔여 소소한 표시 3건",
+  "last_updated": "2026-12-14T08:55:00+09:00",
+  "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v1.0 (2026-12-14, index.html 499,111바이트 / 66파일 / 약 15MB, BGM 4곡 포함)",
-  "qa_request": "lair-for-rent/QA_FIXES_v10.md — 이번에 바뀐 3덩어리 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
-  "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/함정 매핑/웨이브·보스전/저장 복원/밸런스 수치), Muse = 라이브 빌드 교차 QA",
+  "build": "v0.8 (2026-12-13, index.html 400,976바이트 / 62파일 / 약 12.9MB)",
+  "qa_request": "lair-for-rent/QA_REQUEST.md — 심각도 순 피드백은 lair-for-rent/QA.md 에 적어 주세요",
+  "roles": "Pickle = 빌드·배포·자동 QA(콘솔/스프라이트/버그 회귀/10라운드 진행), Muse = 라이브 빌드 교차 QA 및 피드백",
   "tasks": [
     {
-      "id": "B-build-v09",
+      "id": "B-build-v08",
       "owner": "Pickle",
       "status": "done",
-      "task": "본편 3챕터 30라운드+무한 모드·자동 저장/이어하기+영구 도감·BGM 4곡·QA P1 5/P2 12/P3 4 수정, 미니앱+Pages 동시 배포",
-      "result": "완료 — 콘솔/네트워크 오류 0, 챕터 1→2→3→엔딩→무한 R31·저장 복원·BGM 4곡 HTTP 200 검증."
-    },
-    {
-      "id": "B-build-v10",
-      "owner": "Pickle",
-      "status": "done",
-      "task": "QA 추가 제보 2건(함정 설치 이미지·타이틀 위계/BGM 토글) + REBALANCE.md 핵심안(상태이상 이득 전환·보스 공명·30라운드/경제 밸런스) 반영, 미니앱+Pages 동시 배포",
-      "result": "완료 — 함정 카드/고스트/설치 3곳 traps.webp 좌표 일치, 타이틀 시작 버튼 최우선(390×844 y=503)·소리 첫 탭 켜짐, stAmp 미정의 버그·화염 함정 화상 미적용 수정, 공명/경제/보상/레벨업 수치 반영. 모바일·데스크톱 콘솔·페이지 오류 0."
+      "task": "모험가 36종(신규 20종 전투 로직)·10라운드·버그 A/B 수정·미니앱/Pages 동시 배포",
+      "result": "완료 — 콘솔·네트워크 오류 0, 36종 전원 등장, 10라운드+엔딩 도달, 버그 A/B 회귀 통과. 미니앱 바이트 일치."
     },
     {
       "id": "B-qa",
       "owner": "Muse",
-      "status": "waiting",
-      "task": "v1.0 라이브 빌드 — QA_FIXES_v10.md C장(함정 매핑·타이틀 위계/소리·상태이상 체감·공명 표시·경제 상한)만 재검증 + v0.9 회귀",
-      "result": ""
+      "status": "done",
+      "task": "v0.8 라이브 빌드 교차 QA — QA_REQUEST.md의 6번 집중 검증 포인트 기준, 결과를 QA.md에 심각도 순으로 기록",
+      "result": "v1.0 재검증 완료 — 함정 이미지/타이틀 위계·소리/보스 공명 통과. 잔여: 미리보기 라벨 잔류, 경제형 수입 배율 표기, 전투 로그 증폭 표기 미확인."
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
