@@ -46,8 +46,7 @@ img{user-select:none;-webkit-user-drag:none;image-rendering:pixelated}
 .logo .crown{font-size:34px;filter:drop-shadow(0 0 10px rgba(232,183,85,.6))}
 .logo h1{margin:6px 0 2px;font-family:'Galmuri11',monospace;font-size:30px;color:var(--gold2);
   text-shadow:0 2px 0 #6b4a14,0 0 18px rgba(232,183,85,.35);letter-spacing:.03em}
-.logo p{margin:0;color:var(--muted);font-size:12px;letter-spacing:.16em}
-.title-art{position:relative;width:100%;aspect-ratio:16/10;border:2px solid #4a3a63;border-radius:6px;
+.logo p{margin:0;color:var(--muted);font-size:12px;letter-spacing:.16em}.title-art{position:relative;width:100%;aspect-ratio:16/10;border:2px solid #4a3a63;border-radius:6px;
   overflow:hidden;background:url(assets/intro_mountain.webp) center/cover;box-shadow:0 10px 30px #000a}
 .title-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0c0912e8)}
 .title-art img{position:absolute;bottom:6%;height:52%;filter:drop-shadow(0 8px 8px #0008)}
@@ -1384,17 +1383,19 @@ a.kofi{text-decoration:none;display:flex}
 /* 모험가 정보 카드(전투 파티) */
 .pf .hfront{aspect-ratio:1/1}
 
-/* 구매형 함정 — 지도에서도 설치형 장판과 같은 아이콘 시트를 쓴다 */
-.tile .trapimg{background-image:url(assets/fx_atlas.webp);background-size:1000% 200%;
-  image-rendering:pixelated;filter:brightness(1.22) saturate(1.18) drop-shadow(0 0 4px #ffbe6a88)}
+/* 구매형 함정 — 카드 아이콘과 같은 전용 함정 시트(traps.webp 4×2)를 지도·미리보기에서도 그대로 쓴다
+   (v1.0 QA 수정: fx_atlas(10×2)로 바뀌어 있었는데 좌표는 trapPos(4×2)라 엉뚱한 칸이 나왔다) */
+.tile .trapimg{background-image:url(assets/traps.webp);background-size:400% 200%;
+  image-rendering:pixelated;filter:brightness(1.12) saturate(1.1) drop-shadow(0 0 4px #ffbe6a66)}
 .tile .trapimg.on{animation:trapflash .55s ease-out}
-@keyframes trapflash{0%{filter:brightness(2.6) saturate(1.6)}60%{filter:brightness(1.7)}100%{filter:brightness(1.22) saturate(1.18)}}
+@keyframes trapflash{0%{filter:brightness(2.2) saturate(1.5)}60%{filter:brightness(1.5)}100%{filter:brightness(1.12) saturate(1.1)}}
 .trapico.big .fxicon{width:56px;height:56px}
 
-/* 미리보기 고스트 · 함정 정보 패널도 같은 아이콘 시트로 통일 */
-.tile .ghost.ghosttrap{background-image:url(assets/fx_atlas.webp);background-size:1000% 200%;
-  image-rendering:pixelated;filter:brightness(1.2) saturate(1.15) opacity(.85)}
-.trapico.big{background:none!important;display:inline-flex;align-items:center;justify-content:center;min-width:72px}
+/* 미리보기 고스트 · 함정 정보 패널도 같은 시트·같은 좌표(trapPos)로 통일 */
+.tile .ghost.ghosttrap{background-image:url(assets/traps.webp);background-size:400% 200%;
+  image-rendering:pixelated;filter:brightness(1.16) saturate(1.1) opacity(.85)}
+.trapico.big{display:inline-flex;align-items:center;justify-content:center;min-width:72px;
+  width:72px;height:72px;border-radius:8px;background-color:#0f0b17}
 
 
 /* ===== v0.9 ===== */
@@ -1425,6 +1426,44 @@ a.kofi{text-decoration:none;display:flex}
 
 /* ---------- 타이틀: 30라운드 안내용 ---------- */
 #screen-title .title-actions{gap:7px}
+
+/* ---------- v1.0 타이틀 위계: 로고 → 소개 → 시작(최우선) → 모드 → 소리 ---------- */
+.title-tagline{margin:0;max-width:430px;text-align:center;color:#e7dcf5;font-size:12.5px;line-height:1.55;
+  text-shadow:0 1px 2px #000}
+#screen-title .title-actions .btn.gold{padding:16px 14px;font-size:17px;letter-spacing:.02em;
+  box-shadow:0 8px 22px #e8b75540,0 0 0 2px #ffe9b833 inset;animation:startPulse 2.8s ease-in-out infinite}
+@keyframes startPulse{0%,100%{box-shadow:0 8px 22px #e8b75530,0 0 0 2px #ffe9b82e inset}
+  50%{box-shadow:0 11px 28px #e8b75566,0 0 0 2px #ffe9b866 inset}}
+.title-snd{display:inline-flex;align-items:center;gap:6px;border:1px solid #4a3a63;background:#171126;
+  color:#cfc2e6;border-radius:999px;padding:7px 14px;font-family:'Galmuri11';font-size:11px;cursor:pointer}
+.title-snd.on{border-color:#3f7a55;background:#12241a;color:#c9ffdc}
+.title-snd.pending{border-color:#6b5230;background:#221a10;color:#ffe3a6}
+@media (max-width:560px){
+  .title-wrap{gap:11px}
+  .logo-img{max-width:min(286px,74vw);max-height:180px}
+  .title-art{aspect-ratio:16/7.6}
+  #screen-title .title-actions .btn.gold{padding:15px 12px;font-size:16px}
+}
+@media (max-height:720px){ .title-art{aspect-ratio:16/6} }
+.logo-img{max-height:196px}
+.title-ver{font-family:'Galmuri11';font-size:9.5px;color:#8f80ad;letter-spacing:.12em;text-align:center}
+.title-art{max-height:300px}
+.round-pick button{white-space:nowrap}
+@media (max-width:560px){
+  .logo-img{max-height:154px}
+  .round-pick button{font-size:10px;padding:5px 8px}
+}
+
+/* ---------- v1.0 라운드 결산 — 상태이상 기여·공명 ---------- */
+.v10line{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-family:'Galmuri11';
+  font-size:10px;color:#cbbfe3;line-height:1.5}
+.v10line b{color:#ffe3a6;font-family:'JetBrains Mono'}
+.v10line .weak{color:#ffd23a}
+.v10res{text-align:center;font-family:'Galmuri11';font-size:9.5px;color:#a99bc4;line-height:1.5;
+  border-top:1px dashed #3a2d52;padding-top:4px;margin-top:2px}
+.v10res b{color:#9ff0bb;font-family:'JetBrains Mono'}
+.resline{display:block;margin-top:3px;font-family:'Galmuri11';font-size:9px;color:#9ff0bb;line-height:1.45}
+.resline b{color:#ffe3a6;font-family:'JetBrains Mono'}
 
 /* ---------- 챕터 돌파 연출 ---------- */
 .chap-clear{display:flex;flex-direction:column;gap:9px;text-align:center;align-items:center}
@@ -1615,24 +1654,26 @@ a.kofi{text-decoration:none;display:flex}
     <div class="title-wrap">
       <div class="logo">
         <img class="logo-img" src="assets/logo_title.webp" alt="LAIR FOR RENT — I'm Dungeon Boss">
-        <p>리어 포 렌트 : 아엠 던전보스 · v0.9</p>
       </div>
+      <p class="title-tagline">용사가 몰려오는 던전을 직접 짓고, 마지막까지 지켜 내는 디펜스 RPG</p>
       <div class="title-art">
         <img class="b1" src="assets/boss_golem_back.webp" alt="">
         <img class="b2" src="assets/boss_slime_back.webp" alt="">
         <img class="b3" src="assets/boss_dragon_back.webp" alt="">
         <div class="artlabel">내 던전에 왜 왔니?</div>
       </div>
+      <div class="title-actions">
+        <button class="btn gold" id="btnGacha">▶ 던전 시작 — 무료 보스 가챠</button>
+        <button class="btn" id="btnResume" style="display:none">💾 이어하기</button>
+      </div>
       <div class="round-pick" id="roundPick">
         <button data-r="30" data-mode="main" class="on">본편 · 3챕터 (30라운드)</button>
         <button data-r="5" data-mode="tutorial">튜토리얼 · 짧게 (5라운드)</button>
       </div>
-      <div class="title-actions">
-        <button class="btn" id="btnResume" style="display:none">💾 이어하기</button>
-        <button class="btn gold" id="btnGacha">🎰 무료 보스 가챠 뽑기</button>
-      </div>
+      <button class="title-snd" id="btnTitleSound" title="배경음 켜기/끄기">🔊 소리 켜짐</button>
       <div class="title-note" id="titleNote"><b style="color:#ffe3a6">본편 · 3챕터 30라운드</b><br>던전을 넓히고, 사거리를 계산해 몬스터를 배치하라.<br>마지막에 남는 건 나의 보스방이다.</div>
       <div class="title-rec" id="titleRec"></div>
+      <div class="title-ver">리어 포 렌트 : 아엠 던전보스 · v1.0</div>
     </div>
   </section>
 
@@ -2116,18 +2157,18 @@ const MONSTERS = {
   goblintrapper: {"race": "인형", "role": "트랩퍼", "cat": "support", "tier": 2, "el": "wind", "cost": 70, "hp": 30, "atk": 8, "range": 1, "spd": 1.2, "ability": "덫 설치 — 길을 순찰하며 임시 덫을 깐다", "note": "푸른 고블린 척후꾼 — 길을 다니며 덫을 깐다", "roleDesc": "웨이브 중 길을 순찰하며 덫 덫을 깔고, 용사가 다가오면 보스방 쪽으로 물러난다.", "name": "고블린 덫꾼", "en": "Goblin Trapper", "mobile": true, "row": 5},
   spiderdun: {"race": "곤충", "role": "트랩퍼", "cat": "support", "tier": 3, "el": "poison", "cost": 85, "hp": 36, "atk": 10, "range": 1, "spd": 1.35, "ability": "독덫 — 덫 피해가 30% 강하다", "note": "거미줄 독덫을 깔고 다닌다", "roleDesc": "웨이브 중 길을 순찰하며 독덫 덫을 깔고, 용사가 다가오면 보스방 쪽으로 물러난다.", "name": "변종거미 독덫꾼", "en": "Spider Venom Trapper", "mobile": true, "trapMul": 1.3, "row": 6},
   wolf: {"race": "야수", "role": "암살자", "cat": "tank", "tier": 2, "el": "wind", "cost": 95, "hp": 46, "atk": 17, "range": 1, "spd": 1.8, "ability": "후방 습격 — 가장 약한 용사를 문다", "note": "가장 약한 용사를 노리는 암살자", "roleDesc": "웨이브 중 길을 돌아 후방으로 들어가 물몸 용사부터 송곳니로 노린다.", "name": "사냥 늑대", "en": "Stalking Wolf", "mobile": true, "ai": "assassin", "row": 7},
-  moss: {"race": "식물", "role": "힐러", "cat": "support", "tier": 2, "el": "earth", "cost": 90, "hp": 52, "atk": 4, "range": 2, "spd": 0.7, "ability": "치유 물방울 — 2칸 안 아군 몬스터를 회복", "note": "주변 아군을 회복시키는 이끼 덩어리", "roleDesc": "2칸 안의 다친 아군 몬스터를 계속 회복시키는 치유 물방울 담당. 뒤쪽에 두면 오래 산다.", "name": "치유 이끼", "en": "Mossling Healer", "heal": 11, "row": 8},
+  moss: {"race": "식물", "role": "힐러", "cat": "support", "tier": 2, "el": "earth", "cost": 70, "hp": 52, "atk": 4, "range": 2, "spd": 0.7, "ability": "치유 물방울 — 2칸 안 아군 몬스터를 11 회복", "note": "2칸 안 아군 몬스터 11 회복", "roleDesc": "2칸 안의 다친 아군 몬스터를 계속 회복시키는 치유 물방울 담당. 뒤쪽에 두면 오래 산다.", "name": "치유 이끼", "en": "Mossling Healer", "heal": 11, "row": 8},
   drummer: {"race": "인형", "role": "서포터", "cat": "support", "tier": 1, "el": "earth", "cost": 85, "hp": 40, "atk": 6, "range": 1, "spd": 0.9, "ability": "전투 북 — 인접 몬스터 공격 +25%", "note": "인접 아군 공격 +25% 버프", "roleDesc": "전투 북으로 인접 아군의 공격을 끌어올리는 서포터. 몰아서 배치할수록 강하다.", "name": "고블린 북장수", "en": "Goblin War Drummer", "aura": 1.25, "row": 9},
-  wyvern: {"race": "용족", "role": "정찰자", "cat": "ranged", "tier": 2, "el": "wind", "cost": 105, "hp": 44, "atk": 14, "range": 4, "spd": 1.4, "ability": "공중 정찰 — 4칸 밖까지 저격", "note": "4칸 사거리 공중 저격수", "roleDesc": "배치한 칸에서 4칸 밖 용사를 독침으로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "와이번 추적자", "en": "Wyvern Tracker", "mobile": true, "row": 10},
+  wyvern: {"race": "용족", "role": "정찰자", "cat": "ranged", "tier": 2, "el": "wind", "cost": 90, "hp": 44, "atk": 14, "range": 4, "spd": 1.4, "ability": "공중 정찰 — 4칸 밖까지 저격", "note": "4칸 사거리 공중 저격수", "roleDesc": "배치한 칸에서 4칸 밖 용사를 독침으로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "와이번 추적자", "en": "Wyvern Tracker", "mobile": true, "row": 10},
   golem: {"race": "정령", "role": "탱커", "cat": "tank", "tier": 3, "el": "earth", "cost": 120, "hp": 140, "atk": 16, "range": 1, "spd": 0.6, "ability": "바위 몸통 — 체력 140의 대형 탱커", "note": "체력 140 돌덩어리", "roleDesc": "길목에 자리를 잡고 버티는 탱커. 바위 주먹으로 사거리 안의 용사를 때린다.", "name": "암석 골렘", "en": "Stone Golem", "row": 11},
   spiderqueenm: {"race": "곤충", "role": "소환사", "cat": "support", "tier": 3, "el": "poison", "cost": 110, "hp": 80, "atk": 12, "range": 2, "spd": 0.9, "ability": "산란 — 주변에 새끼거미를 소환", "note": "독거미를 소환하는 여왕", "roleDesc": "후방에서 산란으로 새 몬스터를 계속 부른다. 먼저 치우지 않으면 길이 가득 찬다.", "name": "거미 여왕", "en": "Spider Queen", "summon": "spider", "row": 12},
   drake: {"race": "용족", "role": "원거리 딜러", "cat": "ranged", "tier": 3, "el": "fire", "cost": 130, "hp": 90, "atk": 22, "range": 3, "spd": 0.8, "ability": "3칸 브레스 — 가장 센 원거리 화력", "note": "3칸 최고 화력 원거리", "roleDesc": "배치한 칸에서 3칸 밖 용사를 브레스로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "브레스 드레이크", "en": "Breath Drake", "row": 13},
-  grasp: {"race": "이계", "role": "컨트롤러", "cat": "ranged", "tier": 3, "el": "dark", "cost": 115, "hp": 60, "atk": 8, "range": 2, "spd": 1.0, "ability": "붙잡기 — 맞은 용사를 1턴 묶는다", "note": "용사를 붙잡아 묶는다", "roleDesc": "손아귀로 용사를 붙잡아 발을 묶는다.", "name": "망각의 손아귀", "en": "Grasp of Oblivion", "root": 1, "row": 14},
+  grasp: {"race": "이계", "role": "컨트롤러", "cat": "ranged", "tier": 3, "el": "dark", "cost": 95, "hp": 60, "atk": 8, "range": 2, "spd": 1.0, "ability": "붙잡기 — 맞은 용사를 1턴 묶는다", "note": "용사를 붙잡아 묶는다", "roleDesc": "손아귀로 용사를 붙잡아 발을 묶는다.", "name": "망각의 손아귀", "en": "Grasp of Oblivion", "root": 1, "row": 14},
   miner: {"race": "인형", "role": "경제형", "cat": "support", "tier": 1, "el": "earth", "cost": 45, "hp": 34, "atk": 5, "range": 1, "spd": 1.3, "ability": "광질 — 라운드마다 골드 +15", "note": "살아 있으면 라운드마다 +15G", "roleDesc": "전투를 피해 돌아다니며 곡괭이로 골드를 벌어 온다. 살아 있으면 라운드마다 +15G.", "name": "고블린 채굴꾼", "en": "Goblin Miner", "mobile": true, "income": 15, "row": 15},
   treant: {"race": "식물", "role": "디버퍼", "cat": "ranged", "tier": 2, "el": "earth", "cost": 95, "hp": 75, "atk": 9, "range": 2, "spd": 0.6, "ability": "꽃가루 — 맞은 용사 공격 −20%", "note": "맞은 용사 공격 −20%", "roleDesc": "꽃가루로 맞은 용사의 힘을 깎는 디버퍼.", "name": "꽃가루 트렌트", "en": "Pollen Treant", "debuff": 0.8, "row": 16},
   shadowimp: {"race": "악마", "role": "암살자", "cat": "tank", "tier": 2, "el": "dark", "cost": 100, "hp": 40, "atk": 19, "range": 1, "spd": 1.9, "ability": "순간이동 — 가장 약한 용사 뒤통수", "note": "가장 빠른 암살자", "roleDesc": "웨이브 중 길을 돌아 후방으로 들어가 물몸 용사부터 그림자 손톱으로 노린다.", "name": "그림자 임프", "en": "Shadow Imp", "mobile": true, "ai": "assassin", "row": 17},
-  wolfalpha: {"race": "야수", "role": "근접 딜러", "cat": "tank", "tier": 2, "el": "wind", "cost": 85, "hp": 70, "atk": 20, "range": 1, "spd": 1.5, "ability": "돌격 — 체력과 공격이 모두 높다", "note": "체력 70·공격 20 돌격수", "roleDesc": "배치한 칸을 지키며 돌격으로 빠르게 후려치는 근접 딜러.", "name": "늑대 무리장", "en": "Wolf Pack Alpha", "mobile": true, "row": 18},
-  tentacle: {"race": "이계", "role": "탱커", "cat": "tank", "tier": 1, "el": "dark", "cost": 50, "hp": 68, "atk": 7, "range": 1, "spd": 0.76, "ability": "촉수 방어 — 체력 68로 길목을 버틴다", "note": "촉수 방어", "roleDesc": "길목에 자리를 잡고 버티는 탱커. 촉수로 사거리 안의 용사를 때린다.", "name": "촉수 심연체", "en": "Tentacle Abyssal", "root": 1, "row": 19},
+  wolfalpha: {"race": "야수", "role": "근접 딜러", "cat": "tank", "tier": 2, "el": "wind", "cost": 85, "hp": 64, "atk": 17, "range": 1, "spd": 1.5, "ability": "돌격 — 체력과 공격이 고르게 높다", "note": "체력 64·공격 17 돌격수", "roleDesc": "배치한 칸을 지키며 돌격으로 빠르게 후려치는 근접 딜러.", "name": "늑대 무리장", "en": "Wolf Pack Alpha", "mobile": true, "row": 18},
+  tentacle: {"race": "이계", "role": "탱커", "cat": "tank", "tier": 1, "el": "dark", "cost": 50, "hp": 58, "atk": 7, "range": 1, "spd": 0.76, "ability": "촉수 방어 — 체력 58로 길목을 버틴다", "note": "촉수 방어", "roleDesc": "길목에 자리를 잡고 버티는 탱커. 촉수로 사거리 안의 용사를 때린다.", "name": "촉수 심연체", "en": "Tentacle Abyssal", "root": 1, "row": 19},
   fruitfarm: {"race": "식물", "role": "경제형", "cat": "support", "tier": 1, "el": "earth", "cost": 40, "hp": 24, "atk": 4, "range": 1, "spd": 1.4, "ability": "채집 — 라운드마다 +14G", "note": "채집", "roleDesc": "전투를 피해 돌아다니며 열매로 골드를 벌어 온다. 살아 있으면 라운드마다 +14G.", "name": "열매 재배", "en": "Fruit Cultivator", "income": 14, "row": 20},
   abyssshell: {"race": "이계", "role": "탱커", "cat": "tank", "tier": 2, "el": "dark", "cost": 80, "hp": 105, "atk": 11, "range": 1, "spd": 0.76, "ability": "껍질 방어 — 체력 105로 길목을 버틴다", "note": "껍질 방어", "roleDesc": "길목에 자리를 잡고 버티는 탱커. 껍질으로 사거리 안의 용사를 때린다.", "name": "심연 껍질", "en": "Abyss Shell", "row": 21},
   rift: {"race": "이계", "role": "소환사", "cat": "support", "tier": 3, "el": "magic", "cost": 125, "hp": 72, "atk": 14, "range": 2, "spd": 0.97, "ability": "균열 소환 — 주변에 새 몬스터를 부른다", "note": "균열 소환", "roleDesc": "후방에서 균열으로 새 몬스터를 계속 부른다. 먼저 치우지 않으면 길이 가득 찬다.", "name": "균열 소환사", "en": "Rift Summoner", "summon": "shadowimp", "row": 22},
@@ -2135,7 +2176,7 @@ const MONSTERS = {
   venomvine: {"race": "식물", "role": "원거리 딜러", "cat": "ranged", "tier": 2, "el": "poison", "cost": 80, "hp": 50, "atk": 16, "range": 2, "spd": 0.97, "ability": "고정형 — 제자리에서 숨쉬며 독니 공격", "note": "고정형", "roleDesc": "배치한 칸에서 2칸 밖 용사를 독니로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "맹독 덩굴", "en": "Venomous Vine", "still": true, "proj": "poison", "gtrap": "poison", "row": 24},
   mandrake: {"race": "식물", "role": "소환사", "cat": "support", "tier": 3, "el": "earth", "cost": 125, "hp": 71, "atk": 14, "range": 2, "spd": 0.97, "ability": "뿌리 소환 — 주변에 새 몬스터를 부른다", "note": "뿌리 소환", "roleDesc": "후방에서 뿌리로 새 몬스터를 계속 부른다. 먼저 치우지 않으면 길이 가득 찬다.", "name": "맨드레이크 소환사", "en": "Mandrake Summoner", "summon": "spiderling", "row": 25},
   vinetrap: {"race": "식물", "role": "트랩퍼", "cat": "support", "tier": 2, "el": "earth", "cost": 75, "hp": 36, "atk": 10, "range": 1, "spd": 1.41, "ability": "덩굴 설치 — 순찰하며 덫을 깐다", "note": "덩굴 설치", "roleDesc": "웨이브 중 길을 순찰하며 덩굴 덫을 깔고, 용사가 다가오면 보스방 쪽으로 물러난다.", "name": "덩굴 함정꾼", "en": "Vine Trapmaster", "mobile": true, "gtrap": "bush", "row": 26},
-  sporemush: {"race": "식물", "role": "광역 딜러", "cat": "ranged", "tier": 1, "el": "poison", "cost": 50, "hp": 33, "atk": 12, "range": 2, "spd": 0.92, "ability": "고정형 — 제자리에서 숨쉬며 포자구름 공격", "note": "고정형", "roleDesc": "포자구름을(를) 터뜨려 착탄 지점 주변까지 한꺼번에 때리는 광역 딜러.", "name": "포자 버섯", "en": "Spore Mushroom", "still": true, "splash": 1, "proj": "spore", "row": 27},
+  sporemush: {"race": "식물", "role": "광역 딜러", "cat": "ranged", "tier": 1, "el": "poison", "cost": 60, "hp": 33, "atk": 12, "range": 2, "spd": 0.92, "ability": "고정형 — 제자리에서 숨쉬며 포자구름 공격", "note": "고정형", "roleDesc": "포자구름을(를) 터뜨려 착탄 지점 주변까지 한꺼번에 때리는 광역 딜러.", "name": "포자 버섯", "en": "Spore Mushroom", "still": true, "splash": 1, "proj": "spore", "row": 27},
   seedshoot: {"race": "식물", "role": "원거리 딜러", "cat": "ranged", "tier": 1, "el": "earth", "cost": 50, "hp": 31, "atk": 11, "range": 3, "spd": 1.07, "ability": "씨앗 저격 — 3칸 밖까지 노린다", "note": "씨앗 저격", "roleDesc": "배치한 칸에서 3칸 밖 용사를 씨앗으로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "씨앗 발사", "en": "Seed Shooter", "proj": "seed", "row": 28},
   treant2: {"race": "식물", "role": "탱커", "cat": "tank", "tier": 2, "el": "earth", "cost": 80, "hp": 105, "atk": 11, "range": 1, "spd": 0.68, "ability": "고정형 — 제자리에서 숨쉬며 가지 공격", "note": "고정형", "roleDesc": "길목에 자리를 잡고 버티는 탱커. 가지로 사거리 안의 용사를 때린다. 움직이지 않는 고정형이라 자리를 크게 잡는다.", "name": "고목 트렌트", "en": "Ancient Treant", "still": true, "row": 29},
   thornvine: {"race": "식물", "role": "근접 딜러", "cat": "tank", "tier": 1, "el": "earth", "cost": 45, "hp": 42, "atk": 10, "range": 1, "spd": 1.31, "ability": "고정형 — 제자리에서 숨쉬며 가시 공격", "note": "고정형", "roleDesc": "배치한 칸을 지키며 가시로 빠르게 후려치는 근접 딜러. 고정형이라 자리를 옮기지 않는다.", "name": "가시 덩굴", "en": "Thorn Vine", "root": 1, "still": true, "row": 30},
@@ -2149,7 +2190,7 @@ const MONSTERS = {
   eggkeeper: {"race": "용족", "role": "소환사", "cat": "support", "tier": 2, "el": "fire", "cost": 85, "hp": 53, "atk": 10, "range": 2, "spd": 0.88, "ability": "알 소환 — 주변에 새 몬스터를 부른다", "note": "알 소환", "roleDesc": "후방에서 알으로 새 몬스터를 계속 부른다. 먼저 치우지 않으면 길이 가득 찬다.", "name": "알지기", "en": "Drake Eggkeeper", "summon": "dragonheir", "still": true, "row": 38},
   dragonheir: {"race": "용족", "role": "근접 딜러", "cat": "tank", "tier": 2, "el": "fire", "cost": 75, "hp": 61, "atk": 16, "range": 1, "spd": 1.45, "ability": "발톱 연타 — 제자리에서 빠르게 후려친다", "note": "발톱 연타", "roleDesc": "배치한 칸을 지키며 발톱으로 빠르게 후려치는 근접 딜러.", "name": "용의 후계자", "en": "Dragon Heir", "row": 39},
   clawdrake: {"race": "용족", "role": "근접 딜러", "cat": "tank", "tier": 2, "el": "fire", "cost": 75, "hp": 67, "atk": 15, "range": 1, "spd": 1.47, "ability": "발톱 연타 — 제자리에서 빠르게 후려친다", "note": "발톱 연타", "roleDesc": "배치한 칸을 지키며 발톱으로 빠르게 후려치는 근접 딜러.", "name": "드레이크 발톱병", "en": "Drake Claw Soldier", "row": 40},
-  scaledrake: {"race": "용족", "role": "원거리 딜러", "cat": "ranged", "tier": 3, "el": "fire", "cost": 120, "hp": 71, "atk": 22, "range": 3, "spd": 1.08, "ability": "브레스 저격 — 3칸 밖까지 노린다", "note": "브레스 저격", "roleDesc": "배치한 칸에서 3칸 밖 용사를 브레스로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "비늘 드레이크", "en": "Scale Drake", "proj": "fireball", "row": 41},
+  scaledrake: {"race": "용족", "role": "원거리 딜러", "cat": "ranged", "tier": 3, "el": "fire", "cost": 110, "hp": 71, "atk": 22, "range": 3, "spd": 1.08, "ability": "브레스 저격 — 3칸 밖까지 노린다", "note": "브레스 저격", "roleDesc": "배치한 칸에서 3칸 밖 용사를 브레스로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "비늘 드레이크", "en": "Scale Drake", "proj": "fireball", "row": 41},
   packmother: {"race": "야수", "role": "서포터", "cat": "support", "tier": 2, "el": "wind", "cost": 75, "hp": 50, "atk": 8, "range": 1, "spd": 0.96, "ability": "울음 — 인접 아군 공격 +20%", "note": "울음", "roleDesc": "울음으로 인접 아군의 공격을 끌어올리는 서포터. 몰아서 배치할수록 강하다.", "name": "무리 어미", "en": "Pack Mother Wolf", "aura": 1.2, "row": 42},
   dreadwolf: {"race": "야수", "role": "근접 딜러", "cat": "tank", "tier": 3, "el": "dark", "cost": 110, "hp": 90, "atk": 22, "range": 1, "spd": 1.45, "ability": "송곳니 연타 — 제자리에서 빠르게 후려친다", "note": "송곳니 연타", "roleDesc": "배치한 칸을 지키며 송곳니로 빠르게 후려치는 근접 딜러.", "name": "공포의 늑대", "en": "Dread Wolf", "mobile": true, "row": 43},
   howlwolf: {"race": "야수", "role": "서포터", "cat": "support", "tier": 2, "el": "wind", "cost": 75, "hp": 50, "atk": 8, "range": 1, "spd": 0.97, "ability": "울부짖음 — 인접 아군 공격 +25%", "note": "울부짖음", "roleDesc": "울부짖음으로 인접 아군의 공격을 끌어올리는 서포터. 몰아서 배치할수록 강하다.", "name": "울부짖는 늑대", "en": "Howling Wolf", "aura": 1.25, "row": 44},
@@ -2168,7 +2209,7 @@ const MONSTERS = {
   imptax: {"race": "악마", "role": "경제형", "cat": "support", "tier": 2, "el": "fire", "cost": 70, "hp": 40, "atk": 5, "range": 1, "spd": 1.41, "ability": "채집 — 라운드마다 +20G", "note": "채집", "roleDesc": "전투를 피해 돌아다니며 금화로 골드를 벌어 온다. 살아 있으면 라운드마다 +20G.", "name": "임프 세금징수관", "en": "Imp Tax Collector", "income": 20, "row": 57},
   impcontract: {"race": "악마", "role": "디버퍼", "cat": "ranged", "tier": 2, "el": "dark", "cost": 75, "hp": 61, "atk": 8, "range": 2, "spd": 1.03, "ability": "계약서 — 맞은 용사의 힘을 깎는다", "note": "계약서", "roleDesc": "계약서로 맞은 용사의 힘을 깎는 디버퍼.", "name": "임프 계약자", "en": "Imp Contractor", "debuff": 0.85, "row": 58},
   imptrap: {"race": "악마", "role": "트랩퍼", "cat": "support", "tier": 2, "el": "fire", "cost": 75, "hp": 36, "atk": 10, "range": 1, "spd": 1.41, "ability": "화염지뢰 설치 — 순찰하며 덫을 깐다", "note": "화염지뢰 설치", "roleDesc": "웨이브 중 길을 순찰하며 화염지뢰 덫을 깔고, 용사가 다가오면 보스방 쪽으로 물러난다.", "name": "임프 함정술사", "en": "Imp Trapmaster", "mobile": true, "gtrap": "firemine", "row": 59},
-  impheat: {"race": "악마", "role": "광역 딜러", "cat": "ranged", "tier": 3, "el": "fire", "cost": 125, "hp": 75, "atk": 25, "range": 2, "spd": 1.02, "ability": "폭염 — 착탄 지점 주변까지 때린다", "note": "폭염", "roleDesc": "폭염을(를) 터뜨려 착탄 지점 주변까지 한꺼번에 때리는 광역 딜러.", "name": "임프 폭염술사", "en": "Imp Heatwave Mage", "splash": 1, "proj": "fireball", "row": 60},
+  impheat: {"race": "악마", "role": "광역 딜러", "cat": "ranged", "tier": 3, "el": "fire", "cost": 125, "hp": 75, "atk": 22, "range": 2, "spd": 1.02, "ability": "폭염 — 착탄 지점 주변까지 때린다", "note": "폭염", "roleDesc": "폭염을(를) 터뜨려 착탄 지점 주변까지 한꺼번에 때리는 광역 딜러.", "name": "임프 폭염술사", "en": "Imp Heatwave Mage", "splash": 1, "proj": "fireball", "row": 60},
   impfireball: {"race": "악마", "role": "원거리 딜러", "cat": "ranged", "tier": 2, "el": "fire", "cost": 80, "hp": 50, "atk": 16, "range": 2, "spd": 1.08, "ability": "화염구 저격 — 2칸 밖까지 노린다", "note": "화염구 저격", "roleDesc": "배치한 칸에서 2칸 밖 용사를 화염구로 저격한다. 시야가 막히면 쏘지 못한다.", "name": "임프 화염구", "en": "Imp Fireball", "proj": "fireball", "row": 61},
   impshield: {"race": "악마", "role": "탱커", "cat": "tank", "tier": 1, "el": "fire", "cost": 50, "hp": 65, "atk": 7, "range": 1, "spd": 0.76, "ability": "방패 방어 — 체력 65로 길목을 버틴다", "note": "방패 방어", "roleDesc": "길목에 자리를 잡고 버티는 탱커. 방패로 사거리 안의 용사를 때린다.", "name": "임프 방패귀", "en": "Imp Shieldbearer", "row": 62},
   zombieworker: {"race": "언데드", "role": "경제형", "cat": "support", "tier": 1, "el": "dark", "cost": 40, "hp": 25, "atk": 4, "range": 1, "spd": 1.41, "ability": "채집 — 라운드마다 +12G", "note": "채집", "roleDesc": "전투를 피해 돌아다니며 삽으로 골드를 벌어 온다. 살아 있으면 라운드마다 +12G.", "name": "좀비 일꾼", "en": "Zombie Worker", "income": 12, "row": 63},
@@ -3966,6 +4007,11 @@ function renderSide(){
   const si = $('#sideBossImg'); if (si) si.src = `assets/${S.boss.img}_front.webp`;
   $('#sideBossName').textContent = S.boss.name + (S.bossLv ? ` +${S.bossLv}` : '');
   $('#sideBossPassive').textContent = S.boss.passive;
+  /* v1.0 — 보스 공명을 패시브 밑에 바로 보이게 */
+  const rp = $('#sideBossPassive');
+  if (rp){
+    rp.innerHTML = `${S.boss.passive}<br><span class="resline">${v10ResText()}</span>`;
+  }
   const sr = $('#sideRep'); if (sr) sr.textContent = `🏰 ${repTitle(S.rep)} · 명성 ${S.rep}`;
   $('#sideSkillName').textContent = S.phase === 'wave' ? S.boss.skill.name : S.boss.skill.name + ' (웨이브 중)';
   $('#sideSkillCnt').textContent = '×' + S.skillCharges;
@@ -4216,6 +4262,9 @@ function monAtk(m){
   }
   if (S.monsters.some(o => o.alive && o !== m && o.type === 'drummer' &&
       Math.abs(o.x - m.x) + Math.abs(o.y - m.y) <= 1)) a = Math.round(a * 1.25);
+  /* v1.0 — 오라는 종류별 합산·상한 +40%, 보스 공명이면 한 번 더 */
+  a = Math.round(a * v10AuraMul(m));
+  a = Math.round(a * v10MonMul(m));
   return a;
 }
 function checkPath(){
@@ -4426,7 +4475,10 @@ $('#btnHelp').addEventListener('click', () => {
       10·20·30R은 챕터 마지막 라운드로, 돌파하면 보너스 골드와 스킬 충전을 받고 던전을 그대로 이어받습니다.
       30R 클리어 후에는 <b>무한 모드</b>로 이어져 패배할 때까지 최고 라운드를 노립니다. 타이틀에서 <b>튜토리얼 5라운드</b>를 고를 수도 있습니다.</p>
     <p><b>13.</b> <b>자동 저장</b> — 매 라운드를 마칠 때마다 진행이 저장됩니다. 타이틀의 <b>「이어하기」</b>로 바로 복귀할 수 있고,
-      도감·보스 클리어 기록은 <b>영구 저장</b>됩니다. 소리는 상단 <b>🔊</b>로 BGM·효과음을 함께 끕니다(장면마다 BGM 4곡이 바뀝니다).</p>`, false);
+    <p><b>14.</b> <b>v1.0 밸런스</b> — 기절 중인 용사는 받는 피해 <b>+30%</b>, 둔화 중엔 함정 피해 <b>+50%</b>,
+      화상·중독은 <b>최대 체력 비례</b> 지속 피해라 후반에도 아프다(중독 5중첩은 폭발). 보스마다 <b>속성·역할 공명</b>이 있어
+      같은 속성 몬스터 1기당 속성 피해 +3%(최대 +30%), 같은 역할 1기당 +2%(최대 +20%)이고,
+      3·6·10기에서 상태이상 지속이 1턴씩 늘어난다. 오라는 같은 이름이 겹치지 않고 합산 상한은 +40%다.</p>`, false);
 });
 /* =========================================================
    웨이브
@@ -4800,13 +4852,18 @@ async function runHero(h){
   const dmap = distMap();
   let guard = 0;
   while (h.alive && S.phase === 'wave' && guard++ < 600){
-    /* v0.6 역병 촉매(중독) · v0.8 화염 함정(화상) — 길을 걸을 때마다 피가 빠진다 */
+    /* v1.0 상태이상 — 지속 피해도 최대 HP 비례라 후반에 묻히지 않는다 */
     if (h.poison > 0 || h.burn > 0){
-      const pd = (h.poison > 0 ? 6 : 0) + (h.burn > 0 ? 7 : 0);
+      const dt = v10DotTick(h);
       if (h.poison > 0) h.poison--;
       if (h.burn > 0) h.burn--;
-      const dealt = hurtHero(h, pd);
+      const dealt = hurtHero(h, dt.dmg);
       fxAt(h.x, h.y, '−' + dealt, 'vs-hero');
+      if (dt.burst){
+        const bd = hurtHero(h, dt.burst);
+        fxAt(h.x, h.y, '☠−' + bd, 'vs-hero');
+        logSkirmish(`☠ <b>${h.name}</b> 중독 폭발 — ${bd} 추가 피해`);
+      }
       if (h.hp <= 0){ killHero(h); return; }
       await wait(220);
     }
@@ -4876,9 +4933,12 @@ async function runHero(h){
     h.steps++; S.steps++;
     h.dist = dmap.get(K(nx, ny)) ?? 99;
     if (h.steps > 90) h.desperate = true;
-    moveHeroEl(h, 420);
+    /* 둔화 — 한 칸에 더 오래 머물고, 그동안 함정·원거리에 더 맞는다 */
+    const slowed = (h.slow || 0) > 0;
+    if (slowed) h.slow--;
+    moveHeroEl(h, slowed ? 560 : 420);
     updateCamera();
-    await wait(420);
+    await wait(slowed ? 560 : 420);
   }
 }
 async function stepTrap(h, c){
@@ -4890,9 +4950,19 @@ async function stepTrap(h, c){
   let dmg = def.dmg;
   if (S.boss && S.boss.trapDmgMul) dmg = Math.round(dmg * S.boss.trapDmgMul);
   if (S.relics.trap) dmg = Math.round(dmg * 1.4);
+  /* v1.0 — 함정 속성이 보스 공명과 맞으면 함정 피해도 올라간다 */
+  const trapEl = c.trap.type === 'fire' ? 'fire' : 'earth';
+  if (S.boss && S.boss.el === trapEl) dmg = Math.round(dmg * (1 + v10Resonance().elB));
+  dmg = v10HeroTake(h, dmg, 'trap');
   h.hp -= dmg;
   heroHpBar(h);
   fxAt(h.x, h.y, '−' + dmg, 'vs-hero');
+  /* 화염 함정 — 24 피해 + 화상 (v0.9까지는 수치만 있고 화상이 안 붙었다) */
+  if (c.trap.type === 'fire'){
+    const bt = 2 + v10StTier();
+    h.burn = Math.min(V10.st.burnMax + v10StTier(), Math.max(h.burn || 0, bt));
+    fxAt(h.x, h.y - .4, '🔥 화상', 'vs-hero');
+  }
   if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 300); }
   SFX.hit();
   if (h.hp <= 0){ killHero(h); return; }
@@ -4913,7 +4983,7 @@ function trapBurst(x, y, type){
 async function fight(h, m){
   if (h.el) h.el.classList.add('hit');
   while (h.alive && m.alive && S.phase === 'wave'){
-    const hd = Math.round((h.atk + rint(0, 2)) * (h.debuff || 1));
+    const hd = Math.round((h.atk + rint(0, 2)) * (h.debuff || 1) * v10HeroMul(h));
     m.hp -= hd;
     fxAt(m.x, m.y, '−' + hd, 'vs-mon');
     const el = tileEls.get(K(m.x, m.y));
@@ -4928,6 +4998,7 @@ async function fight(h, m){
     let dmg = monAtk(m) + rint(0, 2);
     if (m.type === 'spider') dmg = Math.round(dmg * 1.15);
     if (S.relics.plague) h.poison = Math.max(h.poison || 0, 2);
+    dmg = v10HeroTake(h, dmg, 'melee');       // 기절 중이면 +30%
     if (h.guard > 0) dmg = hurtHero(h, dmg); else { h.hp -= dmg; heroHpBar(h); }
     if (S.boss && S.boss.id === 'succubus') h.debuff = Math.min(h.debuff || 1, .9);
     fxAt(h.x, h.y, '−' + dmg, 'vs-hero');
@@ -5223,20 +5294,25 @@ async function triggerFieldTrap(h, t){
   if (el && el._ftrap) el._ftrap.classList.add('used');
   S.ftraps = S.ftraps.filter(x => x !== t);
   trapBurst(t.x, t.y, 'spike');
-  h.hp -= t.dmg; heroHpBar(h);
+  let td = t.dmg;
+  /* v1.0 — 이미 둔화 중이면 장판 피해 +50% */
+  if ((h.slow || 0) > 0) td = Math.round(td * (1 + V10.st.slowTrap));
+  td = v10HeroTake(h, td, 'ftrap');
+  h.hp -= td; heroHpBar(h);
   h.stun = Math.max(h.stun || 0, 1);
+  h.slow = Math.max(h.slow || 0, 2);            // 둔화 2스텝 — 이동이 느려지고 함정에 더 맞는다
   applyElStatus(h, (MONSTERS[t.owner] || {}).el);           // 발목이 묶여 한 턴 둔화
-  fxAt(h.x, h.y, '−' + t.dmg, 'vs-hero');
+  fxAt(h.x, h.y, '−' + td, 'vs-hero');
   if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 300); }
   SFX.crit();
-  logLine(`🪤 <b>${h.name}</b>이(가) 임시 덫을 밟음 — ${t.dmg} 피해·둔화`);
+  logLine(`🪤 <b>${h.name}</b>이(가) 임시 덫을 밟음 — ${td} 피해·둔화`);
   setTimeout(paintFieldTraps, 280);
   updateHudCounts();
   await wait(280);
   if (h.hp <= 0) killHero(h);
 }
 function strikeHero(m, h){
-  const dmg = monAtk(m) + rint(0, 2);
+  const dmg = v10HeroTake(h, monAtk(m) + rint(0, 2), 'melee');
   h.hp -= dmg; heroHpBar(h);
   fxAt(h.x, h.y, '−' + dmg, 'vs-hero');
   if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 240); }
@@ -5785,7 +5861,7 @@ async function bossTurn(act){
     battleDamage(tgt, dmg, 'hero');
     SFX.hit();
   } else if (act === 'skill'){
-    const dmg = b.skill.dmg;
+    const dmg = Math.round(b.skill.dmg * v10BossSkillMul());
     blog(`✨ <b>${b.skill.name}</b>! 전 용사 ${dmg} 피해${sd ? ` + ${ST_DEF[sd.type].name} ${sd.turns}턴` : ''}`);
     bossMotion('leap');
     shake($('#battleStage'));
@@ -5804,7 +5880,7 @@ async function bossTurn(act){
     cdTicked = false;
   } else if (act === 'breath'){
     S.skillCharges--;
-    const dmg = b.breath.dmg;
+    const dmg = Math.round(b.breath.dmg * v10BossSkillMul());
     blog(`🔥 <b>${b.breath.name}</b>!! 전 용사에게 ${dmg} 피해`);
     bossMotion('roar');
     shake($('#battleStage')); SFX.warn();
@@ -5969,14 +6045,14 @@ function showEnding(){
         <p>${b.endingText || '다음 층은 개발자가 열심히 땅 파는 중입니다.'}</p>
         <div class="end-stats">명성 <b>${S.rep}</b> · 골드 <b>${Math.round(S.gold)}G</b> · 던전 <b>${S.w}×${S.h}</b> · 몬스터 <b>${S.monsters.length}</b>기 · 처치 <b>${kills}/${total}</b></div>
       </div>
-      <div class="echeer">🚧 v0.9 — 고블린이 새 표지판을 세우고 열심히 삽질 중입니다.</div>
+      <div class="echeer">🚧 v1.0 — 고블린이 새 표지판을 세우고 열심히 삽질 중입니다.</div>
       <div class="ending-line">
         ${S.maxRounds}라운드를 버텨냈다. ${S.w}×${S.h}로 넓힌 던전, 레벨업한 몬스터들.<br>
         <b>“${b.status ? ST_DEF[b.status].name : '오늘'} 속성의 보스방은 오늘도 지켜졌다.”</b>
       </div>
       <div class="ending-btns">
         <a class="btn gold kofi" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">☕ 개발자에게 커피 한 잔 사주기</a>
-        <a class="btn kofi" href="prompt:아엠 던전보스 v0.9 해봤는데, 이런 점이 좋았고 이건 고쳤으면 좋겠어:">💬 피드백 / 아이디어 남기기</a>
+        <a class="btn kofi" href="prompt:아엠 던전보스 v1.0 해봤는데, 이런 점이 좋았고 이건 고쳤으면 좋겠어:">💬 피드백 / 아이디어 남기기</a>
         <button class="btn" id="againBtn">🎲 다른 보스로 다시 플레이</button>
       </div>
     </div>`);
@@ -6128,9 +6204,14 @@ Object.assign(ST_DEF, {
 /* ---------- 속성 상태 부여 (웨이브) ---------- */
 function applyElStatus(h, el){
   const d = ELEMENTS[el];
-  if (!d || !d.st || Math.random() > (d.ch || 0)) return;
-  const t = d.t || 1;
-  if (d.st === 'burn' || d.st === 'poison') h.poison = Math.max(h.poison || 0, t);
+  if (!d || !d.st) return;
+  /* v1.0 — 약점 속성 적중은 확정 부여, 나머지는 기존 확률 */
+  const weak = (d.adv || []).includes(h.hel);
+  if (!weak && Math.random() > (d.ch || 0)) return;
+  const tier = v10StTier();
+  const t = (d.t || 1) + tier;                 // 공명 3/6/10기 → 지속 +1/+2/+3턴
+  if (d.st === 'burn') h.burn = Math.min(V10.st.burnMax + tier, (h.burn || 0) + t);
+  else if (d.st === 'poison') h.poison = Math.min(V10.st.poisonBurst, (h.poison || 0) + t);
   else if (d.st === 'freeze' || d.st === 'stun') h.stun = Math.max(h.stun || 0, t);
   else if (d.st === 'shock') h.shock = Math.max(h.shock || 0, t);
   else if (d.st === 'wet') h.wet = Math.max(h.wet || 0, t);
@@ -6313,15 +6394,16 @@ function shoot(m, tgt){
 function fireAt(m, tgt){
   const def = MONSTERS[m.type] || {};
   let dmg = monAtk(m) + rint(0, 2);
-  dmg = Math.round(dmg * heroAmp(tgt));
+  dmg = Math.round(dmg * heroAmp(tgt) * v10MonMul(m));
   const ranged = (m.range || 1) > 1;
   if (ranged) shoot(m, tgt);
   const delay = ranged ? Math.max(60, 230 / S.speed) : 0;
   setTimeout(() => {
     if (!tgt.alive || S.phase !== 'wave') return;
-    tgt.hp -= dmg;
+    const dealt = v10HeroTake(tgt, dmg, 'shot');
+    tgt.hp -= dealt;
     heroHpBar(tgt);
-    fxAt(tgt.x, tgt.y, '−' + dmg, 'vs-hero');
+    fxAt(tgt.x, tgt.y, '−' + dealt, 'vs-hero');
     if (tgt.el){
       tgt.el.classList.add('hit');
       setTimeout(() => tgt.el && tgt.el.classList.remove('hit'), 240);
@@ -6329,7 +6411,7 @@ function fireAt(m, tgt){
     if (def.root) tgt.stun = Math.max(tgt.stun || 0, def.root);
     if (def.debuff) tgt.debuff = Math.min(tgt.debuff || 1, def.debuff);
     if (S.relics.plague) tgt.poison = Math.max(tgt.poison || 0, 2);
-    if (dmg >= 10) logSkirmish(`⚔ <b>${def.name || '몬스터'}</b> → <b>${tgt.name}</b> ${dmg} 피해`);
+    if (dmg >= 10) logSkirmish(`⚔ <b>${def.name || '몬스터'}</b> → <b>${tgt.name}</b> ${dealt} 피해`);
     applyElStatus(tgt, m.el);
     /* 빛 속성 — 때리면서 아군 몬스터를 회복시킨다 */
     if (m.el === 'light'){
@@ -6968,7 +7050,7 @@ function heroBolt(h, m, key){
   setTimeout(() => fl.remove(), 220);
 }
 function heroHitMonster(h, m, mul){
-  let dmg = Math.round((h.atk * (mul || 1) + rint(0, 2)) * elMul(h.hel, m.el || 'none'));
+  let dmg = Math.round((h.atk * (mul || 1) + rint(0, 2)) * elMul(h.hel, m.el || 'none') * v10HeroMul(h));
   const hitOne = (mm, d) => {
     if (!mm || !mm.alive) return;
     mm.hp -= d;
@@ -6998,7 +7080,9 @@ async function heroExtraTurn(h){
         .forEach(o => { o.guard = Math.max(o.guard || 0, 2); });
     }
     if (hurt && hurt.hp < hurt.maxhp){
-      const amt = Math.min(h.heal, hurt.maxhp - hurt.hp);
+      let amt = Math.min(h.heal, hurt.maxhp - hurt.hp);
+      /* 화상 중인 아군은 회복 −30% */
+      if ((hurt.burn || 0) > 0) amt = Math.max(1, Math.round(amt * (1 - V10.st.burnHealCut)));
       hurt.hp += amt; heroHpBar(hurt);
       fxAt(hurt.x, hurt.y, '+' + amt, 'heal');
       if (hurt.el){ hurt.el.classList.add('healed'); setTimeout(() => hurt.el && hurt.el.classList.remove('healed'), 320); }
@@ -7239,9 +7323,9 @@ function heroScale(){
   if (S.mode === 'tutorial') return 1 + (r - 1) * .12;
   const ch = chapterOf(r);
   if (ch === 1) return 1 + (r - 1) * .12;        // R10 = 2.08
-  if (ch === 2) return 2.30 + (r - 11) * .10;    // R11 2.30 → R20 3.20
-  if (ch === 3) return 3.45 + (r - 21) * .11;    // R21 3.45 → R30 4.44
-  return 4.62 + (r - 30) * .14;                  // 무한: 라운드마다 상승
+  if (ch === 2) return 2.20 + (r - 11) * .10;    // R11 2.20 → R20 3.10
+  if (ch === 3) return 3.30 + (r - 21) * .10;    // R21 3.30 → R30 4.20
+  return 4.38 + (r - 30) * .14;                  // 무한: 라운드마다 상승
 }
 
 /* v0.8에서 쓰던 값 + v0.9 저장/누적 필드 */
@@ -7311,6 +7395,7 @@ function bgmUnlock(){
   if (BGM.unlocked) return;
   BGM.unlocked = true;
   if (!muted) bgmResume();
+  v10SoundLabel();
 }
 ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev =>
   window.addEventListener(ev, bgmUnlock, { passive: true }));
@@ -7323,8 +7408,19 @@ function toggleSound(){
   const b = $('#btnSound');
   if (b) b.textContent = muted ? '🔇' : '🔊';
   if (muted) bgmPauseAll();
-  else bgmResume();
+  else { BGM.unlocked = true; bgmResume(); }
+  v10SoundLabel();
   toast(muted ? '🔇 소리 끔 — BGM·효과음 정지' : '🔊 소리 켬');
+}
+/* v1.0 — 툴바 🔊 와 타이틀 소리 버튼을 같은 상태로 묶는다 */
+function v10SoundLabel(){
+  const t = $('#btnTitleSound');
+  if (t){
+    t.classList.toggle('on', !muted);
+    t.classList.toggle('pending', !muted && !BGM.unlocked);
+    t.textContent = muted ? '🔇 소리 꺼짐' : (BGM.unlocked ? '🔊 소리 켜짐' : '🔊 소리 켜기 (터치)');
+  }
+  const b = $('#btnSound'); if (b) b.textContent = muted ? '🔇' : '🔊';
 }
 
 /* 화면 전환 = 장면별 BGM (타이틀·가챠·오프닝 / 준비 / 웨이브 / 보스전) */
@@ -7852,13 +7948,12 @@ function endRound(){
   const leveled = [];
   S.monsters.forEach(m => {
     m.lvl++;
-    m.maxhp = Math.round(m.maxhp * 1.25);
-    m.atk = Math.round(m.atk * 1.18);
+    m.maxhp = Math.round(m.maxhp * V10.growth.hp);
+    m.atk = Math.round(m.atk * V10.growth.atk);
     m.hp = m.maxhp;
     leveled.push(m);
   });
-  const minerGold = S.monsters.filter(m => m.type === 'miner')
-    .reduce((a, m) => a + (MONSTERS.miner.income || 15) * m.lvl, 0);
+  const minerGold = v10EconIncome();
   if (minerGold) S.gold += minerGold;
 
   const killedRatio = S.heroesTotal ? S.heroesKilled / S.heroesTotal : 0;
@@ -7873,7 +7968,11 @@ function endRound(){
   const gMaze = grade(mazeEff);
   const overall = grade((killedRatio + monRatio + mazeEff) / 3);
   const gBonus = { S: 40, A: 26, B: 12, C: 0 };
-  let reward = 80 + 20 * S.round + S.heroesKilled * 9 + (gBonus[overall] || 0);
+  let reward = V10.reward.base + V10.reward.perRound * S.round
+    + S.heroesKilled * V10.reward.perKill + (gBonus[overall] || 0);
+  /* 약점 속성 모험가가 몰려온 라운드를 버티면 보상 +20% */
+  const weakRound = v10PartyHasWeak();
+  if (weakRound) reward = Math.round(reward * (1 + V10.res.weakReward));
   if (S.boss && S.boss.rewardMul) reward = Math.round(reward * S.boss.rewardMul);
   if (S.relics.gold) reward = Math.round(reward * 1.2);
   if (S.items.contract > 0){ reward *= 2; S.items.contract--; }
@@ -7889,7 +7988,10 @@ function endRound(){
   S.totalGold = (S.totalGold || 0) + S.roundGold;
   metaSeenMonsters();
 
-  lastReport = { gDef, gSur, gMaze, overall, reward, repGain, killedRatio, monAlive, avgSteps, leveled };
+  const resNow = v10Resonance();
+  const stDmg = Math.round(S.stDmg || 0); S.stDmg = 0;
+  lastReport = { gDef, gSur, gMaze, overall, reward, repGain, killedRatio, monAlive, avgSteps, leveled,
+    stDmg, weakRound, econGain: minerGold, res: resNow };
   SFX.win();
   renderAll(); renderSide(); updateExpand();
   saveRun();
@@ -7923,6 +8025,12 @@ function showResult(){
       <span>누적 처치 <b>${S.totalKills}</b></span>
       <span>누적 골드 <b>${S.totalGold}G</b></span>
     </div>
+    <div class="v10line">
+      <span>⚡ 상태이상 기여 <b>${r.stDmg || 0}</b></span>
+      <span>🏦 경제형 수입 <b>${r.econGain ? '+' + r.econGain + 'G' : '—'}</b></span>
+      ${r.weakRound ? '<span class="weak">🔥 약점 파티 격퇴 보상 +20%</span>' : ''}
+    </div>
+    <div class="v10res">보스 공명 — ${v10ResText()}</div>
     ${lvHtml}
     <div style="text-align:center;font-size:10.5px;color:#b9abce">던전 칭호 · <b style="color:#ffe3a6">${repTitle(S.rep)}</b> (명성 ${S.rep}) · 확장 상한 <b>${dimCap()}×${dimCap()}</b></div>
     ${chapEnd ? `<div class="chap-line">🏁 챕터 ${chapterOf(S.round)} 마지막 라운드 — 다음은 ${chapterDef(chapterOf(S.round) + 1).name}</div>` : ''}
@@ -8006,7 +8114,7 @@ function showEnding(){
           <div>무한 최고 기록<b>${META.bestRound > 30 ? 'R' + META.bestRound : '—'}</b></div>
         </div>
       </div>
-      <div class="echeer">🚧 v0.9 — 고블린이 새 표지판을 세우고 열심히 삽질 중입니다.</div>
+      <div class="echeer">🚧 v1.0 — 고블린이 새 표지판을 세우고 열심히 삽질 중입니다.</div>
       <div class="ending-line">
         ${isMain ? '챕터 3의 왕국 토벌대까지 막아냈다.' : '짧은 튜토리얼을 완주했다.'} ${S.w}×${S.h}로 넓힌 던전, 레벨업한 몬스터들.<br>
         <b>“${b.status ? ST_DEF[b.status].name : '오늘'} 속성의 보스방은 오늘도 지켜졌다.”</b>
@@ -8014,7 +8122,7 @@ function showEnding(){
       <div class="ending-btns">
         ${isMain ? `<button class="btn endless" id="endInfinite">♾ 무한 모드 계속하기 (R31~)</button>` : ''}
         <button class="btn gold" id="endAgain">🎲 다른 보스로 처음부터</button>
-        <a class="btn feedback" href="prompt:아엠 던전보스 v0.9 해봤는데, 이런 점이 좋았고 이건 고쳤으면 좋겠어:">💬 피드백 / 아이디어 남기기</a>
+        <a class="btn feedback" href="prompt:아엠 던전보스 v1.0 해봤는데, 이런 점이 좋았고 이건 고쳤으면 좋겠어:">💬 피드백 / 아이디어 남기기</a>
         <a class="btn kofi" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">☕ 개발자에게 커피 한 잔 사주기</a>
       </div>
     </div>`);
@@ -8585,7 +8693,7 @@ function initMapEventsOnce(){
   }
   const g = $('#btnGacha');
   if (g){
-    g.textContent = '🎰 무료 보스 가챠 뽑기';
+    g.textContent = '▶ 던전 시작 — 무료 보스 가챠';
     g.addEventListener('click', () => { v9StartNewGame(); });
   }
   const rb2 = $('#btnRollBoss');
@@ -8600,6 +8708,22 @@ function initMapEventsOnce(){
     const clone = st.cloneNode(true);
     st.parentNode.replaceChild(clone, st);
     clone.addEventListener('click', () => toggleSound());
+  }
+  /* v1.0 — 타이틀 소리 토글: 첫 터치 전에는 '켜기'로 안내, 누르면 잠금 해제까지 같이 */
+  const ts = $('#btnTitleSound');
+  if (ts){
+    const ts2 = ts.cloneNode(true);
+    ts.parentNode.replaceChild(ts2, ts);
+    const markPending = () => { ts2._wasPending = (!muted && !BGM.unlocked); };
+    ts2.addEventListener('pointerdown', markPending, true);
+    ts2.addEventListener('touchstart', markPending, { passive: true, capture: true });
+    ts2.addEventListener('click', e => {
+      e.stopPropagation();
+      /* 같은 터치로 자동재생 잠금이 풀렸다면 그대로 '켜짐' — 처음 누를 때 끄지 않는다 */
+      if (ts2._wasPending){ ts2._wasPending = false; v10SoundLabel(); toast('🔊 소리 켬 — BGM 시작'); return; }
+      toggleSound();
+    });
+    v10SoundLabel();
   }
   const hm = $('.tb-round');
   if (hm && !$('#hudMode')){
@@ -8623,6 +8747,145 @@ function initMapEventsOnce(){
   saveMeta();
 })();
 
+/* =========================================================
+   v1.0 밸런스 코어 — REBALANCE.md 핵심안 반영
+   ① 상태이상이 추가 피해·처치로 이어지는 수치 구조
+   ② 보스 속성/역할 공명 — 던전 빌드가 보스와 맞물린다
+   ③ 30라운드 곡선·경제형·오라 상한 조정
+   ========================================================= */
+const V10 = {
+  st:   { stunTaken: .30, slowTrap: .50, burnHealCut: .30,
+          burnPct: .015, burnFlat: 2, poisonPct: .006, poisonFlat: 2, poisonBurst: 5, burnMax: 3 },
+  res:  { elPer: .03, elCap: .30, rolePer: .02, roleCap: .20,
+          bossPer: .02, bossCap: .20, weakMul: 1.25, weakReward: .20 },
+  econ: { mul: .62, lvlPer: .06, lvlCap: .60, softCap: 5, overMul: .5 },
+  growth: { hp: 1.22, atk: 1.15 },
+  reward: { base: 72, perRound: 14, perKill: 7 },
+  auraCap: .40
+};
+const V10_BOSS_ROLE = {
+  slime: '탱커', golem: '탱커', dragon: '원거리 딜러', goblinking: '트랩퍼',
+  blackdragon: '근접 딜러', lich: '소환사', succubus: '디버퍼', icedragon: '컨트롤러',
+  earthdragon: '탱커', spiderqueen: '트랩퍼', reaper: '암살자', ogreking: '근접 딜러',
+  chimera: '광역 딜러', firedragon: '광역 딜러'
+};
+S.stDmg = S.stDmg || 0;
+function v10ResRole(){ return (S.boss && V10_BOSS_ROLE[S.boss.id]) || '근접 딜러'; }
+function v10Resonance(){
+  const b = S.boss || {};
+  const el = b.el || 'none';
+  const role = v10ResRole();
+  let elN = 0, roleN = 0;
+  for (const m of (S.monsters || [])){
+    if (!m.alive) continue;
+    const d = MONSTERS[m.type] || {};
+    if ((m.el || d.el) === el) elN++;
+    if (d.role === role) roleN++;
+  }
+  return {
+    el, role, elN, roleN,
+    elB: Math.min(V10.res.elCap, V10.res.elPer * elN),
+    roleB: Math.min(V10.res.roleCap, V10.res.rolePer * roleN),
+    tier: elN >= 10 ? 3 : elN >= 6 ? 2 : elN >= 3 ? 1 : 0
+  };
+}
+/* 공명 3/6/10기 단계 — 상태이상 지속 +1/+2/+3턴 */
+function v10StTier(){ return v10Resonance().tier; }
+/* 화면용 공명 한 줄 — 0기일 때는 안내로 바꾼다 */
+function v10ResText(){
+  const r = v10Resonance();
+  const ed = elDef(r.el);
+  if (!r.elN && !r.roleN){
+    return `${ed.icon} ${ed.name}·${r.role} 공명 0 — 같은 속성 몬스터를 배치하면 속성 피해 +3%/기(최대 +30%), 같은 역할은 +2%/기(최대 +20%)`;
+  }
+  return `${ed.icon} 속성 공명 <b>${r.elN}기 +${Math.round(r.elB * 100)}%</b> · ${r.role} <b>${r.roleN}기 +${Math.round(r.roleB * 100)}%</b>${r.tier ? ` · 단계 ${r.tier} (상태이상 +${r.tier}턴)` : ''}`;
+}
+/* 보스전 스킬·브레스: 같은 속성 몬스터 수 ×2%, 최대 +20% */
+function v10BossSkillMul(){
+  const r = v10Resonance();
+  return 1 + Math.min(V10.res.bossCap, V10.res.bossPer * r.elN);
+}
+/* 페이지 공명 — 속성/역할이 보스와 맞는 몬스터의 공격 배율 */
+function v10MonMul(m){
+  const r = v10Resonance();
+  const d = MONSTERS[m.type] || {};
+  let mul = 1;
+  if ((m.el || d.el) === r.el) mul += r.elB;
+  if (d.role === r.role) mul += r.roleB;
+  return mul;
+}
+/* 오라 — 같은 이름은 가장 강한 것만, 종류가 다르면 합산하되 상한 +40% */
+function v10AuraMul(m){
+  const best = {};
+  for (const o of (S.monsters || [])){
+    if (!o.alive || o === m) continue;
+    const d = MONSTERS[o.type] || {};
+    if (!d.aura) continue;
+    if (Math.abs(o.x - m.x) + Math.abs(o.y - m.y) > 1) continue;
+    if (!best[o.type] || best[o.type].aura < d.aura) best[o.type] = d;
+  }
+  let sum = 0;
+  Object.keys(best).forEach(k => { sum += best[k].aura - 1; });
+  return 1 + Math.min(V10.auraCap, sum);
+}
+/* 약점 속성 — 보스가 약한 속성의 모험가는 몬스터·보스에게 +25%, 그 라운드 보상 +20% */
+function v10WeakEls(){
+  const b = S.boss || {};
+  return EL_KEYS.filter(e => (ELEMENTS[e].adv || []).includes(b.el));
+}
+function v10HeroMul(h){ return v10WeakEls().includes(h.hel) ? V10.res.weakMul : 1; }
+function v10PartyHasWeak(){ return (S.heroes || []).some(h => h.alive && v10WeakEls().includes(h.hel)); }
+function v10StCredit(n){ if (n > 0) S.stDmg = (S.stDmg || 0) + n; }
+/* 모험가가 받는 피해 — 기절 중이면 +30%, 둔화 중 함정·장판은 +50% */
+function v10HeroTake(h, dmg, kind){
+  let d = dmg, bonus = 0;
+  if ((h.stun || 0) > 0){ const add = d * V10.st.stunTaken; d += add; bonus += add; }
+  if (kind === 'trap' || kind === 'ftrap'){
+    if ((h.slow || 0) > 0){ const add = d * V10.st.slowTrap; d += add; bonus += add; }
+  }
+  v10StCredit(bonus);
+  return Math.max(1, Math.round(d));
+}
+/* 지속 피해 — 최대 HP 비례 성분을 넣어 후반에도 가치가 유지된다 */
+function v10DotDamage(h){
+  let d = 0;
+  if ((h.poison || 0) > 0) d += h.maxhp * V10.st.poisonPct * Math.min(V10.st.poisonBurst, h.poison) + V10.st.poisonFlat;
+  if ((h.burn || 0) > 0) d += h.maxhp * V10.st.burnPct + V10.st.burnFlat;
+  return Math.max(1, Math.round(d));
+}
+/* 중독 5중첩 — 남은 지속 피해의 50%를 즉시 피해로 터뜨리고 중첩 초기화 */
+function v10DotTick(h){
+  const dmg = v10DotDamage(h);
+  let burst = 0;
+  if ((h.poison || 0) >= V10.st.poisonBurst){
+    burst = Math.round(dmg * .5);
+    h.poison = 0;
+  }
+  v10StCredit(dmg + burst);      // 지속 피해 자체도 상태이상 기여분으로 기록
+  return { dmg, burst };
+}
+/* 경제형 수입 — 라운드당, 레벨 성장 상한 +60%, 6기째부터 50% */
+function v10EconIncome(){
+  const list = (S.monsters || []).filter(m => m.alive && MONSTERS[m.type] && MONSTERS[m.type].income);
+  let total = 0;
+  list.forEach((m, i) => {
+    const base = MONSTERS[m.type].income;
+    const lv = 1 + Math.min(V10.econ.lvlCap, (m.lvl - 1) * V10.econ.lvlPer);
+    let g = base * V10.econ.mul * lv;
+    if (i >= V10.econ.softCap) g *= V10.econ.overMul;
+    total += g;
+  });
+  return Math.round(total);
+}
+/* 보스전 상태이상 증폭 — stAmp 미정의로 보스전이 멈추던 버그 수정 */
+function stAmp(st){
+  if (!st) return 1;
+  let a = 1;
+  if (st.shock) a += .30;
+  if (st.wet) a += .15;
+  if (st.arcane) a += .22;
+  return a;
+}
 
 /* =========================================================
    시작

@@ -2,35 +2,35 @@
   "game": "Lair For Rent: I'm Dungeon Boss",
   "workflow_version": 4,
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
-  "stage": 4,
-  "stage_name": "v0.9 3챕터·저장·BGM·QA 수정",
-  "status": "v0.9 라이브 배포 완료 — 바뀐 부분만 Muse 재검증 대기",
-  "last_updated": "2026-12-13T19:30:00+09:00",
+  "stage": 5,
+  "stage_name": "v1.0 밸런스 — 함정 이미지·타이틀 위계·REBALANCE 반영",
+  "status": "v1.0 라이브 배포 완료 — 바뀐 부분만 Muse 재검증 대기",
+  "last_updated": "2026-12-14T08:10:00+09:00",
   "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v0.9 (2026-12-13, index.html 485,533바이트 / 66파일 / 약 14.7MB, BGM 4곡 포함)",
-  "qa_request": "lair-for-rent/QA_FIXES_v09.md — 바뀐 부분 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
-  "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/30라운드·챕터·무한·저장 복원), Muse = 라이브 빌드 교차 QA",
+  "build": "v1.0 (2026-12-14, index.html 499,098바이트 / 66파일 / 약 15MB, BGM 4곡 포함)",
+  "qa_request": "lair-for-rent/QA_FIXES_v10.md — 이번에 바뀐 3덩어리 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
+  "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/함정 매핑/웨이브·보스전/저장 복원/밸런스 수치), Muse = 라이브 빌드 교차 QA",
   "tasks": [
-    {
-      "id": "B-build-v08",
-      "owner": "Pickle",
-      "status": "done",
-      "task": "모험가 36종(신규 20종 전투 로직)·10라운드·버그 A/B 수정·미니앱/Pages 동시 배포",
-      "result": "완료 — v0.8 배포, Muse 교차 QA로 P1 5건·P2 12건·P3 4건 접수"
-    },
     {
       "id": "B-build-v09",
       "owner": "Pickle",
       "status": "done",
       "task": "본편 3챕터 30라운드+무한 모드·자동 저장/이어하기+영구 도감·BGM 4곡·QA P1 5/P2 12/P3 4 수정, 미니앱+Pages 동시 배포",
-      "result": "완료 — 콘솔/네트워크 오류 0, 챕터 1→2→3→엔딩→무한 R31·저장 복원·BGM 4곡 HTTP 200 검증. 미니앱 pull 바이트 일치(md5 569c66bb…)."
+      "result": "완료 — 콘솔/네트워크 오류 0, 챕터 1→2→3→엔딩→무한 R31·저장 복원·BGM 4곡 HTTP 200 검증."
+    },
+    {
+      "id": "B-build-v10",
+      "owner": "Pickle",
+      "status": "done",
+      "task": "QA 추가 제보 2건(함정 설치 이미지·타이틀 위계/BGM 토글) + REBALANCE.md 핵심안(상태이상 이득 전환·보스 공명·30라운드/경제 밸런스) 반영, 미니앱+Pages 동시 배포",
+      "result": "완료 — 함정 카드/고스트/설치 3곳 traps.webp 좌표 일치, 타이틀 시작 버튼 최우선(390×844 y=503)·소리 첫 탭 켜짐, stAmp 미정의 버그·화염 함정 화상 미적용 수정, 공명/경제/보상/레벨업 수치 반영. 모바일·데스크톱 콘솔·페이지 오류 0."
     },
     {
       "id": "B-qa",
       "owner": "Muse",
       "status": "waiting",
-      "task": "v0.9 라이브 빌드 — QA_FIXES_v09.md 체크리스트(A 새 기능 4종 / B P1 5건 / C P2·P3 / D 회귀)만 재검증",
+      "task": "v1.0 라이브 빌드 — QA_FIXES_v10.md C장(함정 매핑·타이틀 위계/소리·상태이상 체감·공명 표시·경제 상한)만 재검증 + v0.9 회귀",
       "result": ""
     }
   ],
