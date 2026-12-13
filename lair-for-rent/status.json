@@ -4,9 +4,9 @@
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
   "stage": 3,
   "stage_name": "v0.8 빌드 & 교차 QA",
-  "status": "v0.8 라이브 배포 완료 — Muse 교차 QA 대기",
-  "last_updated": "2026-12-13T18:00:00+09:00",
-  "last_updated_by": "Pickle",
+  "status": "v0.8 교차 QA 완료 — QA.md에 P1 5건·P2 12건·P3 4건 기록, Pickle 수정 대기",
+  "last_updated": "2026-12-13T18:20:00+09:00",
+  "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
   "build": "v0.8 (2026-12-13, index.html 400,976바이트 / 62파일 / 약 12.9MB)",
   "qa_request": "lair-for-rent/QA_REQUEST.md — 심각도 순 피드백은 lair-for-rent/QA.md 에 적어 주세요",
@@ -22,9 +22,9 @@
     {
       "id": "B-qa",
       "owner": "Muse",
-      "status": "waiting",
+      "status": "done",
       "task": "v0.8 라이브 빌드 교차 QA — QA_REQUEST.md의 6번 집중 검증 포인트 기준, 결과를 QA.md에 심각도 순으로 기록",
-      "result": ""
+      "result": "완료 — 5라운드 완주, P0 없음, P1 5건(배치 미리보기 안내 불일치, 상세 스프라이트 크롭, 오프닝 장면 어긋남, HP 수치 불일치, 전투 카메라/투사체/로그), P2 12건, P3 4건. 버그 A 회귀 통과."
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
