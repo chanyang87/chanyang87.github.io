@@ -1396,6 +1396,215 @@ a.kofi{text-decoration:none;display:flex}
   image-rendering:pixelated;filter:brightness(1.2) saturate(1.15) opacity(.85)}
 .trapico.big{background:none!important;display:inline-flex;align-items:center;justify-content:center;min-width:72px}
 
+
+/* ===== v0.9 ===== */
+/* ============================================================
+   v0.9 — 3챕터 30라운드 · 무한 모드 · 자동 저장 · BGM · QA 수정
+   ============================================================ */
+
+/* ---------- 타이틀: 모드 선택 · 이어하기 · 수집 기록 ---------- */
+.round-pick{flex-wrap:wrap;justify-content:center;max-width:100%}
+.round-pick button{font-size:11px;padding:6px 10px}
+.title-mode-note{font-family:'Galmuri11';font-size:10.5px;color:#cbbfe3;text-align:center;line-height:1.5;
+  background:#1a1428;border:1px solid #3a2d52;border-radius:7px;padding:6px 9px;width:100%}
+.title-mode-note b{color:var(--gold2)}
+.title-rec{width:100%;display:flex;flex-direction:column;gap:4px;font-family:'Galmuri11';font-size:9.5px;
+  color:#b3a5cf;text-align:center;line-height:1.5}
+.title-rec .recrow{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+.title-rec .recchip{display:inline-flex;align-items:center;gap:3px;border:1px solid #3a2d52;background:#171126;
+  border-radius:999px;padding:2px 7px;color:#cfc2e6}
+.title-rec .recchip b{color:var(--gold2);font-family:'JetBrains Mono';font-size:9.5px}
+.title-rec .recchip.done{border-color:#3f7a55;background:#12241a;color:#9ff0bb}
+.title-rec .recchip.done b{color:#c9ffdc}
+#btnResume{border-color:#3f7a55;background:linear-gradient(#1d3b2a,#12241a);color:#c9ffdc}
+#btnResume small{display:block;font-family:'Galmuri11';font-size:9px;color:#9ff0bb;margin-top:2px}
+
+/* 바람 속성 — 청록/에메랄드로 선명화 (P3-2) */
+.el-wind{color:#34d399;background:#052a20}
+.mwrap.elv-wind .elglow{opacity:.72}
+
+/* ---------- 타이틀: 30라운드 안내용 ---------- */
+#screen-title .title-actions{gap:7px}
+
+/* ---------- 챕터 돌파 연출 ---------- */
+.chap-clear{display:flex;flex-direction:column;gap:9px;text-align:center;align-items:center}
+.chap-clear .cc-badge{font-family:'Galmuri11';font-size:11px;color:#241804;background:var(--gold);
+  border-radius:999px;padding:3px 12px;letter-spacing:.08em}
+.chap-clear h2{margin:0;font-family:'Galmuri11';font-size:20px;color:#ffe9b8;text-shadow:0 2px 0 #6b4a14}
+.chap-clear .cc-sub{font-size:11.5px;color:#d2c7e8;line-height:1.6}
+.chap-clear .cc-next{border:1px solid #4a3a63;background:#1a1428;border-radius:8px;padding:8px 10px;
+  font-size:11px;color:#e6dcf5;line-height:1.6;width:100%}
+.chap-clear .cc-next b{color:var(--gold2)}
+.chap-clear .cc-bonus{font-family:'Galmuri11';font-size:12px;color:#9ff0bb}
+
+/* ---------- HUD: 모드 표시 ---------- */
+.tb-round{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tb-round .mode{font-family:'Galmuri11';font-size:9.5px;color:#241804;background:var(--gold);
+  border-radius:999px;padding:1px 6px;letter-spacing:-.01em}
+.tb-round .mode.endless{background:#7fd0ff;color:#06202e}
+
+/* ---------- 계산 보정 표기 ---------- */
+.plus{color:#9ff0bb;font-family:'JetBrains Mono';font-size:9px;font-style:normal}
+.minus{color:#ff9b8a;font-family:'JetBrains Mono';font-size:9px;font-style:normal}
+.statgrid .calc{grid-column:1/-1;font-size:9.5px;color:#b3a5cf;line-height:1.5}
+.statgrid .calc b{color:#ffe3a6}
+.mcard .st .plus{font-size:7px}
+
+/* ---------- 배치 미리보기: 고정선·비용 배지 ---------- */
+.tile.summontile .ghostring{box-shadow:0 0 0 2px #ffd76a inset,0 0 14px #ffd76a99}
+.ghostbadge .gb-lead{color:#ffe9a8}
+.tile .ghost{opacity:.92}
+
+/* ---------- 웨이브: 전체 보기 / 추적 ---------- */
+.zoomside button.wd{font-size:8.5px;letter-spacing:-.04em}
+.mapzone .mapview{background:#05040a}
+.mapzone.wave .mapview{min-height:200px}
+
+/* 투사체 시인성 */
+.projimg{width:34px!important;height:34px!important;margin:-17px 0 0 -17px!important;
+  filter:drop-shadow(0 0 5px #fff8) drop-shadow(0 0 9px #ffd76a66) drop-shadow(0 2px 3px #000c)!important;
+  z-index:12!important}
+.projimg::after{content:"";position:absolute;inset:26%;border-radius:50%;
+  background:radial-gradient(circle,#fff6 0%,transparent 70%);pointer-events:none}
+.muzzle{width:26px;height:26px;margin:-13px 0 0 -13px}
+
+/* 피해 숫자 — 스태거·가독성 */
+.dmg{z-index:13;text-shadow:0 1px 2px #000,0 0 6px #0009;font-weight:700}
+.dmg.vs-mon{color:#ffe066}
+.dmg.vs-hero{color:#ff8f8f}
+.dmg.heal{color:#8ef0b0}
+
+/* ---------- 전투 로그 ---------- */
+.mapzone .wavelog{height:84px;max-height:84px;font-size:9.5px}
+.mapzone.wave .maphint{bottom:120px}
+
+/* ---------- 몬스터 스프라이트: background-position 단일 프레임(P1-2) ----------
+   큰 아틀라스(528×15000)를 <img>로 늘려 자르면 브라우저 래스터화에서 프레임이
+   반 칸씩 밀려 두 줄이 겹쳐 보였다. 배경 좌표 방식은 크기와 무관하게 정확하다. */
+.mwrap{--elc:#fff}
+.mwrap .msp{aspect-ratio:132/150;height:100%;width:auto;max-width:100%;overflow:hidden;
+  background-repeat:no-repeat;image-rendering:pixelated}
+.mcard .mv .mwrap{height:100%}
+.mrow .mrowsp .mwrap{height:100%;width:auto}
+.sheet .mon-drawer .mcard .mv{height:42px}
+.codex .cardx .mwrap{height:38px;width:auto}
+.tile .mon .mwrap,.monactor .mwrap{height:100%;width:auto}
+
+/* ---------- 몬스터 드로어: 속성 스크롤 힌트 · 이름 말줄임 ---------- */
+.elwrap{position:relative;flex:0 0 auto}
+.elwrap::after{content:"";position:absolute;right:0;top:0;bottom:2px;width:26px;pointer-events:none;
+  background:linear-gradient(90deg,#17112600,#171126f5 70%)}
+.elwrap .elarrow{position:absolute;right:2px;top:50%;transform:translateY(-50%);z-index:2;
+  font-family:'Galmuri11';font-size:13px;color:#ffd76a;pointer-events:none;
+  text-shadow:0 1px 2px #000;animation:elarrowpulse 1.6s ease-in-out infinite}
+.elwrap.atend .elarrow,.elwrap.atend::after{display:none}
+@keyframes elarrowpulse{0%,100%{opacity:.35;transform:translate(0,-50%)}
+  50%{opacity:1;transform:translate(2px,-50%)}}
+.mcard .nm{min-width:0}
+.mcard .nm > span{min-width:0;font-size:7.8px;letter-spacing:-.03em}
+.sheet.mon-sheet{max-height:72vh}
+.sheet.wide{max-width:600px}
+
+/* ---------- 함정 드로어: 구매형 vs 설치형 구분 ---------- */
+.trapbuy{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.trapbuy .tcard2{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid #6b5230;
+  background:linear-gradient(#282038,#181126);border-radius:8px;padding:7px 6px;position:relative;
+  color:#ffe9b8}
+.trapbuy .tcard2.on{border-color:var(--gold);box-shadow:0 0 12px #e8b75566;background:#3a2c15}
+.trapbuy .tcard2.poor{opacity:.45}
+.trapbuy .tcard2 .trapico{width:40px;height:40px}
+.trapbuy .tcard2 .nm{display:flex;width:100%;justify-content:space-between;align-items:baseline;
+  font-family:'Galmuri11';font-size:10px}
+.trapbuy .tcard2 .nm b{font-family:'JetBrains Mono';font-size:10px;color:var(--gold2)}
+.trapbuy .tcard2 .eff{font-size:9px;color:#d8cbf0;line-height:1.35;text-align:center}
+.trapbuy .tcard2 .bd{position:absolute;top:-7px;left:6px;font-family:'Galmuri11';font-size:7.5px;
+  background:var(--gold);color:#241804;border-radius:999px;padding:1px 6px}
+.trapset .tcard{border:1px dashed #5b477a}
+.trapset .tcard::after{content:"설치형";position:absolute;right:5px;top:4px;font-family:'Galmuri11';
+  font-size:7px;color:#b9abce;border:1px solid #5b477a;border-radius:999px;padding:0 4px;background:#0f0b18cc}
+.trapset .tcard .who{font-size:9.5px;color:#cfc2e6;line-height:1.3}
+.trapset .tcard .fxicon.who-ico{filter:none}
+.sheet .mnote{font-size:10.5px;color:#c2b4da;line-height:1.55}
+
+/* ---------- 구인공고: 이력서 3장 한눈에 ---------- */
+.resumes{display:grid;grid-template-columns:1fr;gap:7px;overflow:visible;padding:2px 0 4px}
+.resume{flex:none;width:100%;padding:7px;gap:5px}
+.resume .rdot{width:58px;height:66px;flex:0 0 58px}
+.resume .rbody{gap:7px}
+.resume .rstats{grid-template-columns:repeat(4,1fr);font-size:9.5px;padding:3px 5px}
+.resume .rtrait{font-size:9.5px;padding:3px 5px}
+.resume .rname{font-size:12px}
+@media (min-width:600px){
+  .resumes{grid-template-columns:repeat(3,1fr)}
+  .resume .rdot{width:52px;height:60px;flex:0 0 52px}
+  .resume .rname{font-size:11px}
+  .resume .rstats{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- 보스전: 상대 카드 · HP바 시인성 ---------- */
+.pf .nm{background:#0a0714c4;border:1px solid #ffffff1f;border-radius:5px;padding:1px 5px;
+  font-size:clamp(7px,1.7vw,11px)}
+.pf .hp{width:min(92px,100%);height:7px;border-color:#000a;box-shadow:0 0 0 1px #ffffff14,0 1px 3px #000b}
+.pf .hp i{background:linear-gradient(#b6ffce,#37b469)}
+.pf.sel .nm{background:#2a2011e8;border-color:var(--gold);color:#ffe9b8}
+.pf .stb{min-height:14px}
+.battle-note{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:8;
+  font-family:'Galmuri11';font-size:9px;color:#ffd7a1;background:#1a0d0dcc;border:1px solid #6b2b2b;
+  border-radius:999px;padding:3px 9px;white-space:nowrap;pointer-events:none}
+
+/* ---------- 엔딩·결산 ---------- */
+.end-total{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.end-total div{background:#1a1428;border:1px solid #332850;border-radius:6px;padding:5px 7px;
+  font-size:9.5px;color:#cbbfe4}
+.end-total b{display:block;font-family:'JetBrains Mono';font-size:12px;color:var(--gold2);margin-top:1px}
+.ending-btns .btn.endless{order:-1;background:linear-gradient(#2a4a6a,#16293d);border-color:#7fd0ff;
+  color:#d6f1ff;text-shadow:0 1px 0 #0b1a26}
+.ending-btns .btn.kofi{order:9;font-size:10.5px;padding:7px;opacity:.82;border-color:#3a2d52;color:#b9abce}
+.ending-btns .btn.feedback{order:8;font-size:10.5px;padding:7px;opacity:.85}
+.round-totals{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-family:'JetBrains Mono';
+  font-size:10px;color:#cbbfe4}
+.round-totals span{background:#1a1428;border:1px solid #332850;border-radius:999px;padding:2px 8px}
+.round-totals b{color:var(--gold2)}
+.chap-line{text-align:center;font-family:'Galmuri11';font-size:10px;color:#9ff0bb}
+
+/* ---------- 황금 고블린: 카운트다운 ---------- */
+.gg-timer{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums;min-width:56px;
+  justify-content:center}
+.gg-timer b{font-size:17px;letter-spacing:.01em;min-width:34px;text-align:right}
+.gg-timer .unit{font-size:9px;color:#ffd76a}
+.gg-timer.done b{color:#ffb3a8}
+.gg-field #ggMob{will-change:left,top}
+
+/* ---------- 레이아웃: 여백 축소 · 오프닝 버튼 ---------- */
+#screen-cut{height:100vh;height:100dvh;min-height:0}
+#screen-cut.active{display:flex;flex-direction:column}
+#screen-cut .cut-scene{flex:1 1 auto;min-height:0}
+#screen-cut .cut-ui{flex:0 0 auto;padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,#07050c00 0%,#07050c 26%,#07050c 100%);align-items:center}
+#screen-cut .cut-ui .btn{padding:9px 12px;font-size:12px}
+#screen-cut .cut-tip{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.mapzone{padding:4px 4px 0}
+.dockwrap{padding:4px 5px calc(5px + var(--pad-b))}
+.bosschip{left:8px;top:auto;bottom:34px;max-width:62%}
+.mapzone.wave .bosschip{display:none}
+.build-main{padding:0}
+
+/* ---------- 드로어 공통 ---------- */
+.sheet h3{font-size:14.5px}
+.mrow .mrowsp{background:#0f0b17}
+
+/* ---------- 저장 안내 ---------- */
+.saveflash{position:fixed;right:10px;top:calc(52px + env(safe-area-inset-top,0px));z-index:120;
+  font-family:'Galmuri11';font-size:9px;color:#c9ffdc;background:#12241ae8;border:1px solid #3f7a55;
+  border-radius:999px;padding:3px 9px;pointer-events:none;opacity:0;transition:opacity .3s}
+.saveflash.show{opacity:1}
+
+/* 다음 침입자 — 정면 아틀라스 단일 프레임 */
+.nextwave .nwfront{display:inline-flex;width:26px;height:26px;flex:0 0 26px;border-radius:4px;
+  overflow:hidden;background:#0f0b17;border:1px solid #332850;align-items:center;justify-content:center}
+.nextwave .nwfront .hfront{width:100%;height:auto;border-radius:3px}
+.panel .nextwave{min-height:28px}
+
 </style>
 </head>
 <body>
@@ -1406,7 +1615,7 @@ a.kofi{text-decoration:none;display:flex}
     <div class="title-wrap">
       <div class="logo">
         <img class="logo-img" src="assets/logo_title.webp" alt="LAIR FOR RENT — I'm Dungeon Boss">
-        <p>리어 포 렌트 : 아엠 던전보스 · v0.8</p>
+        <p>리어 포 렌트 : 아엠 던전보스 · v0.9</p>
       </div>
       <div class="title-art">
         <img class="b1" src="assets/boss_golem_back.webp" alt="">
@@ -1415,13 +1624,15 @@ a.kofi{text-decoration:none;display:flex}
         <div class="artlabel">내 던전에 왜 왔니?</div>
       </div>
       <div class="round-pick" id="roundPick">
-        <button data-r="10" class="on">10라운드 (기본)</button>
-        <button data-r="5">5라운드 (짧게)</button>
+        <button data-r="30" data-mode="main" class="on">본편 · 3챕터 (30라운드)</button>
+        <button data-r="5" data-mode="tutorial">튜토리얼 · 짧게 (5라운드)</button>
       </div>
       <div class="title-actions">
+        <button class="btn" id="btnResume" style="display:none">💾 이어하기</button>
         <button class="btn gold" id="btnGacha">🎰 무료 보스 가챠 뽑기</button>
       </div>
-      <div class="title-note"><b style="color:#ffe3a6">몬스터 100종 · 모험가 36종 · 10라운드 · 보스 14종</b><br>던전을 넓히고, 사거리를 계산해 몬스터를 배치하라.<br>마지막에 남는 건 나의 보스방이다.</div>
+      <div class="title-note" id="titleNote"><b style="color:#ffe3a6">본편 · 3챕터 30라운드</b><br>던전을 넓히고, 사거리를 계산해 몬스터를 배치하라.<br>마지막에 남는 건 나의 보스방이다.</div>
+      <div class="title-rec" id="titleRec"></div>
     </div>
   </section>
 
@@ -1446,8 +1657,8 @@ a.kofi{text-decoration:none;display:flex}
         <div id="biBreath" style="font-size:12px;color:#b9abce"></div>
       </div>
       <div class="gacha-actions">
-        <button class="btn gold" id="btnRollBoss">🎲 보스 소환</button>
-        <button class="btn ghost" id="btnStartRun" disabled>이 보스로 던전 시작</button>
+        <button class="btn ghost" id="btnRollBoss">🎲 보스 소환</button>
+        <button class="btn gold" id="btnStartRun" disabled>▶ 이 보스로 던전 시작</button>
       </div>
     </div>
   </section>
@@ -1493,7 +1704,7 @@ a.kofi{text-decoration:none;display:flex}
   <section id="screen-build" class="screen">
     <div class="topbar">
       <div class="tb-gold"><span class="coin"></span><span id="hudGold">0</span></div>
-      <div class="tb-round">라운드 <b id="hudRound">1</b>/<span id="hudMax">5</span></div>
+      <div class="tb-round"><span class="mode" id="hudMode">챕터 1</span> · 라운드 <b id="hudRound">1</b>/<span id="hudMax">30</span></div>
       <div class="tb-spacer"></div>
       <div class="tb-rep">명성 <b id="hudRep">0</b></div>
       <button class="tb-btn" id="btnSound" title="소리">🔊</button>
@@ -1520,7 +1731,7 @@ a.kofi{text-decoration:none;display:flex}
           <div class="zoomside">
             <button id="zoomIn" title="확대">＋</button>
             <button id="zoomOut" title="축소">－</button>
-            <button id="zoomFit" class="wd" title="전체 보기">전체</button>
+            <button id="zoomFit" class="wd" title="던전 전체 맞춤">맞춤</button>
             <button id="camToggle" class="wd on" title="선두 용사 자동 추적">📷</button>
           </div>
           <div class="maphint" id="mapHint">드래그로 이동 · 타일 탭</div>
@@ -1612,7 +1823,7 @@ a.kofi{text-decoration:none;display:flex}
   <div class="gg-box">
     <div class="gg-top">
       <div class="gg-title">💰 황금 고블린 난입!</div>
-      <div class="gg-timer" id="ggTimerBox"><b id="ggTime">7.0</b>초</div>
+      <div class="gg-timer" id="ggTimerBox"><b id="ggTime">10.0</b><span class="unit" id="ggUnit">초</span></div>
     </div>
     <div class="gg-field" id="ggField">
       <div id="ggMob" role="img" aria-label="황금 고블린"><img src="assets/npc_goldgoblin_walk.webp" alt=""></div>
@@ -2202,7 +2413,7 @@ function heroScale(){
 /* ---------- 상태 ---------- */
 const S = {
   phase: 'title',
-  maxRounds: 10,
+  maxRounds: 30,
   round: 1,
   gold: START_GOLD,
   rep: 0,
@@ -2398,6 +2609,7 @@ function openModal(html, lock = true){
 function closeModal(){
   clearTimeout(slotTimer);
   $('#sheet').classList.remove('wide');
+  $('#sheet').classList.remove('mon-sheet');
   $('#modal').classList.remove('show');
   $('#modal').dataset.lock = '0';
   if (!(S.buyMon && S.phase === 'build')) clearHighlights();
@@ -2787,9 +2999,14 @@ function paintTerrain(){
       if (!isFloor(x, y + 1)) shade(x, y, 'S', .26, 8);
       if (!isFloor(x - 1, y)) shade(x, y, 'W', .3, 9);
       if (!isFloor(x + 1, y)) shade(x, y, 'E', .3, 9);
-      ctx.fillStyle = 'rgba(0,0,0,.11)';
-      if (isFloor(x + 1, y)) ctx.fillRect(PX(x) + T - 1, PY(y), 1, T);
-      if (isFloor(x, y + 1)) ctx.fillRect(PX(x), PY(y) + T - 1, T, 1);
+      if (isFloor(x + 1, y)){
+        ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(PX(x) + T - 2, PY(y), 2, T);
+        ctx.fillStyle = 'rgba(255,240,205,.13)'; ctx.fillRect(PX(x) + T - 1, PY(y), 1, T);
+      }
+      if (isFloor(x, y + 1)){
+        ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(PX(x), PY(y) + T - 2, T, 2);
+        ctx.fillStyle = 'rgba(255,240,205,.13)'; ctx.fillRect(PX(x), PY(y) + T - 1, T, 1);
+      }
     } else {
       const X = PX(x), Y = PY(y);
       ctx.fillStyle = 'rgba(0,0,0,.5)';
@@ -2853,7 +3070,12 @@ function renderAll(){
   for (const c of S.cells.values()) renderCell(c.x, c.y);
   const hg = $('#hudGold'); if (hg) hg.textContent = Math.round(S.gold);
   const hr = $('#hudRound'); if (hr) hr.textContent = S.round;
-  const hm = $('#hudMax'); if (hm) hm.textContent = S.maxRounds;
+  const hm = $('#hudMax'); if (hm) hm.textContent = (S.mode === 'endless') ? '∞' : S.maxRounds;
+  const hmd = $('#hudMode');
+  if (hmd){
+    hmd.textContent = hudModeText(S.round);
+    hmd.classList.toggle('endless', S.mode === 'endless');
+  }
   const hp = $('#hudRep'); if (hp) hp.textContent = S.rep;
   const dl = $('#dimLabel'); if (dl) dl.textContent = `${S.w}×${S.h}`;
   const ed = $('#exDim'); if (ed) ed.textContent = `${S.w}×${S.h}`;
@@ -2882,10 +3104,10 @@ function renderCell(x, y){
       timg.className = 'trapimg';
       el.appendChild(timg);
       timg.dataset.t = trapType;
-      timg.style.backgroundPosition = fxPos(GTRAP_IDX[(TRAPS[trapType].fx) || 'bonespike']);
+      timg.style.backgroundPosition = trapPos(TRAPS[trapType].img);
     } else if (timg.dataset.t !== trapType){
       timg.dataset.t = trapType;
-      timg.style.backgroundPosition = fxPos(GTRAP_IDX[(TRAPS[trapType].fx) || 'bonespike']);
+      timg.style.backgroundPosition = trapPos(TRAPS[trapType].img);
       timg.classList.remove('on');
     }
   } else if (timg) timg.remove();
@@ -2998,7 +3220,7 @@ function showPreview(x, y){
     img.innerHTML = monSpr(sm ? sm.type : S.moveMon.type, null, sm ? sm.el : (S.moveMon && S.moveMon.el));
   } else {
     img.classList.add('ghosttrap');
-    img.style.backgroundPosition = fxPos(GTRAP_IDX[TRAPS[S.buyTrap].fx] || 12);
+    img.style.backgroundPosition = trapPos(TRAPS[S.buyTrap].img);
   }
   el.appendChild(img);
   /* 타일 바로 위/아래 안내 배지 — 미리보기와 소환 확정을 한눈에 구분한다 */
@@ -3082,6 +3304,8 @@ function isPreviewAt(x, y){
 /* 모바일 1번째 탭: 소환하지 않고 고스트+사거리만 보여준다 */
 function previewAt(x, y){
   S.previewMode = 'tap';
+  /* 첫 탭에서 반드시 '미리보기 상태'로 들어간다 — 두 번째 탭이 확정이 된다 */
+  S.preview = { x, y };
   showPreview(x, y);
   const mh = $('#mapHint');
   if (mh) mh.classList.add('cta');
@@ -3152,8 +3376,8 @@ function viewSize(){
 function fitView(animate){
   const { w: vw, h: vh } = viewSize();
   const ww = S.w * T, wh = S.h * T;
-  const padL = 8, padR = 8, padV = 8;
-  const s = Math.min((vw - padL - padR) / ww, (vh - padV * 2) / wh, 2.2);
+  const padL = 4, padR = 4, padV = 4;
+  const s = Math.min((vw - padL - padR) / ww, (vh - padV * 2) / wh, 3.4);
   S.zoom = Math.max(.12, s);
   S.autoZoom = true;
   S.tx = padL + (vw - padL - padR - ww * S.zoom) / 2;
@@ -3235,7 +3459,8 @@ function initMapEvents(){
     const p = cellFromPoint(e.clientX, e.clientY);
     if (!p) return;
     if (S.buyMon || S.buyTrap || S.moveMon || S.buyHire != null){
-      if (previewableCell(p.x, p.y)){ S.previewMode = 'hover'; showPreview(p.x, p.y); }
+      if (Date.now() > v9HoverHold && previewableCell(p.x, p.y) &&
+          !(isPreviewAt(p.x, p.y) && S.previewMode === 'tap')){ S.previewMode = 'hover'; showPreview(p.x, p.y); }
     } else if (S.tool === 'inspect'){
       const c = cell(p.x, p.y);
       if (c && c.monster) highlightRange(c.monster.x, c.monster.y, c.monster.range);
@@ -3263,16 +3488,7 @@ function initMapEvents(){
   $('#zoomIn').addEventListener('click', () => { SFX.tap(); zoomBy(1.25); });
   $('#zoomOut').addEventListener('click', () => { SFX.tap(); zoomBy(.8); });
   $('#zoomFit').addEventListener('click', () => { SFX.tap(); fitView(true); });
-  $('#camToggle').addEventListener('click', () => {
-    S.camera = !S.camera;
-    const b = $('#camToggle');
-    b.classList.toggle('on', S.camera);
-    b.textContent = S.camera ? '📷' : '🎯';
-    b.title = S.camera ? '선두 용사 자동 추적 ON' : '자동 추적 OFF';
-    SFX.tap();
-    toast(S.camera ? '카메라: 선두 용사 자동 추적' : '카메라: 고정 (드래그로 이동)');
-    updateCamera();
-  });
+  $('#camToggle').addEventListener('click', () => setCamMode(!S.camera));
 }
 window.addEventListener('resize', () => {
   if (!mapviewEl || !mapviewEl.offsetWidth) return;
@@ -3443,7 +3659,7 @@ function hintForTool(){
     return `<b>${MONSTERS[S.moveMon.type].name}</b> 이동 중 — 옮길 빈 길(+)을 탭하면 미리보기, 한 번 더 탭하면 0G로 이동합니다.`;
   }
   if (S.tool === 'inspect') return '몬스터를 탭하면 <b>사거리</b>·스탯을 볼 수 있습니다. 그 창에서 <b>📍 위치 이동</b>도 가능.';
-  if (S.tool === 'dig') return `벽 탭 → 길 파기 <b>${DIG_COST}G</b> · 길 탭 → 메우기 <b>+${FILL_REFUND}G</b>`;
+  if (S.tool === 'dig') return `벽 탭 → 길 파기 <b>${DIG_COST}G</b> · 길 탭 → 메우기 <b>+${FILL_REFUND}G</b> <span style="color:#9a8cb8">(파기 ${DIG_COST}G의 50% 환불)</span>`;
   if (S.tool === 'monster') return S.buyHire != null && S.hired[S.buyHire]
     ? `🎫 <b>${MONSTERS[S.hired[S.buyHire].type].name}</b> 배치 대기 — 길(+)을 두 번 탭하면 0G로 소환됩니다`
     : S.buyMon
@@ -3825,6 +4041,10 @@ function startRoundAttempt(){
 /* ---------- 칸 조작 ---------- */
 function onCell(x, y){
   if (S.phase !== 'build') return;
+  /* 같은 칸 중복 이벤트(합성 클릭·연속 pointerup)를 한 번의 탭으로 본다 */
+  const v9Now = Date.now();
+  if (x === v9TapCell.x && y === v9TapCell.y && v9Now - v9TapCell.t < 70) return;
+  v9TapCell = { x, y, t: v9Now };
   const c = cell(x, y); if (!c) return;
   const isEnt = x === S.entr.x && y === S.entr.y, isExit = x === S.exit.x && y === S.exit.y;
 
@@ -3840,6 +4060,16 @@ function onCell(x, y){
       SFX.dig();
     } else {
       if (S.gold < DIG_COST){ SFX.deny(); toast('골드가 부족합니다'); return; }
+      /* 입구와 이어지지 않은 칸은 한 번 더 확인 — 한 번 더 탭하면 그대로 판다 */
+      if (!v9ConnectedNewDig(x, y)){
+        const key = K(x, y);
+        if (v9DigWarn.key !== key || Date.now() - v9DigWarn.t > 4000){
+          v9DigWarn = { key, t: Date.now() };
+          SFX.deny();
+          toast('이 칸은 아직 <b>입구와 이어지지 않았습니다</b><br>한 번 더 탭하면 그대로 팝니다 (연결 가이드 참고)');
+          return;
+        }
+      }
       c.floor = true; S.gold -= Math.round(DIG_COST * (S.relics.pick ? .7 : 1)); SFX.dig();
     }
     markTerrainDirty();
@@ -3861,7 +4091,7 @@ function onCell(x, y){
     const cost = hire ? 0 : monCost(type, S.buyEl || MONSTERS[type].el);
     if (!hire && S.gold < cost){ SFX.deny(); toast('골드가 부족합니다'); return; }
     /* 1번째 탭 = 미리보기, 같은 칸 2번째 탭 = 확정 소환 */
-    if (!isPreviewAt(x, y)){ previewAt(x, y); return; }
+    if (!isPreviewAt(x, y) || S.previewMode === 'hover'){ previewAt(x, y); return; }
     S.gold -= cost;
     if (hire){
       /* 채용 몬스터는 채용 당시 속성(hire.el || 기본 속성)을 그대로 유지한다 */
@@ -3876,7 +4106,7 @@ function onCell(x, y){
     } else {
       placeMonster(x, y, type, null, { el: S.buyEl || MONSTERS[type].el });
     }
-    dropGhosts(); S.preview = null;
+    dropGhosts(); S.preview = null; v9HoverHold = Date.now() + 900;
     SFX.build();
     renderAll(); renderSide(); updateStartbar(); refreshHint();
     highlightRange(x, y, MONSTERS[type].range);
@@ -3899,11 +4129,12 @@ function onCell(x, y){
     const cost = trapCost(S.buyTrap);
     if (S.gold < cost){ SFX.deny(); toast('골드가 부족합니다'); return; }
     /* 1번째 탭 = 미리보기, 같은 칸 2번째 탭 = 확정 설치 */
-    if (!isPreviewAt(x, y)){ previewAt(x, y); return; }
+    if (!isPreviewAt(x, y) || S.previewMode === 'hover'){ previewAt(x, y); return; }
     S.gold -= cost;
     const t = { type: S.buyTrap, x, y };
     c.trap = t; S.traps.push(t);
-    dropGhosts(); S.preview = null;
+    dropGhosts(); S.preview = null; clearHighlights(); v9HoverHold = Date.now() + 900;
+    renderCell(x, y);
     SFX.build();
     renderAll(); renderSide(); updateStartbar(); refreshHint();
     summonFx(x, y, t.type);
@@ -3933,13 +4164,13 @@ function moveMonsterTo(x, y, c){
     toast(!c.floor ? '벽에는 옮길 수 없습니다 — 빈 길(+)을 탭하세요' : '이미 무언가 있는 칸입니다');
     return;
   }
-  if (!isPreviewAt(x, y)){ previewAt(x, y); return; }
+  if (!isPreviewAt(x, y) || S.previewMode === 'hover'){ previewAt(x, y); return; }
   const from = cell(m.x, m.y);
   if (from && from.monster === m) from.monster = null;
   m.x = x; m.y = y;
   c.monster = m;
   S.moveMon = null;
-  dropGhosts(); S.preview = null;
+  dropGhosts(); S.preview = null; v9HoverHold = Date.now() + 700;
   clearHighlights();
   SFX.build();
   const mh = $('#mapHint'); if (mh){ mh.classList.remove('cta'); mh.textContent = '드래그로 이동 · 타일 탭'; }
@@ -4165,10 +4396,7 @@ function openBossReroll(){
 }
 $('#sideSkillBtn').addEventListener('click', useBossSkill);
 $('#sideStartRound').addEventListener('click', startRoundAttempt);
-$('#btnSound').addEventListener('click', () => {
-  muted = !muted;
-  $('#btnSound').textContent = muted ? '🔇' : '🔊';
-});
+$('#btnSound').addEventListener('click', () => toggleSound());
 $('#btnHelp').addEventListener('click', () => {
   openModal(`
     <h3>던전 운영 매뉴얼<button class="x" onclick="closeModal()">✕</button></h3>
@@ -4193,7 +4421,12 @@ $('#btnHelp').addEventListener('click', () => {
     <p><b>10.</b> <b>도감</b> — [도감] 아이콘에서 100종의 능력치·역할·속성 상성을 한눈에 본다. <b>보유 덱</b>에서는 대기·배치 몬스터를 관리한다.</p>
     <p><b>11.</b> <b>모험가 36종 · 10라운드</b> — 1라운드의 풋내기부터 10라운드의 전설·왕국 근위대장까지 36종이 차례로 몰려온다.
       마법사·궁수·머스킷총병·표창 닌자는 <b>멀리서 쏘고</b>, 여사제·수녀·치유 영웅은 <b>아군을 치료하고 보호막</b>을 두르며,
-      던전 공병은 <b>함정을 해체</b>하고 보물 사냥꾼은 <b>골드를 털어 간다</b>. 그들을 보스방까지 들이지 않는 것이 목표다.</p>`, false);
+      던전 공병은 <b>함정을 해체</b>하고 보물 사냥꾼은 <b>골드를 털어 간다</b>. 그들을 보스방까지 들이지 않는 것이 목표다.</p>
+    <p><b>12.</b> <b>본편 3챕터 30라운드</b> — 챕터 1(1~10R·최대 5×5) → 챕터 2(11~20R·확장 7×7 해금) → 챕터 3(21~30R·왕국 토벌대).
+      10·20·30R은 챕터 마지막 라운드로, 돌파하면 보너스 골드와 스킬 충전을 받고 던전을 그대로 이어받습니다.
+      30R 클리어 후에는 <b>무한 모드</b>로 이어져 패배할 때까지 최고 라운드를 노립니다. 타이틀에서 <b>튜토리얼 5라운드</b>를 고를 수도 있습니다.</p>
+    <p><b>13.</b> <b>자동 저장</b> — 매 라운드를 마칠 때마다 진행이 저장됩니다. 타이틀의 <b>「이어하기」</b>로 바로 복귀할 수 있고,
+      도감·보스 클리어 기록은 <b>영구 저장</b>됩니다. 소리는 상단 <b>🔊</b>로 BGM·효과음을 함께 끕니다(장면마다 BGM 4곡이 바뀝니다).</p>`, false);
 });
 /* =========================================================
    웨이브
@@ -4791,6 +5024,7 @@ function monsterTick(){
         const bar = el && el._mon && el._mon.querySelector('.hp i');
         if (bar) bar.style.width = Math.max(0, hurt.hp / hurt.maxhp * 100) + '%';
         m.cd2 = Math.round(1400 / (m.spd || 1) / 110);
+        logSkirmish(`💚 <b>${def.name}</b> → <b>${hurt.name}</b> ${heal} 회복`);
         SFX.coin();
         continue;
       }
@@ -5297,7 +5531,7 @@ function openGoldenGoblin(){
   let acc = 0, hits = 0, running = true, prevX = 0;
   const size = 86, sizeH = 104;
   $('#ggGold').textContent = '0';
-  $('#ggTime').textContent = '7.0';
+  $('#ggTime').textContent = '10.0';
   timerBox.classList.remove('hot');
 
   const fw = () => field.clientWidth || 320;
@@ -5312,8 +5546,8 @@ function openGoldenGoblin(){
   }
   place();
   const started = performance.now();
-  const END = 7000;
-  const jumpTimer = setInterval(() => { if (running) place(); }, 420);
+  const END = 10000;
+  const jumpTimer = setInterval(() => { if (running) place(); }, 520);
   const tickTimer = setInterval(() => {
     const left = Math.max(0, (END - (performance.now() - started)) / 1000);
     $('#ggTime').textContent = left.toFixed(1);
@@ -5350,7 +5584,9 @@ function openGoldenGoblin(){
     running = false;
     clearInterval(jumpTimer); clearInterval(tickTimer);
     timerBox.classList.remove('hot');
-    $('#ggTime').textContent = '종료';
+    $('#ggTime').textContent = '0.0';
+    const gu = $('#ggUnit'); if (gu) gu.style.display = 'none';
+    timerBox.classList.add('done');
     field.classList.add('done');
     mob.classList.add('flee');
     mob.style.left = (fw() + 30) + 'px';
@@ -5431,6 +5667,7 @@ function startBossBattle(party){
   renderBattle();
   blog(`<b>${b.name}</b>이(가) 자세를 갖춘다. 살아남은 용사 ${battle.party.length}명!`);
   blog(`속성 <b>${elDef(b.el).name}</b>${stDef ? ` · 고유 스킬에 맞으면 ${stDef.name}이(가) 붙는다` : ''}.`);
+  blog('보스 HP는 <b>매 라운드 가득 찬 상태</b>로 시작합니다.');
   SFX.sting();
 }
 function renderBattle(){
@@ -5732,14 +5969,14 @@ function showEnding(){
         <p>${b.endingText || '다음 층은 개발자가 열심히 땅 파는 중입니다.'}</p>
         <div class="end-stats">명성 <b>${S.rep}</b> · 골드 <b>${Math.round(S.gold)}G</b> · 던전 <b>${S.w}×${S.h}</b> · 몬스터 <b>${S.monsters.length}</b>기 · 처치 <b>${kills}/${total}</b></div>
       </div>
-      <div class="echeer">🚧 v0.8 — 고블린이 새 표지판을 세우고 열심히 삽질 중입니다.</div>
+      <div class="echeer">🚧 v0.9 — 고블린이 새 표지판을 세우고 열심히 삽질 중입니다.</div>
       <div class="ending-line">
         ${S.maxRounds}라운드를 버텨냈다. ${S.w}×${S.h}로 넓힌 던전, 레벨업한 몬스터들.<br>
         <b>“${b.status ? ST_DEF[b.status].name : '오늘'} 속성의 보스방은 오늘도 지켜졌다.”</b>
       </div>
       <div class="ending-btns">
         <a class="btn gold kofi" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">☕ 개발자에게 커피 한 잔 사주기</a>
-        <a class="btn kofi" href="prompt:아엠 던전보스 v0.8 해봤는데, 이런 점이 좋았고 이건 고쳤으면 좋겠어:">💬 피드백 / 아이디어 남기기</a>
+        <a class="btn kofi" href="prompt:아엠 던전보스 v0.9 해봤는데, 이런 점이 좋았고 이건 고쳤으면 좋겠어:">💬 피드백 / 아이디어 남기기</a>
         <button class="btn" id="againBtn">🎲 다른 보스로 다시 플레이</button>
       </div>
     </div>`);
@@ -5979,10 +6216,10 @@ function renderCell(x, y){
       timg.className = 'trapimg';
       el.appendChild(timg);
       timg.dataset.t = trapType;
-      timg.style.backgroundPosition = fxPos(GTRAP_IDX[(TRAPS[trapType].fx) || 'bonespike']);
+      timg.style.backgroundPosition = trapPos(TRAPS[trapType].img);
     } else if (timg.dataset.t !== trapType){
       timg.dataset.t = trapType;
-      timg.style.backgroundPosition = fxPos(GTRAP_IDX[(TRAPS[trapType].fx) || 'bonespike']);
+      timg.style.backgroundPosition = trapPos(TRAPS[trapType].img);
       timg.classList.remove('on');
     }
   } else if (timg) timg.remove();
@@ -6060,11 +6297,11 @@ function shoot(m, tgt){
   d.style.opacity = '.2';
   fxEl.appendChild(d);
   requestAnimationFrame(() => {
-    d.style.transitionDuration = Math.max(90, 230 / S.speed) + 'ms';
+    d.style.transitionDuration = Math.max(150, 400 / S.speed) + 'ms';
     d.style.transform = `translate(${to.x - from.x}px,${to.y - from.y}px) rotate(${ang}deg) scale(1)`;
     d.style.opacity = '1';
   });
-  setTimeout(() => d.remove(), Math.max(300, 520 / S.speed));
+  setTimeout(() => d.remove(), Math.max(460, 820 / S.speed));
   /* 몸 튕김 — 쏘는 순간 몬스터가 뒤로 젖혀진다 */
   const mel = m.actor || (tileEls.get(K(m.x, m.y)) || {})._mon;
   if (mel){
@@ -6092,6 +6329,7 @@ function fireAt(m, tgt){
     if (def.root) tgt.stun = Math.max(tgt.stun || 0, def.root);
     if (def.debuff) tgt.debuff = Math.min(tgt.debuff || 1, def.debuff);
     if (S.relics.plague) tgt.poison = Math.max(tgt.poison || 0, 2);
+    if (dmg >= 10) logSkirmish(`⚔ <b>${def.name || '몬스터'}</b> → <b>${tgt.name}</b> ${dmg} 피해`);
     applyElStatus(tgt, m.el);
     /* 빛 속성 — 때리면서 아군 몬스터를 회복시킨다 */
     if (m.el === 'light'){
@@ -6117,6 +6355,7 @@ function killMonster(m){
   if (el && el._mon){ el._mon.remove(); el._mon = null; }
   removeMonActor(m);
   SFX.crit();
+  logLine(`⚔ <b>${(MONSTERS[m.type] || {}).name || '몬스터'}</b> 처치`);
   updateHudCounts();
   const def = MONSTERS[m.type] || {};
   if (def.split && !m.splitDone && !m.packUnit){
@@ -6252,7 +6491,7 @@ function hintForTool(){
     return `<b>${MONSTERS[S.moveMon.type].name}</b> 이동 중 — 빈 길을 두 번 탭하면 0G로 이동.`;
   }
   if (S.tool === 'inspect') return '몬스터를 탭하면 <b>사거리·스탯</b>을 봅니다. 지도는 드래그·핀치로 움직입니다.';
-  if (S.tool === 'dig') return `벽 탭 → 길 파기 <b>${DIG_COST}G</b> · 길 탭 → 메우기 <b>+${FILL_REFUND}G</b>`;
+  if (S.tool === 'dig') return `벽 탭 → 길 파기 <b>${DIG_COST}G</b> · 길 탭 → 메우기 <b>+${FILL_REFUND}G</b> <span style="color:#9a8cb8">(파기 ${DIG_COST}G의 50% 환불)</span>`;
   if (S.tool === 'monster'){
     const sm = selectedMon();
     if (sm) return `<b>${MONSTERS[sm.type].name}</b> ${elBadge(sm.el, true)} — 빈 길을 탭해 미리보기, 한 번 더 탭하면 소환`;
@@ -6494,9 +6733,10 @@ function openDungeonDrawer(){
       <span class="exdim">${S.w}×${S.h}</span>
     </div>
     <div class="elchart" style="margin-top:6px">
-      <div class="ech"><b>⛏ 길 파기</b>벽을 탭해 길을 뚫는다 · ${DIG_COST}G</div>
-      <div class="ech"><b>🧱 메우기</b>길을 탭해 벽으로 되돌린다 · +${FILL_REFUND}G</div>
+      <div class="ech"><b>⛏ 길 파기</b>벽을 탭해 길을 뚫는다 · ${DIG_COST}G · 입구와 끊긴 칸은 경고</div>
+      <div class="ech"><b>🧱 메우기</b>길을 탭해 벽으로 되돌린다 · +${FILL_REFUND}G (파기비 50% 환불)</div>
       <div class="ech"><b>🖐 드래그 · 핀치</b>지도를 옮기고 확대·축소</div>
+      <div class="ech"><b>🧭 확장 상한</b>챕터 1은 5×5, 챕터 2는 7×7, 챕터 3은 9×9까지</div>
       <div class="ech"><b>📷 자동 추적</b>웨이브 때 선두 용사를 따라간다</div>
     </div>
     <div class="sheet-btns"><button class="btn gold" onclick="closeModal()">닫기</button></div>`, false);
@@ -6711,15 +6951,15 @@ function heroBolt(h, m, key){
   d.className = 'projimg';
   d.style.left = from.x + 'px'; d.style.top = from.y + 'px';
   d.style.backgroundPosition = fxPos(idx);
-  d.style.transform = `rotate(${ang}deg) scale(.55)`;
-  d.style.opacity = '.35';
+  d.style.transform = `rotate(${ang}deg) scale(.7)`;
+  d.style.opacity = '.45';
   fxEl.appendChild(d);
   requestAnimationFrame(() => {
-    d.style.transitionDuration = Math.max(90, 220 / S.speed) + 'ms';
-    d.style.transform = `translate(${to.x - from.x}px,${to.y - from.y}px) rotate(${ang}deg) scale(.95)`;
+    d.style.transitionDuration = Math.max(150, 400 / S.speed) + 'ms';
+    d.style.transform = `translate(${to.x - from.x}px,${to.y - from.y}px) rotate(${ang}deg) scale(1.1)`;
     d.style.opacity = '1';
   });
-  setTimeout(() => d.remove(), Math.max(300, 520 / S.speed));
+  setTimeout(() => d.remove(), Math.max(460, 820 / S.speed));
   /* 총구 섬광 · 손끝 파티클 — 발사한 자리에서 짧게 터진다 */
   const fl = document.createElement('div');
   fl.className = 'muzzle';
@@ -6905,6 +7145,1485 @@ document.querySelectorAll('.js-hfront').forEach(el => {
   el.outerHTML = heroFront(hid, 'cut-hfront');
 });
 
+/* ============================================================
+   v0.9 확장 모듈
+   · 본편 3챕터 30라운드 + 무한 모드
+   · 자동 저장 / 이어하기 + 영구 도감·클리어 기록(META)
+   · BGM 4곡 장면 연동(iPhone Safari 잠금 해제 포함)
+   · QA.md P1 5건 / P2 12건 / P3 4건 수정
+   같은 <script> 안의 함수 선언이라 뒤에 쓴 것이 이긴다(호이스팅).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   0) 모드 · 챕터
+   ------------------------------------------------------------ */
+const V9_MAIN_ROUNDS = 30, V9_TUTORIAL_ROUNDS = 5;
+const CHAPTERS = [
+  { id: 1, name: '챕터 1 · 변두리 굴',     short: '챕터 1', cap: 5,  from: 1,  to: 10, sub: '초보~중급 모험가',            bonus: 180 },
+  { id: 2, name: '챕터 2 · 정예의 길',     short: '챕터 2', cap: 7,  from: 11, to: 20, sub: '정예·마법·치유·공병',          bonus: 320 },
+  { id: 3, name: '챕터 3 · 왕국 토벌대',   short: '챕터 3', cap: 9,  from: 21, to: 30, sub: '성기사·근위대장·광전사',        bonus: 520 }
+];
+const CHAPTER_ENDLESS = { id: 4, name: '무한 모드', short: '무한', cap: 11, from: 31, to: 9999, sub: '한계까지', bonus: 0 };
+function chapterOf(r){
+  if (S.mode === 'tutorial') return 1;
+  if (r <= 10) return 1;
+  if (r <= 20) return 2;
+  if (r <= 30) return 3;
+  return 4;
+}
+function chapterDef(ch){ return CHAPTERS[ch - 1] || CHAPTER_ENDLESS; }
+function dimCap(){
+  if (S.mode === 'tutorial') return 5;
+  return chapterDef(chapterOf(S.round)).cap;
+}
+function hudModeText(r){
+  const rr = r == null ? S.round : r;
+  if (S.mode === 'tutorial') return '튜토리얼';
+  if (S.mode === 'endless') return '무한';
+  return chapterDef(chapterOf(rr)).short;
+}
+
+/* 본편 30라운드 파티 — 챕터가 오를수록 인원·티어가 계단식으로 오른다 */
+const PARTY_MAIN = {
+  1:  ['rookie', 'villager'],
+  2:  ['villager', 'shabby', 'torchscout'],
+  3:  ['shabby', 'thiefA', 'treasure'],
+  4:  ['thiefA', 'thiefB', 'bard', 'archer'],
+  5:  ['soldier', 'plate', 'archer', 'nun'],
+  6:  ['plate', 'hood', 'frostmage', 'xbow', 'sapper'],
+  7:  ['goldknight', 'vet', 'stormmage', 'ninja', 'priestess'],
+  8:  ['vet', 'archmage', 'healer', 'spellblade', 'musketeer', 'monk'],
+  9:  ['goldknight', 'legend', 'berserker', 'abysshunter', 'priestess', 'halberd'],
+  10: ['legend', 'royalguard', 'berserker', 'abysshunter', 'halberd', 'monk', 'archmage'],
+  11: ['goldknight', 'vet', 'firemage', 'frostmage', 'nun', 'sapper'],
+  12: ['archmage', 'stormmage', 'alchemist', 'healer', 'xbow', 'monk'],
+  13: ['legend', 'spellblade', 'priestess', 'musketeer', 'sapper', 'bard'],
+  14: ['royalguard', 'berserker', 'archmage', 'healer', 'sapper', 'abysshunter'],
+  15: ['legend', 'halberd', 'priestess', 'stormmage', 'xbow', 'monk'],
+  16: ['royalguard', 'spellblade', 'firemage', 'nun', 'sapper', 'abysshunter'],
+  17: ['berserker', 'archmage', 'healer', 'musketeer', 'halberd', 'priestess'],
+  18: ['legend', 'royalguard', 'spellblade', 'stormmage', 'sapper', 'monk'],
+  19: ['berserker', 'abysshunter', 'archmage', 'healer', 'xbow', 'priestess', 'halberd'],
+  20: ['royalguard', 'legend', 'archmage', 'priestess', 'berserker', 'sapper', 'spellblade'],
+  21: ['goldknight', 'vet', 'halberd', 'healer', 'stormmage', 'sapper'],
+  22: ['legend', 'royalguard', 'berserker', 'priestess', 'abysshunter', 'monk'],
+  23: ['royalguard', 'spellblade', 'archmage', 'healer', 'musketeer', 'halberd'],
+  24: ['legend', 'berserker', 'abysshunter', 'priestess', 'stormmage', 'sapper'],
+  25: ['royalguard', 'halberd', 'archmage', 'healer', 'monk', 'spellblade'],
+  26: ['legend', 'royalguard', 'berserker', 'priestess', 'abysshunter', 'musketeer'],
+  27: ['goldknight', 'legend', 'spellblade', 'archmage', 'sapper', 'halberd'],
+  28: ['royalguard', 'berserker', 'abysshunter', 'healer', 'stormmage', 'monk'],
+  29: ['legend', 'royalguard', 'spellblade', 'priestess', 'halberd', 'sapper'],
+  30: ['legend', 'royalguard', 'berserker', 'abysshunter', 'halberd', 'priestess', 'spellblade', 'monk']
+};
+Object.keys(ROUND_PARTY).forEach(k => delete ROUND_PARTY[k]);
+Object.assign(ROUND_PARTY, PARTY_MAIN);
+const ENDLESS_POOL = ['legend', 'royalguard', 'berserker', 'abysshunter', 'halberd', 'monk',
+  'spellblade', 'archmage', 'priestess', 'stormmage', 'xbow', 'musketeer', 'healer', 'sapper'];
+function partyFor(round){
+  const r = round == null ? S.round : round;
+  if (S.mode === 'tutorial') return (PARTY_MAIN[Math.min(r, V9_TUTORIAL_ROUNDS)] || PARTY_MAIN[5]).slice();
+  if (r <= 30) return (PARTY_MAIN[r] || PARTY_MAIN[30]).slice();
+  const n = Math.min(10, 6 + Math.floor((r - 31) / 3));
+  const out = [];
+  let guard = 0;
+  while (out.length < n && guard++ < 200){
+    const id = pick(ENDLESS_POOL);
+    if (out.filter(x => x === id).length < 2) out.push(id);
+  }
+  return out;
+}
+/* 난이도 곡선 — 챕터마다 계단식으로 올라가되 한 라운드에 급사하지 않는 폭 */
+function heroScale(){
+  const r = S.round;
+  if (S.mode === 'tutorial') return 1 + (r - 1) * .12;
+  const ch = chapterOf(r);
+  if (ch === 1) return 1 + (r - 1) * .12;        // R10 = 2.08
+  if (ch === 2) return 2.30 + (r - 11) * .10;    // R11 2.30 → R20 3.20
+  if (ch === 3) return 3.45 + (r - 21) * .11;    // R21 3.45 → R30 4.44
+  return 4.62 + (r - 30) * .14;                  // 무한: 라운드마다 상승
+}
+
+/* v0.8에서 쓰던 값 + v0.9 저장/누적 필드 */
+Object.assign(S, {
+  mode: 'main', totalKills: 0, totalGold: 0, roundKills: 0, roundGold: 0,
+  camera: false, endlessBest: 0
+});
+ELEMENTS.wind.color = '#34d399';
+
+/* ------------------------------------------------------------
+   1) BGM — 4곡 장면 연동
+   ------------------------------------------------------------ */
+const BGM_SRC = {
+  title:  'assets/bgm/lair-title.mp3',
+  build:  'assets/bgm/lair-build.mp3',
+  battle: 'assets/bgm/lair-battle.mp3',
+  boss:   'assets/bgm/lair-boss.mp3'
+};
+const BGM = { scene: null, els: {}, unlocked: false, vol: .38 };
+
+function bgmEl(k){
+  if (BGM.els[k]) return BGM.els[k];
+  const a = document.createElement('audio');
+  a.src = BGM_SRC[k];
+  a.loop = true;
+  a.preload = 'auto';
+  a.playsInline = true;
+  a.setAttribute('playsinline', '');
+  a.setAttribute('webkit-playsinline', '');
+  a.volume = BGM.vol;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  BGM.els[k] = a;
+  return a;
+}
+function bgmScene(k){
+  if (!BGM_SRC[k]) return;
+  if (BGM.scene !== k){
+    /* 트랙 교체 — 이전 곡은 멈추고 되감는다(중복 재생 방지) */
+    for (const key in BGM.els){
+      if (key === k) continue;
+      const o = BGM.els[key];
+      try{ o.pause(); o.currentTime = 0; }catch(e){}
+    }
+    BGM.scene = k;
+  }
+  if (muted) return;
+  const a = bgmEl(k);
+  if (!a.paused) return;
+  try{
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { /* 첫 터치 전 자동재생 차단 — 잠금 해제 때 다시 시도 */ });
+  }catch(e){}
+}
+function bgmPauseAll(){
+  for (const k in BGM.els){ try{ BGM.els[k].pause(); }catch(e){} }
+}
+function bgmResume(){
+  if (muted) return;
+  if (!BGM.scene) bgmScene('title');
+  else {
+    const a = BGM.els[BGM.scene];
+    if (a && a.paused){ try{ const p = a.play(); if (p && p.catch) p.catch(() => {}); }catch(e){} }
+  }
+}
+function bgmUnlock(){
+  if (BGM.unlocked) return;
+  BGM.unlocked = true;
+  if (!muted) bgmResume();
+}
+['pointerdown', 'touchstart', 'click', 'keydown'].forEach(ev =>
+  window.addEventListener(ev, bgmUnlock, { passive: true }));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) bgmPauseAll();
+  else if (BGM.unlocked) bgmResume();
+});
+function toggleSound(){
+  muted = !muted;
+  const b = $('#btnSound');
+  if (b) b.textContent = muted ? '🔇' : '🔊';
+  if (muted) bgmPauseAll();
+  else bgmResume();
+  toast(muted ? '🔇 소리 끔 — BGM·효과음 정지' : '🔊 소리 켬');
+}
+
+/* 화면 전환 = 장면별 BGM (타이틀·가챠·오프닝 / 준비 / 웨이브 / 보스전) */
+function show(id){
+  $$('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  window.scrollTo(0, 0);
+  S.phase = id.replace('screen-', '');
+  if (id === 'screen-title' || id === 'screen-gacha' || id === 'screen-cut') bgmScene('title');
+  else if (id === 'screen-build') bgmScene(S.phase === 'wave' ? 'battle' : 'build');
+  else if (id === 'screen-battle') bgmScene('boss');
+}
+
+/* ------------------------------------------------------------
+   2) 자동 저장 / 이어하기 + 영구 기록(META)
+   ------------------------------------------------------------ */
+const SAVE_KEY = 'lair_for_rent_save_v1';
+const META_KEY = 'lair_for_rent_meta_v1';
+let v9SaveFlashT = null;
+
+function readSave(){
+  try{ const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; }
+}
+function writeSave(o){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(o)); return true; }catch(e){ return false; }
+}
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+function saveFlash(){
+  let el = document.getElementById('saveFlash');
+  if (!el){
+    el = document.createElement('div');
+    el.id = 'saveFlash'; el.className = 'saveflash';
+    document.body.appendChild(el);
+  }
+  el.textContent = '💾 자동 저장';
+  el.classList.add('show');
+  clearTimeout(v9SaveFlashT);
+  v9SaveFlashT = setTimeout(() => el.classList.remove('show'), 1100);
+}
+function blankMeta(){
+  return { v: 1, monsters: {}, heroes: {}, bosses: {}, clears: { tutorial: false, main: false }, bestRound: 0, plays: 0 };
+}
+let META = (() => {
+  try{
+    const m = JSON.parse(localStorage.getItem(META_KEY) || 'null');
+    if (m && typeof m === 'object'){
+      m.monsters = m.monsters || {}; m.heroes = m.heroes || {}; m.bosses = m.bosses || {};
+      m.clears = m.clears || { tutorial: false, main: false };
+      m.bestRound = m.bestRound || 0;
+      return m;
+    }
+  }catch(e){}
+  return blankMeta();
+})();
+function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
+function metaSeenMonsters(){
+  Object.keys(S.seen || {}).forEach(k => { if (S.seen[k]) META.monsters[k] = 1; });
+}
+function metaSeenHeroes(ids){
+  (ids || []).forEach(id => { if (id) META.heroes[id] = 1; });
+}
+function metaNoteBoss(id){
+  if (!id) return;
+  if (!META.bosses[id]) META.bosses[id] = { seen: 1 };
+  else META.bosses[id].seen = 1;
+}
+function metaClear(mode, round, bossId){
+  META.plays = (META.plays || 0) + 1;
+  if (!META.bosses[bossId]) META.bosses[bossId] = {};
+  if (mode === 'tutorial'){ META.clears.tutorial = true; META.bosses[bossId].tutorial = true; }
+  if (mode === 'main'){ META.clears.main = true; META.bosses[bossId].main = true; }
+  if (mode === 'endless' || round > 30){
+    META.bosses[bossId].best = Math.max(META.bosses[bossId].best || 0, round);
+  }
+  if (round > (META.bestRound || 0)) META.bestRound = round;
+  saveMeta();
+}
+
+function saveRun(){
+  if (!S.boss) return;
+  if (S.phase === 'title' || S.phase === 'gacha' || S.phase === 'cut') return;
+  if (!S.cells || !S.cells.size) return;
+  const d = {
+    v: 1, t: Date.now(),
+    mode: S.mode, maxRounds: S.maxRounds, round: S.round,
+    gold: Math.round(S.gold), rep: S.rep, boss: S.boss.id, bossLv: S.bossLv,
+    skillCharges: S.skillCharges, speed: S.speed, camera: S.camera ? 1 : 0,
+    ent: [S.entr.x, S.entr.y], exi: [S.exit.x, S.exit.y],
+    grid: {
+      ox: S.ox, oy: S.oy, w: S.w, h: S.h, exp: S.expansions,
+      cells: [...S.cells.values()].map(c => [c.x, c.y, c.floor ? 1 : 0])
+    },
+    monsters: S.monsters.filter(m => m.alive).map(m => ({
+      t: m.type, x: m.x, y: m.y, hx: m.hx, hy: m.hy, hp: Math.round(m.hp),
+      maxhp: m.maxhp, atk: m.atk, range: m.range, spd: m.spd, lvl: m.lvl, el: m.el,
+      traits: (m.traits || []).map(t => t.id)
+    })),
+    traps: S.traps.map(t => ({ type: t.type, x: t.x, y: t.y })),
+    hired: S.hired.map(h => ({
+      type: h.type, el: h.el || null, starter: !!h.starter, paid: h.paid || 0,
+      traits: (h.traits || []).map(t => t.id)
+    })),
+    relics: Object.assign({}, S.relics),
+    items: Object.assign({}, S.items),
+    seen: Object.assign({}, S.seen),
+    stats: {
+      heroesTotal: S.heroesTotal, heroesKilled: S.heroesKilled, placed: S.placedMonsters,
+      steps: S.steps, totalKills: S.totalKills || 0, totalGold: S.totalGold || 0,
+      roundKills: S.roundKills || 0, roundGold: S.roundGold || 0
+    },
+    goblinDone: !!S.goblinDone
+  };
+  if (writeSave(d)) saveFlash();
+  metaSeenMonsters();
+  saveMeta();
+}
+function v9Trait(id){ return TRAITS.find(t => t.id === id) || null; }
+
+function loadRun(d){
+  S.mode = d.mode === 'tutorial' ? 'tutorial' : (d.mode === 'endless' ? 'endless' : 'main');
+  S.maxRounds = d.maxRounds || (S.mode === 'tutorial' ? V9_TUTORIAL_ROUNDS : V9_MAIN_ROUNDS);
+  S.round = Math.max(1, d.round || 1);
+  S.boss = BOSSES.find(b => b.id === d.boss) || BOSSES[0];
+  S.gold = d.gold || 0; S.rep = d.rep || 0;
+  S.bossLv = d.bossLv || 0; S.skillCharges = d.skillCharges || 1;
+  S.speed = d.speed || 1; S.camera = !!d.camera;
+  S.heroes = [];
+  S.heroesTotal = (d.stats && d.stats.heroesTotal) || 0;
+  S.heroesKilled = (d.stats && d.stats.heroesKilled) || 0;
+  S.steps = (d.stats && d.stats.steps) || 0;
+  S.placedMonsters = (d.stats && d.stats.placed) || 0;
+  S.totalKills = (d.stats && d.stats.totalKills) || 0;
+  S.totalGold = (d.stats && d.stats.totalGold) || 0;
+  S.roundKills = (d.stats && d.stats.roundKills) || 0;
+  S.roundGold = (d.stats && d.stats.roundGold) || 0;
+  resetRelics();
+  Object.assign(S.relics, d.relics || {});
+  Object.assign(S.items, d.items || {});
+  S.seen = Object.assign({}, d.seen || {});
+  S.goblinDone = !!d.goblinDone;
+  S.entr = { x: (d.ent && d.ent[0]) || 0, y: (d.ent && d.ent[1]) || 0 };
+  S.exit = { x: (d.exi && d.exi[0]) || 4, y: (d.exi && d.exi[1]) || 4 };
+  const g = d.grid || {};
+  S.ox = g.ox || 0; S.oy = g.oy || 0; S.w = g.w || 5; S.h = g.h || 5; S.expansions = g.exp || 0;
+  S.cells = new Map();
+  (g.cells || []).forEach(([x, y, f]) => S.cells.set(K(x, y), { x, y, floor: !!f, trap: null, monster: null }));
+  S.monsters = []; S.traps = []; S.ftraps = [];
+  S.hired = (d.hired || []).map(h => ({
+    type: h.type, el: h.el || null, starter: !!h.starter, paid: h.paid || 0,
+    traits: (h.traits || []).map(v9Trait).filter(Boolean)
+  }));
+  (d.monsters || []).forEach(mm => {
+    if (!MONSTERS[mm.t]) return;
+    const c = cell(mm.x, mm.y);
+    if (!c || !c.floor) return;
+    const m = placeMonster(mm.x, mm.y, mm.t,
+      { el: mm.el, traits: (mm.traits || []).map(v9Trait).filter(Boolean) }, { noPack: true });
+    m.hp = Math.max(1, mm.hp || m.maxhp); m.maxhp = mm.maxhp || m.maxhp;
+    m.atk = mm.atk || m.atk; m.range = mm.range || m.range; m.spd = mm.spd || m.spd;
+    m.lvl = mm.lvl || 1;
+    if (mm.hx != null){ m.hx = mm.hx; m.hy = mm.hy; }
+  });
+  (d.traps || []).forEach(t => {
+    if (!TRAPS[t.type]) return;
+    const c = cell(t.x, t.y);
+    if (!c || !c.floor) return;
+    const o = { type: t.type, x: t.x, y: t.y };
+    c.trap = o; S.traps.push(o);
+  });
+  S.placedMonsters = (d.stats && d.stats.placed) || S.monsters.length;
+  S.buyMon = null; S.buyTrap = null; S.buyHire = null; S.moveMon = null; S.preview = null;
+  S.tool = 'inspect'; S.apps = null;
+  tutorialReset();
+  buildBoard();
+  enterBuild();
+  initMapEventsOnce();
+  toast(`💾 이어하기 — ${hudModeText(S.round)} · 라운드 ${S.round} · 보스 ${S.boss.short || S.boss.name}`);
+  logLine(`💾 저장된 던전을 불러왔습니다 — ${hudModeText(S.round)} R${S.round}`);
+}
+
+/* ------------------------------------------------------------
+   3) 몬스터 수치 단일 기준 (P1-4)
+   placeMonster와 완전히 같은 순서로 반올림한다.
+   ------------------------------------------------------------ */function monStatParts(type, el, traits){
+  const def = MONSTERS[type];
+  if (!def) return { hp: 1, atk: 1, range: 1, spd: 1, baseHp: 1, baseAtk: 1 };
+  const b = S.boss || {};
+  const ed = elDef(el || def.el);
+  let hp = def.hp, atk = def.atk, range = def.range, spd = def.spd;
+  if (ed.hp) hp = Math.round(hp * ed.hp);
+  if (ed.atk) atk = Math.round(atk * ed.atk);
+  if (ed.spd) spd = +(spd * ed.spd).toFixed(2);
+  if (b.hpMul) hp = Math.round(hp * b.hpMul);
+  if (b.atkMul) atk = Math.round(atk * b.atkMul);
+  if (b.raceBuff && b.raceBuff.race === def.race){
+    if (b.raceBuff.hp) hp = Math.round(hp * b.raceBuff.hp);
+    if (b.raceBuff.atk) atk = Math.round(atk * b.raceBuff.atk);
+  }
+  (traits || []).forEach(t => {
+    if (t.hpMul) hp = Math.round(hp * t.hpMul);
+    if (t.atkMul) atk = Math.round(atk * t.atkMul);
+    if (t.spdMul) spd = +(spd * t.spdMul).toFixed(2);
+    if (t.rangeAdd) range = Math.max(1, range + t.rangeAdd);
+  });
+  return { hp, atk, range, spd, baseHp: def.hp, baseAtk: def.atk };
+}
+function statDelta(v, base){ return v === base ? '' : `<span class="plus">+${v - base}</span>`; }
+
+/* ------------------------------------------------------------
+   3-1) 몬스터 스프라이트 — 아틀라스를 배경 좌표로 잘라 정확히 한 프레임만 보여 준다 (P1-2)
+   ------------------------------------------------------------ */
+function buildMonSpriteCss(){
+  let st = document.getElementById('monsprcss');
+  if (!st){ st = document.createElement('style'); st.id = 'monsprcss'; document.head.appendChild(st); }
+  const keys = Object.keys(MONSTERS);
+  const n = keys.length;
+  let css = `.msp{background-image:url(assets/mon_atlas.webp);background-repeat:no-repeat;` +
+            `background-size:400% ${n * 100}%;image-rendering:pixelated}\n`;
+  keys.forEach(k => {
+    const row = MONSTERS[k].row || 0;
+    const y = (row / (n - 1) * 100).toFixed(4);
+    css += `@keyframes mbg${row}{0%{background-position:0% ${y}%}` +
+           `25%{background-position:33.3333% ${y}%}` +
+           `50%{background-position:66.6666% ${y}%}` +
+           `75%,100%{background-position:100% ${y}%}}\n`;
+    css += `.msp.mrow-${row}{animation:mbg${row} 1.15s steps(1,end) infinite}\n`;
+  });
+  st.textContent = css;
+}
+function monSpriteY(row){
+  const n = Object.keys(MONSTERS).length;
+  return (row / (n - 1) * 100).toFixed(4);
+}
+function monSpr(type, style, el){
+  const def = MONSTERS[type] || {};
+  const e = elOf(type, el);
+  const d = elDef(e);
+  const row = def.row || 0;
+  const cls = `mwrap elv-${e}${e !== def.el ? ' elvar' : ''}${def.still ? ' still' : ''}${def.pack ? ' pack' : ''}`;
+  const st = `--elc:${d.color}${style ? ';' + style : ''}`;
+  return `<div class="${cls}" style="${st}" data-el="${e}">
+    <span class="elglow"></span>
+    <div class="msp mrow-${row}" style="background-position:0% ${monSpriteY(row)}%"></div>
+    <span class="elspark a"></span>
+    <span class="elspark b"></span>
+    <span class="elspark c"></span>
+  </div>`;
+}
+
+/* ------------------------------------------------------------
+   4) 공통 피드백 — 토스트 단일 슬롯 · 피해 숫자 스태거
+   ------------------------------------------------------------ */
+let v9HoverHold = 0, v9TapCell = { x: -1, y: -1, t: 0 }, v9DigWarn = { key: '', t: 0 };
+function v9ReachFromEntr(){
+  const seen = new Set([K(S.entr.x, S.entr.y)]);
+  const q = [[S.entr.x, S.entr.y]];
+  while (q.length){
+    const [x, y] = q.shift();
+    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]){
+      if (!inB(nx, ny)) continue;
+      const c = cell(nx, ny);
+      if (!c || !c.floor) continue;
+      const k = K(nx, ny);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      q.push([nx, ny]);
+    }
+  }
+  return seen;
+}
+function v9ConnectedNewDig(x, y){
+  if (x === S.entr.x && y === S.entr.y) return true;
+  if (x === S.exit.x && y === S.exit.y) return true;
+  const reach = v9ReachFromEntr();
+  return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].some(([nx, ny]) => reach.has(K(nx, ny)));
+}
+function toast(text, ms = 1500){
+  $$('.vtoast').forEach(e => e.remove());
+  $$('[data-vtoast="1"]').forEach(e => e.remove());
+  const el = document.createElement('div');
+  el.className = 'vtoast';
+  el.dataset.vtoast = '1';
+  el.innerHTML = text;
+  el.style.cssText = `position:fixed;left:50%;bottom:calc(126px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    background:#1c1428f2;border:1px solid #6b5230;color:#ffe9b8;font-family:'Galmuri11';font-size:11px;
+    padding:8px 14px;border-radius:6px;z-index:100;pointer-events:none;text-align:center;max-width:86vw;line-height:1.5;
+    box-shadow:0 6px 16px #000a`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), ms);
+}
+let v9FxSeq = 0;
+function fxAt(x, y, text, cls){
+  if (!fxEl) return;
+  v9FxSeq++;
+  const dx = ((v9FxSeq % 5) - 2) * 8 + rnd(-3, 3);
+  const dy = -((v9FxSeq % 3) * 7) + rnd(-2, 2);
+  const d = document.createElement('div');
+  d.className = 'dmg ' + (cls || 'vs-mon');
+  d.textContent = text;
+  d.style.left = ((x - S.ox + .5) * T + dx) + 'px';
+  d.style.top = ((y - S.oy + .35) * T + dy) + 'px';
+  d.style.animationDelay = ((v9FxSeq % 3) * 40) + 'ms';
+  fxEl.appendChild(d);
+  setTimeout(() => d.remove(), 1000);
+}
+let v9LogT = 0;
+function logSkirmish(t){
+  const n = Date.now();
+  if (n - v9LogT < 1000) return;
+  v9LogT = n;
+  logLine(t);
+}
+
+/* 같은 칸 근접전 — 모험가/몬스터 미세 오프셋 (P1-5 ②) */
+function v9Clash(x, y){ return S.monsters.some(m => m.alive && m.x === x && m.y === y); }
+function heroPos(h){
+  const off = v9Clash(h.x, h.y) ? T * .20 : 0;
+  return { left: (h.x - S.ox + .5) * T + off, top: (h.y - S.oy + .5) * T - 1 };
+}
+function actorPos(m){
+  const off = S.heroes.some(h => h.alive && h.x === m.x && h.y === m.y) ? -T * .20 : 0;
+  return { left: (m.x - S.ox + .5) * T + off, top: (m.y - S.oy + .5) * T };
+}
+
+/* ------------------------------------------------------------
+   5) 카메라 — 전체 보기 / 추적 토글 (P1-5 ①)
+   ------------------------------------------------------------ */
+function setCamMode(track, silent){
+  S.camera = !!track;
+  const b = $('#camToggle');
+  if (b){
+    b.classList.toggle('on', S.camera);
+    b.textContent = S.camera ? '추적' : '전체';
+    b.title = S.camera ? '선두 용사 추적 중 — 탭하면 전체 보기' : '전체 보기 — 탭하면 선두 용사 추적';
+  }
+  if (!silent) SFX.tap();
+  if (mapviewEl && worldEl){
+    if (S.camera) updateCamera();
+    else fitView(true);
+  }
+  if (!silent) toast(S.camera ? '📷 카메라: 선두 용사 추적' : '🗺 카메라: 던전 전체 보기');
+}
+function updateCamera(){
+  if (!S.camera || S.phase !== 'wave') return;
+  const h = leadHero();
+  if (h) centerOn(h.x, h.y, false);
+}
+
+/* ------------------------------------------------------------
+   6) 준비 화면 — 배치 상태 초기화 + 속도 유지 (P2-6·7)
+   ------------------------------------------------------------ */
+function enterBuild(){
+  S.phase = 'build';
+  show('screen-build');
+  const bsEl = $('#screen-build'); if (bsEl) bsEl.classList.remove('waving');
+  const mz = document.querySelector('.mapzone'); if (mz) mz.classList.remove('wave');
+  clearBanner();
+  S.tool = 'inspect'; S.buyMon = null; S.buyTrap = null; S.buyHire = null; S.moveMon = null;
+  S.preview = null;
+  clearPreview(); dropGhosts(); clearHighlights();
+  const mh = $('#mapHint'); if (mh){ mh.classList.remove('cta'); mh.textContent = '드래그로 이동 · 타일 탭'; }
+  if (!mapviewEl) buildBoard();
+  layoutWorld();
+  ensureTiles();
+  S.valid = pathValid();
+  tutorialBegin();
+  renderAll();
+  renderFoot();
+  renderSide();
+  updateStartbar();
+  fitView(false);
+  logLine(`<b>R${S.round}</b> ${hudModeText()} 던전 빌딩 — 보스: ${S.boss.name} · ${S.w}×${S.h} (확장 상한 ${dimCap()}×${dimCap()})`);
+  bgmScene('build');
+  saveRun();
+}
+
+/* 영역 확장 — 챕터 상한 (챕터 1: 5×5 · 2: 7×7 · 3: 9×9 · 무한: 11×11) */
+function expandDungeon(dir){
+  if (S.phase !== 'build') return;
+  const cap = dimCap();
+  const horiz = dir === 'left' || dir === 'right';
+  const cur = horiz ? S.w : S.h;
+  if (cur + GROW > cap){
+    SFX.deny();
+    const next = chapterDef(chapterOf(S.round) + 1);
+    return toast(`이번 챕터 확장 상한은 <b>${cap}×${cap}</b>입니다${chapterOf(S.round) < 3 ? ` — ${next.name}에서 ${next.cap}×${next.cap} 해금` : ''}`);
+  }
+  const cost = expandCost();
+  if (S.gold < cost){ SFX.deny(); return toast(`골드가 부족합니다 (${cost}G)`); }
+  S.gold -= cost;
+  S.expansions++;
+  if (dir === 'left'){ S.ox -= GROW; S.w += GROW; }
+  if (dir === 'right') S.w += GROW;
+  if (dir === 'up'){ S.oy -= GROW; S.h += GROW; }
+  if (dir === 'down') S.h += GROW;
+  let added = 0;
+  for (let y = S.oy; y < S.oy + S.h; y++){
+    for (let x = S.ox; x < S.ox + S.w; x++){
+      if (!cell(x, y)){ S.cells.set(K(x, y), { x, y, floor: false, trap: null, monster: null }); added++; }
+    }
+  }
+  layoutWorld(); ensureTiles(); renderAll(); checkPath();
+  renderFoot(); renderSide(); updateStartbar();
+  SFX.dig();
+  toast(`던전 확장! <b>${S.w}×${S.h}</b> · 새 구역 ${added}칸 전부 벽 — [길 파기]로 뚫으세요 (${cost}G)`);
+  logLine(`⛏ 영역 확장 → <b>${S.w}×${S.h}</b> (상한 ${dimCap()}×${dimCap()})`);
+  fitView(true);
+}
+function updateExpand(){
+  const cost = expandCost();
+  const cap = dimCap();
+  const names = { up: '⬆ 위', down: '⬇ 아래', left: '⬅ 왼쪽', right: '➡ 오른쪽' };
+  $$('.expandbar').forEach(bar => {
+    const ec = bar.querySelector('.excost'); if (ec) ec.textContent = cost;
+    const ed = bar.querySelector('.exdim'); if (ed) ed.textContent = `${S.w}×${S.h} / 상한 ${cap}×${cap}`;
+    bar.querySelectorAll('button[data-dir]').forEach(b => {
+      const dir = b.dataset.dir;
+      const horiz = dir === 'left' || dir === 'right';
+      const cur = horiz ? S.w : S.h;
+      const atCap = cur + GROW > cap;
+      b.disabled = atCap || S.gold < cost || S.phase !== 'build';
+      b.textContent = atCap ? `${names[dir]} 상한` : `${names[dir]} +${GROW}`;
+    });
+  });
+}
+
+/* ------------------------------------------------------------
+   7) 라운드 시작 / 종료 / 결산 / 챕터 전환
+   ------------------------------------------------------------ */
+function startRound(){
+  if (S.phase !== 'build' || !S.valid) return;
+  S.phase = 'wave';
+  S.moveMon = null; S.buyMon = null; S.buyTrap = null; S.buyHire = null;
+  S.preview = null; clearPreview(); dropGhosts(); clearHighlights();
+  if (S.round === 1){ TUT.active = false; TUT.done = true; }
+  const bs = $('#screen-build'); if (bs) bs.classList.add('waving');
+  const mz = document.querySelector('.mapzone'); if (mz) mz.classList.add('wave');
+  S.heroes = []; S.heroesTotal = 0; S.heroesKilled = 0; S.steps = 0;
+  S.roundKills = 0; S.roundGold = 0;
+  if (fxEl) fxEl.innerHTML = '';
+  clearFieldTraps();
+  S.monsters.forEach(m => {
+    m.cd2 = rint(0, 5);
+    if (m.hx == null){ m.hx = m.x; m.hy = m.y; }
+    m.px = -1; m.py = -1; m.aiCd = 0; m.trapCd = 2;
+    if (isMobile(m)){
+      const from = cell(m.x, m.y); if (from && from.monster === m) from.monster = null;
+      m.x = m.hx; m.y = m.hy;
+      const home = cell(m.x, m.y); if (home) home.monster = m;
+    }
+  });
+  renderAll();
+  S.monsters.filter(m => m.alive && isMobile(m)).forEach(spawnMonActor);
+  renderFoot(); updateExpand(); renderSide(); updateStartbar();
+  const st = $('#btnStartRound'); if (st) st.disabled = true;
+  const dm = distMap();
+  banner(`ROUND ${S.round}`, `${hudModeText()} · 용사 파티 침입!`);
+  SFX.warn();
+  bgmScene('battle');
+  logLine(`<b>R${S.round} 웨이브 시작</b> — ${hudModeText()}`);
+
+  const party = partyFor(S.round);
+  metaSeenHeroes(party);
+  metaSeenMonsters();
+  saveMeta();
+  const scale = heroScale();
+  party.forEach((id, i) => {
+    const def = H_def(id);
+    if (!def) return;
+    const hp = Math.round(def.hp * scale);
+    let atk = def.atk * (.75 + .25 * scale);
+    if (S.boss && S.boss.heroAtkMul) atk *= S.boss.heroAtkMul;
+    if (S.relics.doll) atk *= .85;
+    atk = Math.round(atk);
+    const h = {
+      id, name: def.name, img: def.img, walk: def.walk || null, maxhp: hp, hp, atk,
+      hel: HERO_EL[id] || 'earth',
+      range: def.range || 1, proj: def.proj || null, aoe: def.aoe || 0,
+      heal: def.heal ? Math.round(def.heal * scale) : 0, shield: def.shield || 0,
+      disarm: def.disarm || 0, steal: def.steal ? Math.round(def.steal * (1 + (S.round - 1) * .08)) : 0,
+      x: S.entr.x, y: S.entr.y, px: -1, py: -1, alive: true, atkCd: 0, guard: 0, burn: 0,
+      visited: new Set([K(S.entr.x, S.entr.y)]), steps: 0, stun: 0, el: null,
+      dist: dm.get(K(S.entr.x, S.entr.y)) ?? 99
+    };
+    S.heroes.push(h); S.heroesTotal++;
+  });
+  renderFoot();
+  updateHudCounts();
+  const stunAll = S.items.hourglass > 0 ? 2 : (S.items.oil > 0 ? 1 : 0);
+  if (stunAll){
+    const item = S.items.hourglass > 0 ? '멈춘 모래시계' : '미끄럼 덫 기름';
+    if (S.items.hourglass > 0) S.items.hourglass--; else S.items.oil--;
+    S.heroes.forEach(h => { h.stun = Math.max(h.stun || 0, stunAll); });
+    logLine(`⏳ <b>${item}</b> — 모든 용사 ${stunAll}턴 기절`);
+    toast(`⏳ <b>${item}</b> 발동! 모든 용사 ${stunAll}턴 기절`);
+  }
+  startMonTick();
+  startAiTick();
+  requestAnimationFrame(() => { if (mapviewEl) fitView(false); });
+  (async () => {
+    for (let i = 0; i < S.heroes.length; i++){
+      if (S.phase !== 'wave') return;
+      const h = S.heroes[i];
+      if (!h.alive) continue;
+      spawnHeroEl(h);
+      await wait(420);
+      if (S.phase !== 'wave') return;
+      runHero(h);
+      await wait(650);
+    }
+  })();
+}
+
+function endRound(){
+  if (S.phase === 'result') return;
+  S.phase = 'result';
+  stopMonTick();
+  stopAiTick();
+  clearFieldTraps();
+  S.heroes.forEach(h => { if (h.el){ const el = h.el; el.remove(); } h.el = null; h.alive = false; });
+  S.monsters = S.monsters.filter(m => m.alive);
+  recallMovers();
+
+  const leveled = [];
+  S.monsters.forEach(m => {
+    m.lvl++;
+    m.maxhp = Math.round(m.maxhp * 1.25);
+    m.atk = Math.round(m.atk * 1.18);
+    m.hp = m.maxhp;
+    leveled.push(m);
+  });
+  const minerGold = S.monsters.filter(m => m.type === 'miner')
+    .reduce((a, m) => a + (MONSTERS.miner.income || 15) * m.lvl, 0);
+  if (minerGold) S.gold += minerGold;
+
+  const killedRatio = S.heroesTotal ? S.heroesKilled / S.heroesTotal : 0;
+  const monAlive = S.monsters.length;
+  const monRatio = S.placedMonsters ? Math.min(1, monAlive / S.placedMonsters) : (killedRatio > 0 ? 1 : .7);
+  const direct = 12;
+  const avgSteps = S.heroesTotal ? S.steps / S.heroesTotal : direct;
+  const mazeEff = Math.max(0, Math.min(1, direct / Math.max(direct, avgSteps * .8)));
+
+  const gDef = grade(killedRatio);
+  const gSur = grade(monAlive ? monRatio : .5);
+  const gMaze = grade(mazeEff);
+  const overall = grade((killedRatio + monRatio + mazeEff) / 3);
+  const gBonus = { S: 40, A: 26, B: 12, C: 0 };
+  let reward = 80 + 20 * S.round + S.heroesKilled * 9 + (gBonus[overall] || 0);
+  if (S.boss && S.boss.rewardMul) reward = Math.round(reward * S.boss.rewardMul);
+  if (S.relics.gold) reward = Math.round(reward * 1.2);
+  if (S.items.contract > 0){ reward *= 2; S.items.contract--; }
+  reward += minerGold;
+  S.gold += reward;
+  const repGain = 4 + { S: 8, A: 6, B: 4, C: 2 }[overall];
+  S.rep += repGain;
+  if (S.round % 3 === 0) S.skillCharges++;
+
+  S.roundKills = S.heroesKilled;
+  S.roundGold = Math.round(reward);
+  S.totalKills = (S.totalKills || 0) + S.roundKills;
+  S.totalGold = (S.totalGold || 0) + S.roundGold;
+  metaSeenMonsters();
+
+  lastReport = { gDef, gSur, gMaze, overall, reward, repGain, killedRatio, monAlive, avgSteps, leveled };
+  SFX.win();
+  renderAll(); renderSide(); updateExpand();
+  saveRun();
+  showResult();
+}
+
+function showResult(){
+  const r = lastReport;
+  const runLast = S.round >= S.maxRounds;
+  const chapEnd = S.mode === 'main' && S.round === 10 || S.mode === 'main' && S.round === 20;
+  const sub = S.heroesTotal - S.heroesKilled;
+  const lvHtml = r.leveled.length
+    ? `<div class="lvlist">🆙 생존 몬스터 ${r.leveled.length}기 레벨업!
+        <span>${r.leveled.slice(0, 6).map(m => `${MONSTERS[m.type].name} <b>Lv.${m.lvl}</b>`).join(' · ')}${r.leveled.length > 6 ? ' …' : ''}</span></div>`
+    : `<div class="lvlist dim">생존 몬스터 0기 — 레벨업 없음</div>`;
+  const nextLabel = runLast ? (S.mode === 'main' ? '🏁 최종 결산' : '🏁 결과 보기')
+    : chapEnd ? `➡ 챕터 ${chapterOf(S.round) + 1} 돌파`
+    : '➡ 다음 라운드 준비';
+  openModal(`
+    <h2>라운드 ${S.round} 결산<small>${hudModeText()} · ${sub === 0 ? '침입자 전멸 — 완벽 방어!' : `${sub}명이 보스방을 노린다`}</small></h2>
+    <div class="grade-row">
+      <div class="grade ${r.gDef}"><div class="gl">방어력</div><div class="gv">${r.gDef}</div><div class="gs">용사 ${S.heroesKilled}/${S.heroesTotal} 처치</div></div>
+      <div class="grade ${r.gSur}"><div class="gl">생존</div><div class="gv">${r.gSur}</div><div class="gs">몬스터 ${r.monAlive}기 생존</div></div>
+      <div class="grade ${r.gMaze}"><div class="gl">미로 효율</div><div class="gv">${r.gMaze}</div><div class="gs">평균 ${r.avgSteps.toFixed(1)}칸 이동</div></div>
+    </div>
+    <div style="text-align:center;font-family:'Galmuri11';font-size:13px;color:#ffe3a6">종합 등급 <span style="font-size:22px">${r.overall}</span></div>
+    <div class="rewardline"><span>💰 <b>+${r.reward}</b> G</span><span>🏅 명성 <b>+${r.repGain}</b></span></div>
+    <div class="round-totals">
+      <span>이번 라운드 처치 <b>${S.roundKills}</b></span>
+      <span>이번 라운드 골드 <b>+${S.roundGold}G</b></span>
+      <span>누적 처치 <b>${S.totalKills}</b></span>
+      <span>누적 골드 <b>${S.totalGold}G</b></span>
+    </div>
+    ${lvHtml}
+    <div style="text-align:center;font-size:10.5px;color:#b9abce">던전 칭호 · <b style="color:#ffe3a6">${repTitle(S.rep)}</b> (명성 ${S.rep}) · 확장 상한 <b>${dimCap()}×${dimCap()}</b></div>
+    ${chapEnd ? `<div class="chap-line">🏁 챕터 ${chapterOf(S.round)} 마지막 라운드 — 다음은 ${chapterDef(chapterOf(S.round) + 1).name}</div>` : ''}
+    <div class="sheet-btns">
+      <button class="btn gold" id="nextRound">${nextLabel}</button>
+    </div>`);
+  $('#nextRound').addEventListener('click', () => {
+    closeModal();
+    if (runLast){ showEnding(); return; }
+    afterRoundFlow();
+  });
+}
+
+function afterRoundFlow(){
+  const cleared = S.round;
+  S.round++;
+  if (S.mode === 'main' && cleared % 10 === 0 && cleared < V9_MAIN_ROUNDS){
+    chapterClear(cleared);
+    return;
+  }
+  if (cleared % 3 === 0){ openShop(); return; }
+  if (!S.goblinDone && cleared >= 2 && Math.random() < .55){ openGoldenGoblin(); return; }
+  enterBuild();
+}
+
+function chapterClear(cleared){
+  const ch = chapterOf(cleared);
+  const cur = chapterDef(ch);
+  const next = chapterDef(ch + 1);
+  const bonus = cur.bonus + Math.round(S.gold * .05);
+  S.gold += bonus;
+  S.skillCharges++;
+  saveRun();
+  bgmScene('build');
+  SFX.win();
+  banner(`${cur.short} 돌파!`, `${next.name} 개방`);
+  logLine(`🏁 <b>${cur.short} 돌파</b> — ${next.name} 진입 · 보너스 +${bonus}G · 스킬 충전 +1`);
+  openModal(`
+    <div class="chap-clear">
+      <span class="cc-badge">CHAPTER ${ch} CLEAR</span>
+      <h2>${cur.short} 돌파!</h2>
+      <div class="cc-sub">${cur.sub}의 공세를 ${cleared}라운드까지 막아냈다.<br>
+        던전(길·몬스터·함정·골드·명성)은 그대로 이어집니다.</div>
+      <div class="cc-next">
+        다음 — <b>${next.name}</b><br>
+        ${next.sub} · 확장 상한 <b>${next.cap}×${next.cap}</b> 해금
+      </div>
+      <div class="cc-bonus">🎁 돌파 보너스 +${bonus}G · ✨ 스킬 충전 +1</div>
+      <div class="sheet-btns" style="width:100%">
+        <button class="btn gold" id="chGo">➡ ${next.short} 시작</button>
+      </div>
+    </div>`);
+  $('#chGo').addEventListener('click', () => { closeModal(); enterBuild(); });
+}
+
+/* ------------------------------------------------------------
+   8) 엔딩 / 게임 오버 / 무한 모드
+   ------------------------------------------------------------ */
+function showEnding(){
+  const b = S.boss;
+  const gobPos = b.gob === 'left' ? 'left:2%' : 'right:2%';
+  const kills = S.totalKills, total = S.totalKills;
+  const isMain = S.mode === 'main';
+  metaClear(isMain ? 'main' : 'tutorial', S.round, b.id);
+  clearSave();
+  bgmScene('title');
+  openModal(`
+    <div class="ending-card">
+      <div class="end-scene" style="background-position:${endPos(b.id)}">
+        <img class="end-gob" style="${gobPos}" src="assets/ending_goblin.webp" alt="공사 중인 고블린">
+        <div class="end-tag">🚧 리모델링 완료</div>
+      </div>
+      <div class="end-sign">
+        <b>${isMain ? '본편 30라운드 방어 성공!' : `${S.maxRounds}라운드 방어 성공!`}</b>
+        <p>${b.endingText || '다음 층은 개발자가 열심히 땅 파는 중입니다.'}</p>
+        <div class="end-stats">명성 <b>${S.rep}</b> · 골드 <b>${Math.round(S.gold)}G</b> · 던전 <b>${S.w}×${S.h}</b> · 몬스터 <b>${S.monsters.length}</b>기</div>
+        <div class="end-total">
+          <div>누적 처치<b>${kills}</b></div>
+          <div>누적 획득 골드<b>${S.totalGold}G</b></div>
+          <div>최종 등급<b>${repTitle(S.rep)}</b></div>
+          <div>무한 최고 기록<b>${META.bestRound > 30 ? 'R' + META.bestRound : '—'}</b></div>
+        </div>
+      </div>
+      <div class="echeer">🚧 v0.9 — 고블린이 새 표지판을 세우고 열심히 삽질 중입니다.</div>
+      <div class="ending-line">
+        ${isMain ? '챕터 3의 왕국 토벌대까지 막아냈다.' : '짧은 튜토리얼을 완주했다.'} ${S.w}×${S.h}로 넓힌 던전, 레벨업한 몬스터들.<br>
+        <b>“${b.status ? ST_DEF[b.status].name : '오늘'} 속성의 보스방은 오늘도 지켜졌다.”</b>
+      </div>
+      <div class="ending-btns">
+        ${isMain ? `<button class="btn endless" id="endInfinite">♾ 무한 모드 계속하기 (R31~)</button>` : ''}
+        <button class="btn gold" id="endAgain">🎲 다른 보스로 처음부터</button>
+        <a class="btn feedback" href="prompt:아엠 던전보스 v0.9 해봤는데, 이런 점이 좋았고 이건 고쳤으면 좋겠어:">💬 피드백 / 아이디어 남기기</a>
+        <a class="btn kofi" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">☕ 개발자에게 커피 한 잔 사주기</a>
+      </div>
+    </div>`);
+  const inf = $('#endInfinite');
+  if (inf) inf.addEventListener('click', () => { closeModal(); startEndless(); });
+  $('#endAgain').addEventListener('click', () => {
+    closeModal(); resetRun(); show('screen-gacha'); resetGacha();
+  });
+  SFX.win();
+}
+function startEndless(){
+  S.mode = 'endless';
+  S.maxRounds = 9999;
+  S.round = 31;
+  S.skillCharges = Math.max(2, S.skillCharges);
+  S.goblinDone = false;
+  saveRun();
+  enterBuild();
+  banner('무한 모드', 'R31 — 패배할 때까지 최고 라운드를 노려라');
+  toast('♾ <b>무한 모드</b> — R31부터 시작합니다. 던전과 몬스터는 그대로!');
+  logLine('♾ <b>무한 모드</b> 진입 — R31');
+}
+function showGameOver(){
+  const mode = S.mode;
+  metaClear(mode === 'endless' ? 'endless' : (mode === 'tutorial' ? 'tutorial' : 'main'), S.round, S.boss.id);
+  const best = META.bestRound || 0;
+  clearSave();
+  bgmScene('title');
+  openModal(`
+    <div class="ending-card">
+      <h2>💀 GAME OVER</h2>
+      <div class="ending-line">
+        보스가 쓰러지고, 던전은 용사들의 관광지가 되었다.<br>
+        ${mode === 'endless' ? `무한 모드 <b>R${S.round}</b>까지 방어` : `라운드 <b>${S.round}</b>까지 방어`} · 명성 <b>${S.rep}</b> · 던전 ${S.w}×${S.h}
+      </div>
+      <div class="end-total">
+        <div>누적 처치<b>${S.totalKills || 0}</b></div>
+        <div>누적 획득 골드<b>${S.totalGold || 0}G</b></div>
+        <div>무한 최고 기록<b>${best > 30 ? 'R' + best : '—'}</b></div>
+        <div>이번 보스<b>${S.boss.short || S.boss.name}</b></div>
+      </div>
+      <div class="ending-btns">
+        <button class="btn gold" id="goRetry">🔁 이 보스로 다시 (R1부터)</button>
+        <button class="btn" id="goNew">🎲 다른 보스 뽑기</button>
+        <button class="btn ghost" id="goTitle">🏠 타이틀</button>
+      </div>
+    </div>`);
+  $('#goRetry').addEventListener('click', () => { closeModal(); resetRun(); startOpeningWithBoss(); });
+  $('#goNew').addEventListener('click', () => { closeModal(); resetRun(); show('screen-gacha'); resetGacha(); });
+  $('#goTitle').addEventListener('click', () => { closeModal(); resetRun(); show('screen-title'); v9TitleRefresh(); });
+  SFX.lose();
+}
+function resetRun(){
+  S.round = 1; S.gold = START_GOLD; S.rep = 0; S.skillCharges = 1; S.speed = 1;
+  S.heroes = []; S.heroesTotal = 0; S.heroesKilled = 0; S.steps = 0; S.placedMonsters = 0;
+  S.totalKills = 0; S.totalGold = 0; S.roundKills = 0; S.roundGold = 0;
+  if (S.mode === 'endless'){ S.mode = 'main'; S.maxRounds = V9_MAIN_ROUNDS; }
+  resetRelics();
+  S.goblinDone = false; S.bossLv = 0; S.log = [];
+  tutorialReset();
+  grantStarters();
+  stopMonTick(); stopAiTick(); clearFieldTraps();
+  initGrid();
+  buildBoard();
+}
+
+/* ------------------------------------------------------------
+   9) 타이틀 — 모드 선택 · 이어하기 · 수집/클리어 기록
+   ------------------------------------------------------------ */
+function v9TitleRefresh(){
+  const save = readSave();
+  const rb = $('#btnResume');
+  if (rb){
+    if (save){
+      rb.style.display = '';
+      const modeTxt = save.mode === 'tutorial' ? '튜토리얼' : save.mode === 'endless' ? '무한 모드' : `챕터 ${chapterOf(save.round)}`;
+      const boss = BOSSES.find(b => b.id === save.boss);
+      rb.innerHTML = `💾 이어하기 <small>${modeTxt} · 라운드 ${save.round}${save.mode === 'tutorial' ? '/5' : save.mode === 'endless' ? '' : '/' + (save.maxRounds || 30)} · ${(boss && (boss.short || boss.name)) || save.boss}</small>`;
+    } else rb.style.display = 'none';
+  }
+  const note = $('#titleNote');
+  if (note){
+    note.innerHTML = S.mode === 'tutorial'
+      ? `<b style="color:#ffe3a6">튜토리얼 · 5라운드</b> — 짧게 감을 잡는 모드입니다.<br>5×5 던전을 파고 몬스터를 배치해 5라운드를 막아내면 클리어!`
+      : `<b style="color:#ffe3a6">본편 · 3챕터 30라운드</b> — 챕터 1(1~10R) → 챕터 2(11~20R) → 챕터 3(21~30R) 왕국 토벌대까지.<br>10·20·30R 챕터 돌파, 30R 클리어 후 <b>무한 모드</b>로 이어집니다.`;
+  }
+  const rec = $('#titleRec');
+  if (rec){
+    const nm = Object.keys(META.monsters).length;
+    const nh = Object.keys(META.heroes).length;
+    const nb = Object.keys(META.bosses).length;
+    const badges = [];
+    if (META.clears.tutorial) badges.push('<span class="recchip done">튜토리얼 클리어 ✓</span>');
+    if (META.clears.main) badges.push('<span class="recchip done">본편 30R 클리어 ✓</span>');
+    if (META.bestRound > 30) badges.push(`<span class="recchip done">무한 최고 <b>R${META.bestRound}</b></span>`);
+    rec.innerHTML = `<div class="recrow">
+        <span class="recchip">몬스터 <b>${nm}/100</b></span>
+        <span class="recchip">모험가 <b>${nh}/36</b></span>
+        <span class="recchip">보스 <b>${nb}/14</b></span>
+      </div>
+      <div class="recrow">${badges.length ? badges.join('') : '<span style="opacity:.7">아직 클리어 기록이 없습니다 — 첫 방어를 노려 보세요</span>'}</div>`;
+  }
+  const mm = S.mode;
+  const mb = $('#hudMode');
+  if (mb) mb.textContent = mm === 'tutorial' ? '튜토리얼' : mm === 'endless' ? '무한' : '챕터 1';
+}
+function v9SetMode(mode){
+  S.mode = mode === 'tutorial' ? 'tutorial' : 'main';
+  S.maxRounds = S.mode === 'tutorial' ? V9_TUTORIAL_ROUNDS : V9_MAIN_ROUNDS;
+  $$('#roundPick button').forEach(b => {
+    const m = b.dataset.mode || (b.dataset.r === '5' ? 'tutorial' : 'main');
+    b.classList.toggle('on', m === S.mode);
+  });
+  v9TitleRefresh();
+}
+function v9StartNewGame(){
+  const save = readSave();
+  if (save){
+    const modeTxt = save.mode === 'tutorial' ? '튜토리얼' : save.mode === 'endless' ? '무한 모드' : `챕터 ${chapterOf(save.round)}`;
+    openModal(`
+      <h3>새 게임 <button class="x" onclick="closeModal()">✕</button></h3>
+      <p style="text-align:center">저장된 진행이 있습니다 — <b style="color:#ffe3a6">${modeTxt} · 라운드 ${save.round}</b><br>
+        새 게임을 시작하면 이 진행은 덮어씁니다.</p>
+      <div class="sheet-btns">
+        <button class="btn gold" id="ngNew">새로 시작</button>
+        <button class="btn" id="ngResume">💾 이어하기</button>
+      </div>
+      <div class="sheet-btns"><button class="btn ghost" onclick="closeModal()">취소</button></div>`, false);
+    $('#ngNew').addEventListener('click', () => { clearSave(); closeModal(); show('screen-gacha'); resetGacha(); });
+    $('#ngResume').addEventListener('click', () => { closeModal(); v9Resume(); });
+    return;
+  }
+  show('screen-gacha');
+  resetGacha();
+}
+function v9Resume(){
+  const d = readSave();
+  if (!d){ toast('저장된 진행이 없습니다'); v9TitleRefresh(); return; }
+  try{
+    loadRun(d);
+  }catch(e){
+    console.warn('resume failed', e);
+    clearSave();
+    toast('저장 데이터를 읽지 못했습니다 — 새 게임으로 시작합니다');
+    v9TitleRefresh();
+  }
+}
+
+/* ------------------------------------------------------------
+   10) 오프닝 컷신 — 1클릭 = 1장면 락 (P1-3)
+   ------------------------------------------------------------ */
+const V9_CUT_STEPS = [
+  {
+    title: '내 집 마련의 꿈', sub: '용사 관광코스 1번지, 그곳이었다.',
+    who: '고블린 중개사',
+    bubble: '사장님! 여기 <b>용사 코빼기도 안 보이는</b> 천혜의 명당입니다~<br>영끌해서 딱 잡으시죠!',
+    scene(){
+      setCutBoss('back'); setGoblin('front'); $('#cutGoblin').classList.remove('run');
+      bubbleShow(true); paper(false); $('#cutStamp').classList.remove('show');
+      bang(false); horde(false); title(true);
+    }
+  },
+  {
+    title: '계약서에 도장 쾅', sub: '특약: 용사 출몰 사실은 안 알려줌',
+    who: '고블린 중개사',
+    bubble: '자, 여기 <b>도장</b>만 쾅! 하시면 사장님 집입니다!',
+    scene(){
+      setCutBoss('back'); setGoblin('front'); $('#cutGoblin').classList.remove('run');
+      bubbleShow(true); paper(true); title(true); horde(false); bang(false);
+      setTimeout(() => { if (CUT.playing && CUT.step === 1){ $('#cutStamp').classList.add('show'); SFX.crit(); shake(); } }, 480);
+    }
+  },
+  {
+    title: '중개사 도주', sub: '발 빠른 퇴장 — 계약금은 이미 손에',
+    who: '',
+    bubble: '',
+    scene(){
+      bubbleShow(false); paper(false); $('#cutStamp').classList.remove('show');
+      title(true); horde(false); bang(false);
+      setGoblin('back');
+      setTimeout(() => { if (CUT.playing && CUT.step === 2){ $('#cutGoblin').classList.add('run'); noise(.5, .05); } }, 520);
+    }
+  },
+  {
+    title: '발각', sub: '저기 오는 건 용사 관광버스?!',
+    who: '보스',
+    bubble: '...잠깐. 저기 오는 건 <b>용사 관광버스</b>?!',
+    scene(){
+      setCutBoss('front'); setGoblin('back');
+      $('#cutGoblin').classList.add('run');
+      bubbleShow(true); paper(false); bang(true); horde(true); title(true);
+      flash(); SFX.warn();
+    }
+  },
+  {
+    title: '디펜스 시작', sub: '내 던전에 왜 왔니? 내 집에서 다 나가!',
+    who: '보스',
+    bubble: '<b>내 던전에 왜 왔니?! 내 집에서 다 나가!!</b>',
+    scene(){
+      setCutBoss('front'); bubbleShow(true); horde(true); bang(false); paper(false); title(true);
+    }
+  }
+];
+function startOpening(){
+  show('screen-cut');
+  CUT.playing = true; CUT.step = 0; CUT.lockUntil = 0;
+  $('#screen-cut').classList.remove('dark');
+  const b = S.boss || BOSSES[0];
+  $('#paperBoss').textContent = b.name;
+  setCutBoss('back'); setGoblin('front');
+  paper(false); $('#cutStamp').classList.remove('show'); horde(false); title(false); bang(false);
+  $('#cutGoblin').classList.remove('run');
+  /* DOM 로드가 끝난 뒤 첫 장면을 적용한다(계약서 장면 누락 방지) */
+  requestAnimationFrame(() => v9CutApply(0));
+}
+function v9CutApply(i){
+  const st = V9_CUT_STEPS[i];
+  if (!st) return;
+  CUT.step = i;
+  $$('#cutStep i').forEach((el, n) => el.classList.toggle('on', n === i));
+  const t = $('#cutTitle');
+  if (t){
+    const h = t.querySelector('h2'), p = t.querySelector('p');
+    if (h) h.textContent = st.title;
+    if (p) p.textContent = st.sub;
+  }
+  const who = $('#cutWho');
+  if (who) who.textContent = st.who || '';
+  const bt = $('#cutBubbleText');
+  if (bt) bt.innerHTML = st.bubble || '';
+  st.scene();
+  clearTimeout(CUT.timer);
+  CUT.timer = setTimeout(() => { if (CUT.playing && CUT.step === i) cutNext(); }, 4200);
+}
+function cutNext(){
+  if (!CUT.playing) return;
+  const now = Date.now();
+  if (now < (CUT.lockUntil || 0)) return;   /* 진행 락 — 연타로 장면이 스킵되지 않는다 */
+  CUT.lockUntil = now + 460;
+  clearTimeout(CUT.timer);
+  SFX.tap();
+  const next = CUT.step + 1;
+  if (next >= V9_CUT_STEPS.length){ endCut(); return; }
+  v9CutApply(next);
+}
+function endCut(){
+  CUT.playing = false;
+  clearTimeout(CUT.timer);
+  show('screen-build');
+  enterBuild();
+}
+
+/* ------------------------------------------------------------
+   11) 몬스터 상세 — 수치 표기 통일 + 회수/이동 안내 (P1-4 · P3-4)
+   ------------------------------------------------------------ */
+function showMonsterInfo(m){
+  const def = MONSTERS[m.type];
+  const upCost = Math.round(def.cost * .8);
+  const sell = Math.round(def.cost * .5);
+  const parts = monStatParts(m.type, m.el, m.traits || []);
+  const dHp = m.maxhp - def.hp;
+  const dAtk = m.atk - def.atk;
+  const el = m.el || def.el;
+  openModal(`
+    <h3>${def.name} ${elBadge(el, true)} <span style="font-size:10px;color:#b9abce">Lv.${m.lvl}</span><button class="x" onclick="closeModal()">✕</button></h3>
+    <div class="mrow"><div class="mrowsp">${monSpr(m.type, null, el)}</div>
+      <div class="statgrid" style="flex:1">
+        <div class="atk">ATK <b>${m.atk}</b>${dAtk ? `<span class="plus">+${dAtk}</span>` : ''}</div>
+        <div class="hp">HP <b>${Math.ceil(m.hp)}</b>/${m.maxhp}${dHp ? `<span class="plus">+${dHp}</span>` : ''}</div>
+        <div class="rng">RNG <b>${m.range}칸</b></div>
+        <div class="spd">SPD <b>${(m.spd || def.spd).toFixed(1)}</b></div>
+        <div>Lv <b>${m.lvl}</b></div>
+        <div>위치 <b>(${m.x},${m.y})</b></div>
+        <div class="calc">기본 HP <b>${def.hp}</b> + 보정 <b>+${dHp}</b> → <b>${m.maxhp}</b><br>
+          기본 ATK <b>${def.atk}</b> + 보정 <b>+${dAtk}</b> → <b>${m.atk}</b>
+          <span style="color:#8f80ad">(속성 ${elDef(el).name}·보스·특성·Lv.${m.lvl})</span></div>
+      </div>
+    </div>
+    <p style="display:flex;gap:6px;align-items:flex-start">
+      <span class="rtag ${def.mobile ? 'mv' : ''}" style="flex:0 0 auto">[${def.role}]</span>
+      <span style="font-size:11px;line-height:1.5;color:#d2c7e8">${def.roleDesc || ''}</span>
+    </p>
+    <p style="font-size:11px;color:#ffe3a6">✨ ${def.ability || ''}</p>
+    ${(m.traits && m.traits.length) ? `<p style="font-size:11px;line-height:1.5">
+      ${m.traits.map(t => `<span class="rtag" style="margin-right:4px">${t.name}</span>${t.desc}`).join('<br>')}
+    </p>` : ''}
+    <p>${def.note}${def.mobile
+      ? ' · 웨이브가 시작되면 배치 칸을 떠나 직접 길을 순찰합니다. 라운드가 끝나면 배치 칸으로 돌아와 풀피 회복·레벨업.'
+      : ' · 사거리 안의 용사를 <b>실시간으로</b> 공격합니다. 살아남으면 라운드마다 레벨업.'}</p>
+    <p class="mnote">📍 <b>위치 이동</b>은 무료(0G)로 레벨·스탯 그대로 옮깁니다 · 💰 <b>판매</b>는 구입가의 50%를 돌려받습니다(+${sell}G).</p>
+    <div class="sheet-btns">
+      <button class="btn" id="mMove" style="border-color:#6aa8ff;color:#d7e6ff">📍 위치 이동 <span style="font-size:10px;color:#9dc2ff">무료</span></button>
+    </div>
+    <div class="sheet-btns">
+      <button class="btn" id="mUp" ${S.gold < upCost ? 'disabled' : ''}>⬆ 레벨업 ${upCost}G</button>
+      <button class="btn red" id="mSell">💰 판매 +${sell}G</button>
+    </div>`, false);
+  $('#mMove').addEventListener('click', () => {
+    if (!m.alive) return closeModal();
+    closeModal();
+    S.buyMon = null; S.buyTrap = null; S.buyHire = null;
+    S.tool = 'inspect';
+    S.moveMon = m;
+    S.preview = null;
+    dropGhosts(); clearHighlights();
+    SFX.tap();
+    renderFoot(); renderAll(); updateStartbar();
+    refreshHint(`<b>${def.name}</b> 이동 중 — 옮길 빈 길(+)을 탭하세요. 한 번 더 탭하면 0G로 이동`);
+    const mh = $('#mapHint'); if (mh) mh.textContent = '📍 이동할 빈 길(+)을 탭';
+    toast(`<b>${def.name}</b> 이동 모드 — 빈 길(+)을 탭`);
+  });
+  $('#mUp').addEventListener('click', () => {
+    if (S.gold < upCost) return;
+    S.gold -= upCost; m.lvl++;
+    m.maxhp = Math.round(m.maxhp * 1.4); m.hp = m.maxhp;
+    m.atk = Math.round(m.atk * 1.35) + (m.traits && m.traits.some(t => t.id === 'loyal') ? 1 : 0);
+    SFX.build(); closeModal(); renderAll(); renderSide(); updateStartbar(); saveRun();
+  });
+  $('#mSell').addEventListener('click', () => {
+    if (!m.alive) return closeModal();
+    const c = cell(m.x, m.y); if (c) c.monster = null;
+    S.monsters = S.monsters.filter(x => x !== m);
+    m.alive = false;
+    S.gold += sell; SFX.coin(); closeModal(); renderAll(); renderSide(); updateStartbar(); saveRun();
+    toast(`💰 <b>${def.name}</b> 판매 — +${sell}G`);
+  });
+}
+function showTrapInfo(t){
+  const def = TRAPS[t.type];
+  const refund = Math.round(trapCost(t.type) * .5);
+  openModal(`
+    <h3>${def.name}<button class="x" onclick="closeModal()">✕</button></h3>
+    <div class="mrow"><span class="trapico big" style="background-position:${trapPos(def.img)}"></span>
+      <p>${def.note}. 용사가 밟으면 <b>발동</b> 이미지로 바뀌며 피해를 줍니다. 라운드마다 재사용됩니다.</p>
+    </div>
+    <p class="mnote">🔨 <b>철거</b>하면 설치비의 50%를 환불받습니다 (${trapCost(t.type)}G → <b>+${refund}G</b>).
+      아이콘이 다른 <b>설치형 장판</b>은 트랩퍼 몬스터가 웨이브 중 직접 까는 덫입니다.</p>
+    <div class="sheet-btns">
+      <button class="btn" onclick="closeModal()">닫기</button>
+      <button class="btn red" id="tRemove">🔨 철거 +${refund}G</button>
+    </div>`, false);
+  $('#tRemove').addEventListener('click', () => {
+    const c = cell(t.x, t.y); if (c) c.trap = null;
+    S.traps = S.traps.filter(x => x !== t);
+    S.gold += refund; SFX.dig(); closeModal(); renderAll(); renderSide(); updateStartbar(); saveRun();
+    toast(`🔨 <b>${def.name}</b> 철거 — +${refund}G`);
+  });
+}
+
+/* ------------------------------------------------------------
+   12) 드로어 — 몬스터(수치 통일·스크롤 힌트) · 함정(아이콘 구분) · 도감
+   ------------------------------------------------------------ */
+function elPickerRow(){
+  const cur = S.buyEl || 'none';
+  const base = ['none', ...EL_KEYS].map(id => {
+    const d = id === 'none' ? { name: '기본', icon: '🎨', color: '#b3a5cf' } : ELEMENTS[id];
+    return `<button data-buyel="${id}" class="${cur === id ? 'on' : ''}"><span class="dot" style="color:${d.color}"></span>${d.icon} ${d.name}</button>`;
+  }).join('');
+  return `<div class="elwrap" id="buyElWrap"><div class="elrow" id="buyElRow">${base}</div><span class="elarrow">›</span></div>`;
+}
+function v9WireElWrap(){
+  $$('.elwrap').forEach(w => {
+    const row = w.querySelector('.elrow');
+    if (!row) return;
+    const upd = () => w.classList.toggle('atend', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4);
+    row.addEventListener('scroll', upd, { passive: true });
+    setTimeout(upd, 40);
+  });
+}
+function openMonsterDrawer(){
+  if (!S.drawerCat) S.drawerCat = 'all';
+  const cats = [['all', '전체'], ['tank', '탱커·근접'], ['ranged', '원거리·마법'], ['support', '트랩·서포터']];
+  const catRow = cats.map(([id, lb]) => `<button data-cat="${id}" class="${S.drawerCat === id ? 'on' : ''}">${lb}</button>`).join('');
+  const roster = S.hired.map((h, i) => {
+    const d = MONSTERS[h.type];
+    const e = h.el || d.el;
+    const st = monStatParts(h.type, e, h.traits || []);
+    return `<button class="mcard ${S.buyHire === i ? 'on' : ''}" data-hire="${i}">
+      <span class="elb sm el-${e}">${elDef(e).icon}</span>
+      <span class="mv">${monSpr(h.type, null, e)}</span>
+      <span class="nm"><span title="${d.name}">${d.name}</span><b>0G</b></span>
+      <span class="st"><i>⚔${st.atk}</i><i>♥${st.hp}</i><i class="r">◎${st.range}</i></span>
+    </button>`;
+  }).join('');
+  const cards = Object.keys(MONSTERS).filter(k => S.drawerCat === 'all' || MONSTERS[k].cat === S.drawerCat).map(k => {
+    const m = MONSTERS[k];
+    const e = S.buyEl || m.el;
+    const cost = monCost(k, S.buyEl);
+    const st = monStatParts(k, e, []);
+    const dA = st.atk - m.atk, dH = st.hp - m.hp;
+    return `<button class="mcard ${S.buyMon === k ? 'on' : ''} ${S.gold < cost ? 'poor' : ''}" data-mon="${k}">
+      <span class="elb sm el-${e}">${elDef(e).icon}</span>
+      <span class="mv">${monSpr(k, null, e)}</span>
+      <span class="nm"><span title="${m.name}">${m.name}</span><b>${cost}G</b></span>
+      <span class="st"><i>⚔${st.atk}${dA ? `<span class="plus">+${dA}</span>` : ''}</i><i>♥${st.hp}${dH ? `<span class="plus">+${dH}</span>` : ''}</i><i class="r">◎${st.range}</i></span>
+      <span class="tier">${m.tier}T</span>
+    </button>`;
+  }).join('');
+  openModal(`<div class="mon-drawer">
+    <h2 style="font-size:16px">👹 몬스터 고용<small>속성을 고르면 같은 몬스터의 다른 속성 버전을 부를 수 있습니다 · ${Object.keys(MONSTERS).length}종</small></h2>
+    <div class="mrowline"><div class="tt"><b>💰 ${Math.round(S.gold)}G</b><span>대기 ${S.hired.length}기 · 배치 ${S.monsters.filter(m => m.alive).length}기</span></div>
+      <button class="btn sm gold" id="mJobBtn">📜 구인공고</button></div>
+    <div class="msec">소환 속성 <span style="font-weight:400;color:#8f80ad">← 좌우로 넘겨 보세요 →</span></div>
+    ${elPickerRow()}
+    ${S.hired.length ? `<div class="msec">대기 명단 — 탭하면 바로 배치 (0G)</div><div class="mgrid">${roster}</div>` : ''}
+    <div class="msec">고용 가능</div>
+    <div class="elrow">${catRow}</div>
+    <div class="mgrid" id="monGrid">${cards}</div>
+    <p class="mnote">표시 능력치는 <b>지금 보스·속성 보정이 반영된 실제 값</b>입니다(+는 기본값 대비 증가분). 카드를 탭하면 지도로 돌아가 배치합니다.</p>
+  </div>`, false);
+  $('#sheet').classList.add('mon-sheet');
+  v9WireElWrap();
+  $('#mJobBtn').addEventListener('click', () => { closeModal(); openJobPosting(); });
+  $$('#buyElRow button').forEach(b => b.addEventListener('click', () => {
+    S.buyEl = b.dataset.buyel === 'none' ? null : b.dataset.buyel;
+    SFX.tap(); openMonsterDrawer();
+  }));
+  $$('.elrow button[data-cat]').forEach(b => b.addEventListener('click', () => {
+    S.drawerCat = b.dataset.cat; SFX.tap(); openMonsterDrawer();
+  }));
+  $$('#monGrid [data-mon]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.mon;
+    S.buyMon = k; S.buyHire = null; S.tool = 'monster'; S.preview = null;
+    closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
+    toast(`${MONSTERS[k].name} ${elBadge(S.buyEl || MONSTERS[k].el, true)} — 빈 길을 두 번 탭`);
+  }));
+  $$('[data-hire]').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.hire;
+    S.buyHire = i; S.buyMon = null; S.tool = 'monster'; S.preview = null;
+    closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
+    const hd = S.hired[i], hdef = MONSTERS[hd.type], hEl = hd.el || hdef.el;
+    toast(`${hdef.name} ${elBadge(hEl, true)} 배치 대기 — 빈 길을 두 번 탭`);
+  }));
+}
+function openTrapDrawer(){
+  const rows = Object.entries(TRAPS).map(([k, t]) => {
+    const cost = trapCost(k);
+    return `<button class="tcard2 ${S.buyTrap === k ? 'on' : ''} ${S.gold < cost ? 'poor' : ''}" data-trap="${k}">
+      <span class="bd">구매형</span>
+      <span class="trapico" style="background-position:${trapPos(t.img)}"></span>
+      <span class="nm"><span>${t.name}</span><b>${cost}G</b></span>
+      <span class="eff">${t.note}</span></button>`;
+  }).join('');
+  openModal(`${drawerTitle('🪤 함정', '내가 직접 설치하는 <b>구매형</b> 함정과, 트랩퍼 몬스터가 까는 <b>설치형</b> 장판은 아이콘·테두리로 구분됩니다.')}
+    <div class="msec">구매형 함정 — 골드로 설치 (라운드마다 재사용)</div>
+    <div class="trapbuy">${rows}</div>
+    <div class="msec" style="margin-top:6px">설치형 장판 8종 — 트랩퍼가 웨이브 중 직접 설치</div>
+    <div class="trapset">${trapSetCards()}</div>
+    <p class="mnote">트랩퍼 몬스터는 웨이브 중 길을 돌아다니며 자기 속성의 장판을 깝니다. 용사가 밟으면 피해·둔화와
+      함께 속성 상태이상이 붙고, 같은 칸에 덫이 겹치지 않습니다. 덫 태엽 크랭크 유물로 쿨타임을 절반으로 줄일 수 있습니다.</p>`, false);
+  $$('[data-trap]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.trap;
+    S.buyTrap = k; S.buyMon = null; S.buyHire = null; S.tool = 'trap'; S.preview = null;
+    closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
+    toast(`${TRAPS[k].name} — 빈 길을 한 번 탭하면 미리보기, 한 번 더 탭하면 설치`);
+  }));
+}
+function openCodex(){
+  if (!S.codexEl) S.codexEl = 'all';
+  metaSeenMonsters(); saveMeta();
+  const elRow = ['all', ...EL_KEYS].map(id => {
+    const d = id === 'all' ? { name: '전체', icon: '📚', color: '#b3a5cf' } : ELEMENTS[id];
+    return `<button data-cel="${id}" class="${S.codexEl === id ? 'on' : ''}"><span class="dot" style="color:${d.color}"></span>${d.icon} ${d.name}</button>`;
+  }).join('');
+  const list = Object.keys(MONSTERS).filter(k => S.codexEl === 'all' || MONSTERS[k].el === S.codexEl);
+  const owned = k => !!(S.seen[k] || META.monsters[k]);
+  const cards = list.map(k => {
+    const m = MONSTERS[k];
+    const e = m.el;
+    return `<button class="cardx" data-info2="${k}">
+      <span class="mv">${monSpr(k, null, e)}</span>
+      <span class="tx"><b>${m.name} ${elBadge(e, true)} ${m.still ? '<span style="font-size:8px;color:#8f80ad">고정</span>' : ''}${m.pack ? '<span style="font-size:8px;color:#8f80ad">무리</span>' : ''}</b>
+        <span>${m.race} · ${m.role} · ${m.tier}T ${owned(k) ? '· ✅ 보유' : '· 미보유'}</span></span>
+      <span class="rt">⚔${m.atk}<br>♥${m.hp}<br>◎${m.range}</span>
+    </button>`;
+  }).join('');
+  const chart = EL_KEYS.map(id => {
+    const d = ELEMENTS[id];
+    const adv = d.adv.map(x => `<span>${elDef(x).icon}${elDef(x).name}</span>`).join(' ');
+    return `<div class="ech"><b style="color:${d.color}">${d.icon} ${d.name}</b>유리: ${adv || '—'}${d.st ? `<br>상태: ${ST_DEF[d.st] ? ST_DEF[d.st].name : d.st}` : '<br>아군 회복'}</div>`;
+  }).join('');
+  const nm = Object.keys(META.monsters).length;
+  const nh = Object.keys(META.heroes).length;
+  const nb = Object.keys(META.bosses).length;
+  openModal(`${drawerTitle('📖 도감', `영구 기록 — 몬스터 <b style="color:#ffe3a6">${nm}/100</b> · 조우한 모험가 <b style="color:#ffe3a6">${nh}/36</b> · 보스 <b style="color:#ffe3a6">${nb}/14</b>${META.clears.main ? ' · 본편 클리어 ✓' : ''}`)}
+    <div class="elrow">${elRow}</div>
+    <div class="elchart">${chart}</div>
+    <div class="msec">몬스터 ${list.length}종 표시 · 보유 ${list.filter(owned).length}종</div>
+    <div class="codex" style="display:flex;flex-direction:column;gap:4px;max-height:38vh;overflow:auto">${cards}</div>`, false);
+  $$('[data-cel]').forEach(b => b.addEventListener('click', () => {
+    S.codexEl = b.dataset.cel; SFX.tap(); openCodex();
+  }));
+  $$('[data-info2]').forEach(b => b.addEventListener('click', () => {
+    showCodexInfo(b.dataset.info2);
+  }));
+}
+function showCodexInfo(k){
+  const m = MONSTERS[k];
+  const adv = elDef(m.el).adv.map(x => `${elDef(x).icon}${elDef(x).name}`).join(' ') || '—';
+  const st = monStatParts(k, m.el, []);
+  openModal(`<h3 style="font-size:15px">${m.name} ${elBadge(m.el, true)}<button class="x" onclick="closeModal()">✕</button></h3>
+    <div class="mrow"><div class="mrowsp">${monSpr(k, null, m.el)}</div>
+      <div class="statgrid" style="flex:1">
+        <div class="atk">ATK <b>${st.atk}</b></div><div class="hp">HP <b>${st.hp}</b></div>
+        <div class="rng">RNG <b>${st.range}칸</b></div><div class="spd">SPD <b>${st.spd.toFixed(1)}</b></div>
+        <div>등급 <b>${m.tier}T</b></div><div>값 <b>${m.cost}G</b></div>
+      </div></div>
+    <p><span class="rtag">${m.race}</span> <span class="rtag mv">${m.role}</span> ${m.still ? '<span class="rtag">고정형</span>' : ''}${m.pack ? `<span class="rtag">무리 ${m.pack}기</span>` : ''}</p>
+    <p style="font-size:11.5px;color:#d2c7e8;line-height:1.6">${m.roleDesc || ''}</p>
+    <p style="font-size:11.5px;color:#ffe3a6">✨ ${m.ability}</p>
+    <p class="mnote">속성 상성 — 유리: ${adv} · 불리: ${EL_KEYS.filter(e => ELEMENTS[e].adv.includes(m.el)).map(e => elDef(e).name).join(' ') || '—'}</p>
+    <div class="sheet-btns"><button class="btn" onclick="closeModal()">닫기</button></div>`, false);
+}
+
+/* 다음 침입자 미리보기 — 챕터 파티 기준 */
+function renderNextWave(){
+  const ids = partyFor(S.round);
+  const list = ids.slice(0, 6).map(id => {
+    const d = H_def(id);
+    return d ? `<span class="nwfront" title="${d.name}">${heroFront(id, 'nwhf')}</span>` : '';
+  }).join('');
+  const html = `<span class="nw-t">다음 침입자</span>${list}<span class="nw-more">${ids.length}명</span>`;
+  const sn = $('#sideNext'); if (sn) sn.innerHTML = html;
+  const mn = $('#nextWaveMobile'); if (mn) mn.innerHTML = html;
+}
+
+/* ------------------------------------------------------------
+   13) 시작 훅
+   ------------------------------------------------------------ */
+function initMapEventsOnce(){
+  if (window.__v9MapHooked) return;
+  window.__v9MapHooked = true;
+  const b = $('#camToggle');
+  if (b){ b.classList.remove('on'); b.textContent = '전체'; b.title = '전체 보기 — 탭하면 선두 용사 추적'; }
+}
+(function v9Init(){
+  /* 타이틀 모드 버튼 */
+  const rp = $('#roundPick');
+  if (rp){
+    rp.innerHTML = `
+      <button data-r="30" data-mode="main" class="on">본편 · 3챕터 (30라운드)</button>
+      <button data-r="5" data-mode="tutorial">튜토리얼 · 짧게 (5라운드)</button>`;
+    rp.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      SFX.tap();
+      v9SetMode(b.dataset.mode || 'main');
+    });
+  }
+  const ta = document.querySelector('.title-actions');
+  if (ta && !$('#btnResume')){
+    const rb = document.createElement('button');
+    rb.className = 'btn'; rb.id = 'btnResume'; rb.style.display = 'none';
+    rb.textContent = '💾 이어하기';
+    ta.insertBefore(rb, ta.firstChild);
+  }
+  const rb0 = $('#btnResume');
+  if (rb0){
+    const rb2 = rb0.cloneNode(true);
+    rb0.parentNode.replaceChild(rb2, rb0);
+    rb2.addEventListener('click', () => { SFX.tap(); v9Resume(); });
+  }
+  const tn = $('.title-note');
+  if (tn && !$('#titleNote')){
+    tn.id = 'titleNote';
+    const rec = document.createElement('div');
+    rec.id = 'titleRec'; rec.className = 'title-rec';
+    tn.parentNode.insertBefore(rec, tn.nextSibling);
+  }
+  const g = $('#btnGacha');
+  if (g){
+    g.textContent = '🎰 무료 보스 가챠 뽑기';
+    g.addEventListener('click', () => { v9StartNewGame(); });
+  }
+  const rb2 = $('#btnRollBoss');
+  if (rb2) rb2.className = 'btn ghost';
+  const sr = $('#btnStartRun');
+  if (sr){
+    sr.className = 'btn gold';
+    sr.textContent = '▶ 이 보스로 던전 시작';
+  }
+  const st = $('#btnSound');
+  if (st){
+    const clone = st.cloneNode(true);
+    st.parentNode.replaceChild(clone, st);
+    clone.addEventListener('click', () => toggleSound());
+  }
+  const hm = $('.tb-round');
+  if (hm && !$('#hudMode')){
+    hm.innerHTML = `<span class="mode" id="hudMode">챕터 1</span> · 라운드 <b id="hudRound">1</b>/<span id="hudMax">30</span>`;
+  }
+  const hm2 = $('#hudMax'); if (hm2) hm2.textContent = V9_MAIN_ROUNDS;
+  const gg = $('#ggTimerBox');
+  if (gg && !$('#ggUnit')){
+    gg.innerHTML = `<b id="ggTime">10.0</b><span class="unit" id="ggUnit">초</span>`;
+  }
+  /* 기존 가챠 버튼 리스너 제거(새 게임 확인 모달로 대체) */
+  if (g){
+    const g2 = g.cloneNode(true);
+    g.parentNode.replaceChild(g2, g);
+    g2.addEventListener('click', () => { SFX.sting(); v9StartNewGame(); });
+  }
+  v9TitleRefresh();
+  initMapEventsOnce();
+  bgmScene('title');
+  metaSeenMonsters();
+  saveMeta();
+})();
+
+
 /* =========================================================
    시작
    ========================================================= */
@@ -6912,6 +8631,8 @@ buildHeroSpriteCss();
 buildMonSpriteCss();
 initGrid();
 S.boss = BOSSES[0];
+S.camera = false;
+setCamMode(false, true);
 buildBoard();
 initMapEvents();
 initMapResizeWatcher();
