@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>근무 스케줄표 자동 생성</title>
+<style>
+:root{--head:#334155;--off:#e2e8f0;--ink:#17202b;--mut:#64748b;--line:#dbe2ea;--accent:#2563eb;--bad:#dc2626;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f6f8fa}
+main{max-width:1180px;margin:auto;padding:22px 16px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 18px;line-height:1.55}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}h2{font-size:17px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}label{font-size:13px;color:var(--mut);display:grid;gap:5px}
+input,select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff;min-width:0}
+.check{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;padding-top:22px}.check input{width:18px;height:18px}
+.person{display:grid;grid-template-columns:1.1fr .8fr .65fr .8fr 1.2fr .95fr auto;gap:8px;margin:8px 0;align-items:end}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:13px;color:var(--mut);line-height:1.6}.warn{color:var(--bad)}.good{color:var(--ok);font-weight:700}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;min-width:900px;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 4px;text-align:center;white-space:nowrap}th{background:var(--head);color:#fff}
+td.name,th.name{text-align:left;padding-left:10px;position:sticky;left:0;background:#fff;z-index:1}th.name{background:var(--head)}
+td.off{background:var(--off);color:#475569}td.leave{background:#fef3c7;color:#92400e}td.cell{cursor:pointer}td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.weekend{color:#fca5a5}.holiday{color:#fde68a}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.55}.stat b{display:block}
+#formatPreview{max-width:100%;max-height:260px;border:1px solid var(--line);border-radius:10px;display:none;margin-top:10px}
+@media(max-width:760px){.person{grid-template-columns:1fr 1fr}.person .del{grid-column:span 2}main{padding:16px 10px 50px}}
+@media print{body{background:#fff}.noprint{display:none!important}main{max-width:none;padding:0}.card{border:0;padding:0}table{min-width:0;font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<h1>근무 스케줄표 자동 생성</h1>
+<p class="sub">스케줄 근무용 월간 근무표입니다. 월 휴무는 그달 주말 일수 + 평일에 걸린 국가공휴일(설·추석·대체공휴일 포함)로 자동 산정합니다. 셀을 눌러 직접 고칠 수 있고, 조건이 어긋나면 아래에 바로 알려줍니다.</p>
+
+<section class="card noprint">
+<h2>1. 기본 조건</h2>
+<div class="grid">
+<label>대상 월<input id="month" type="month" value="2027-01"></label>
+<label>하루 최소 근무 인원<input id="minWorkers" type="number" min="1" value="3"></label>
+<label>최대 연속 근무일<input id="maxStreak" type="number" min="1" value="6"></label>
+<label>창립일·임시공휴일 날짜 (선택)<input id="extraHolidays" value="" placeholder="예: 15"></label>
+<label class="check"><input id="includeExtra" type="checkbox"> 창립일·임시공휴일도 휴무 산정에 포함</label>
+<label class="check"><input id="leaderRule" type="checkbox" checked> 팀장·부장 중 하루 최소 1명 근무</label>
+<label class="check"><input id="leaveInOff" type="checkbox" checked> 지정 휴일(연차)을 월 휴무 횟수에 포함</label>
+</div>
+<p class="note" id="holidayInfo" style="margin-top:10px"></p>
+</section>
+
+<section class="card noprint">
+<h2>2. 인원</h2>
+<div class="person" style="color:var(--mut);font-size:12px"><span>이름</span><span>직급</span><span>월 휴무 (비우면 자동)</span><span>고정 휴일</span><span>필수 휴무일·연차 날짜</span><span>쉬는 패턴</span><span></span></div>
+<div id="people"></div>
+<div class="row"><button id="addPerson">+ 인원 추가</button></div>
+<p class="note">월 휴무를 비워두면 주말+국가공휴일 기준으로 자동 산정합니다. 필수 휴무일은 먼저 고정하고 남은 휴무를 균등하게 채웁니다. 날짜는 쉼표로 적어주세요. 예: 5, 12, 20</p>
+</section>
+
+<section class="card noprint">
+<h2>3. 기존 양식 맞추기 (1차)</h2>
+<div class="grid">
+<label>기존 스케줄표 이미지/PDF<input id="formatFile" type="file" accept="image/*,.pdf"></label>
+<label>표 머리 색상<input id="headColor" type="color" value="#334155"></label>
+<label>휴무 칸 색상<input id="offColor" type="color" value="#e2e8f0"></label>
+<label>근무 표기<input id="workLabel" value="근무" maxlength="4"></label>
+<label>휴무 표기<input id="offLabel" value="휴무" maxlength="4"></label>
+<label>연차 표기<input id="leaveLabel" value="연차" maxlength="4"></label>
+</div>
+<img id="formatPreview" alt="기존 양식 미리보기">
+<p class="note">지금 버전은 양식을 올려두고 보면서 색상·표기를 맞추는 단계입니다. 이미지/PDF에서 표 구조를 자동으로 읽는 기능은 정확도 확인이 필요해서 2차로 분리했습니다.</p>
+</section>
+
+<div class="row noprint">
+<button class="primary" id="generate">스케줄 자동 생성</button>
+<button id="csv">엑셀(CSV) 내려받기</button>
+<button id="print">인쇄 / PDF 저장</button>
+<button id="reset">예시로 초기화</button>
+</div>
+
+<section class="card">
+<h2 id="resultTitle">결과</h2>
+<div id="messages" class="note">조건을 확인한 뒤 자동 생성을 눌러주세요.</div>
+<div class="scroll" style="margin-top:12px"><table id="table"></table></div>
+<h2 style="margin-top:18px">인원별 통계</h2>
+<div id="stats" class="stats"></div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const DOW=["일","월","화","수","목","금","토"];
+const DEFAULTS=[
+ {name:"김부장",role:"부장",off:"",fixed:"",leave:"",pattern:"double"},
+ {name:"이팀장",role:"팀장",off:"",fixed:"",leave:"12",pattern:"single"},
+ {name:"박사원",role:"팀원",off:"",fixed:"",leave:"",pattern:"balanced"},
+ {name:"최사원",role:"팀원",off:"",fixed:"3",leave:"",pattern:"single"},
+ {name:"정사원",role:"팀원",off:"",fixed:"",leave:"20,21",pattern:"double"}
+];
+let result=null;
+
+function parseDays(text,days){return [...new Set(String(text||"").split(/[,\s]+/).map(Number).filter(n=>n>=1&&n<=days))];}
+function monthInfo(value){const [y,m]=value.split("-").map(Number);const days=new Date(y,m,0).getDate();
+ return {y,m,days,dow:Array.from({length:days},(_,i)=>new Date(y,m-1,i+1).getDay())};}
+// 한국 국가공휴일 (설·추석·대체공휴일 포함). 임시공휴일은 옵션 입력으로 추가.
+const NATIONAL_HOLIDAYS={
+ 2026:{1:[1],2:[16,17,18],3:[1,2],5:[1,5,24,25],6:[6],7:[17],8:[15,17],9:[24,25,26],10:[3,5,9],12:[25]},
+ 2027:{1:[1],2:[6,7,8,9],3:[1],5:[1,3,5,13],6:[6],7:[17,19],8:[15,16],9:[14,15,16],10:[3,4,9,11],12:[25,27]}
+};
+function nationalHolidays(y,m){return (NATIONAL_HOLIDAYS[y]&&NATIONAL_HOLIDAYS[y][m])||[];}
+function baseOffInfo(info,extra,includeExtra){
+ const nat=nationalHolidays(info.y,info.m);
+ const weekend=info.dow.filter(d=>d===0||d===6).length;
+ const weekdayNat=nat.filter(d=>info.dow[d-1]!==0&&info.dow[d-1]!==6).length;
+ const extraCount=includeExtra?extra.filter(d=>info.dow[d-1]!==0&&info.dow[d-1]!==6&&!nat.includes(d)).length:0;
+ return {nat,weekend,weekdayNat,extraCount,baseOff:weekend+weekdayNat+extraCount,
+   holidays:[...new Set([...nat,...(includeExtra?extra:[])])].sort((a,b)=>a-b)};
+}
+function updateHolidayInfo(){
+ const info=monthInfo($("month").value||"2027-01");
+ const extra=parseDays($("extraHolidays").value,info.days);
+ const b=baseOffInfo(info,extra,$("includeExtra").checked);
+ $("holidayInfo").innerHTML=`<b>${info.y}년 ${info.m}월 휴무 산정:</b> 주말 ${b.weekend}일 + 평일 국가공휴일 ${b.weekdayNat}일`+
+  (b.extraCount?` + 창립일·임시공휴일 ${b.extraCount}일`:"")+
+  ` = <b>월 휴무 ${b.baseOff}일</b>`+
+  (b.nat.length?` (국가공휴일: ${b.nat.join(", ")}일)`:" (국가공휴일 없음)")+
+  (NATIONAL_HOLIDAYS[info.y]?"":" · 이 연도는 공휴일 데이터가 없어 주말만 셉니다.");
+ document.querySelectorAll(".p-off").forEach(el=>el.placeholder="자동 "+b.baseOff);
+}
+
+/*__LOGIC_START__*/
+function generateSchedule(cfg){
+ const {days,dow,holidays,people,minWorkers,maxStreak,leaderRule,leaveInOff}=cfg;
+ const holidaySet=new Set(holidays);
+ const isSpecial=d=>dow[d]===0||dow[d]===6||holidaySet.has(d+1);
+ const forced=people.map(p=>{
+   const s=new Map();
+   parseDays(p.leave,days).forEach(d=>s.set(d-1,"leave"));
+   if(p.fixed!==""&&p.fixed!=null) for(let d=0;d<days;d++) if(dow[d]===Number(p.fixed)&&!s.has(d)) s.set(d,"off");
+   return s;
+ });
+ const target=people.map((p,i)=>{
+   const leaveCount=[...forced[i].values()].filter(v=>v==="leave").length;
+   return Math.max(forced[i].size, Number(p.off||0)+(leaveInOff?0:leaveCount));
+ });
+ let best=null;
+ for(let trial=0;trial<16;trial++){
+   const grid=people.map((p,i)=>Array.from({length:days},(_,d)=>forced[i].get(d)||"work"));
+   const offCount=grid.map(r=>r.filter(v=>v!=="work").length);
+   const rand=mulberry32(12345+trial*997);
+   // Assign remaining days off, most constrained people first each round.
+   for(let guard=0;guard<days*people.length*3;guard++){
+     const need=people.map((p,i)=>target[i]-offCount[i]);
+     if(need.every(n=>n<=0)) break;
+     const order=people.map((_,i)=>i).filter(i=>need[i]>0)
+       .sort((a,b)=>(need[b]/(days))-(need[a]/(days))+ (rand()-.5)*.05);
+     let progressed=false;
+     for(const i of order){
+       if(offCount[i]>=target[i]) continue;
+       let bestDay=-1,bestScore=-Infinity;
+       for(let d=0;d<days;d++){
+         if(grid[i][d]!=="work") continue;
+         const workers=grid.filter(r=>r[d]==="work").length;
+         const leaders=grid.filter((r,j)=>r[d]==="work"&&isLeader(people[j].role)).length;
+         let score=rand()*2.2;
+         // Keep staffing feasible where possible; allow a violation only as a last resort.
+         if(workers-1<minWorkers) score-=80;
+         if(leaderRule&&isLeader(people[i].role)&&leaders-1<1) score-=80;
+         // Urgency grows as the month runs out and as the work streak grows.
+         const left=days-d, still=target[i]-offCount[i];
+         score+=still/Math.max(1,left)*7;
+         let streak=0; for(let k=d-1;k>=0&&grid[i][k]==="work";k--) streak++;
+         score+=Math.min(streak,maxStreak)*1.15;
+         if(streak>=maxStreak) score+=18;
+         // Fair weekend/holiday rest: favour people with fewer special days off.
+         if(isSpecial(d)){
+           const specialOff=grid[i].filter((v,k)=>v!=="work"&&isSpecial(k)).length;
+           const avg=grid.reduce((sum,r)=>sum+r.filter((v,k)=>v!=="work"&&isSpecial(k)).length,0)/people.length;
+           score+=4+(avg-specialOff)*2.4;
+         }
+         // Mild preference for two-day rests, penalty for very long rests.
+         const prevOff=d>0&&grid[i][d-1]!=="work", nextOff=d<days-1&&grid[i][d+1]!=="work";
+         const pattern=people[i].pattern||"balanced";
+         if(pattern==="double"){ if(prevOff||nextOff) score+=7; }
+         else if(pattern==="single"){ if(prevOff||nextOff) score-=9; }
+         else if(prevOff||nextOff) score+=1.1;
+         let run=1; for(let k=d-1;k>=0&&grid[i][k]!=="work";k--)run++;
+         for(let k=d+1;k<days&&grid[i][k]!=="work";k++)run++;
+         if(run>3) score-=(run-3)*3;
+         // Spread rests through the month.
+         const ideal=(offCount[i]+.5)/Math.max(1,target[i])*days;
+         score-=Math.abs(d-ideal)*.13;
+         if(score>bestScore){bestScore=score;bestDay=d;}
+       }
+       if(bestDay>=0){grid[i][bestDay]="off";offCount[i]++;progressed=true;}
+     }
+     if(!progressed) break;
+   }
+   improveGrid(grid,cfg,target,isSpecial,forced);
+   const score=scoreGrid(grid,cfg,target,isSpecial);
+   if(!best||score<best.score) best={grid,score,target};
+   
+ }
+ return best;
+}
+function improveGrid(grid,cfg,target,isSpecial,forced){
+ // Hill-climbing: move one rest day, or swap who rests on a day, while it helps.
+ let current=scoreGrid(grid,cfg,target,isSpecial);
+ for(let pass=0;pass<14;pass++){
+   let bestMove=null,bestScore=current;
+   const tryMove=apply=>{
+     const undo=apply();const s=scoreGrid(grid,cfg,target,isSpecial);undo();
+     if(s<bestScore-0.001){bestScore=s;bestMove=apply;}
+   };
+   grid.forEach((row,i)=>{
+     for(let from=0;from<cfg.days;from++){
+       if(row[from]==="work"||forced[i].has(from)) continue;
+       for(let to=0;to<cfg.days;to++){
+         if(row[to]!=="work") continue;
+         tryMove(()=>{row[from]="work";row[to]="off";
+           return ()=>{row[from]="off";row[to]="work";};});
+       }
+     }
+   });
+   for(let d=0;d<cfg.days;d++) grid.forEach((row,i)=>{
+     if(row[d]==="work"||forced[i].has(d)) return;
+     grid.forEach((other,j)=>{
+       if(i===j||other[d]!=="work") return;
+       tryMove(()=>{row[d]="work";other[d]="off";
+         return ()=>{row[d]="off";other[d]="work";};});
+     });
+   });
+   if(!bestMove) break;
+   bestMove();current=bestScore;
+ }
+ return grid;
+}
+function isLeader(role){return role==="팀장"||role==="부장";}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function scoreGrid(grid,cfg,target,isSpecial){
+ const {days,people,minWorkers,maxStreak,leaderRule}=cfg;let score=0;
+ const idealWorkers=(people.length*days-target.reduce((a,b)=>a+b,0))/days;
+ for(let d=0;d<days;d++){
+   const workers=grid.filter(r=>r[d]==="work").length;
+   score+=Math.abs(workers-idealWorkers)*7;
+   if(workers<minWorkers) score+=(minWorkers-workers)*500;
+   if(leaderRule&&!grid.some((r,i)=>r[d]==="work"&&isLeader(people[i].role))) score+=500;
+ }
+ grid.forEach((row,i)=>{
+   const off=row.filter(v=>v!=="work").length;
+   score+=Math.abs(off-target[i])*120;
+   let streak=0;
+   row.forEach(v=>{streak=v==="work"?streak+1:0;if(streak>maxStreak)score+=(streak-maxStreak)*45;});
+   const pattern=people[i].pattern||"balanced";let run=0;
+   const runs=[];row.forEach(v=>{if(v!=="work")run++;else{if(run)runs.push(run);run=0;}});if(run)runs.push(run);
+   runs.forEach(r=>{
+     if(pattern==="double"){ if(r===1)score+=16; if(r>2)score+=(r-2)*12; }
+     else if(pattern==="single"){ if(r>1)score+=(r-1)*20; }
+   });
+ });
+ const specialWork=grid.map(r=>r.filter((v,d)=>v==="work"&&isSpecial(d)).length);
+ const avg=specialWork.reduce((a,b)=>a+b,0)/Math.max(1,specialWork.length);
+ score+=specialWork.reduce((s,n)=>s+Math.abs(n-avg),0)*9;
+ return score;
+}
+/*__LOGIC_END__*/
+
+function readConfig(){
+ const info=monthInfo($("month").value||"2027-01");
+ const extra=parseDays($("extraHolidays").value,info.days);
+ const b=baseOffInfo(info,extra,$("includeExtra").checked);
+ const people=[...document.querySelectorAll(".person[data-person]")].map(row=>{
+   const offVal=row.querySelector(".p-off").value.trim();
+   return {
+   name:row.querySelector(".p-name").value.trim()||"이름 없음",
+   role:row.querySelector(".p-role").value,
+   off:offVal===""?b.baseOff:Number(offVal),
+   fixed:row.querySelector(".p-fixed").value,
+   leave:row.querySelector(".p-leave").value,
+   pattern:row.querySelector(".p-pattern").value
+   };
+ });
+ return {...info,people,holidays:b.holidays,baseOff:b.baseOff,weekend:b.weekend,weekdayNat:b.weekdayNat,extraCount:b.extraCount,
+  minWorkers:Number($("minWorkers").value||1),maxStreak:Number($("maxStreak").value||6),
+  leaderRule:$("leaderRule").checked,leaveInOff:$("leaveInOff").checked};
+}
+function addPerson(p={name:"",role:"팀원",off:"",fixed:"",leave:"",pattern:"balanced"}){
+ const row=document.createElement("div");row.className="person";row.dataset.person="1";
+ row.innerHTML=`<input class="p-name" value="${escapeHtml(p.name)}" placeholder="이름">
+ <select class="p-role">${["부장","팀장","팀원","기타"].map(r=>`<option ${r===p.role?"selected":""}>${r}</option>`).join("")}</select>
+ <input class="p-off" type="number" min="0" max="31" value="${p.off}" placeholder="자동">
+ <select class="p-fixed"><option value="">없음</option>${DOW.map((d,i)=>`<option value="${i}" ${String(p.fixed)===String(i)?"selected":""}>${d}요일</option>`).join("")}</select>
+ <input class="p-leave" value="${escapeHtml(p.leave)}" placeholder="예: 5, 12">
+ <select class="p-pattern">${[["balanced","균등하게"],["single","하루씩 자주"],["double","이틀씩 몰아서"]].map(([v,t])=>`<option value="${v}" ${p.pattern===v?"selected":""}>${t}</option>`).join("")}</select>
+ <button class="del" type="button">삭제</button>`;
+ row.querySelector(".del").onclick=()=>row.remove();
+ $("people").appendChild(row);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ if(!result)return;
+ const cfg=result.cfg,grid=result.grid;
+ document.documentElement.style.setProperty("--head",$("headColor").value);
+ document.documentElement.style.setProperty("--off",$("offColor").value);
+ $("resultTitle").textContent=`${cfg.y}년 ${cfg.m}월 근무표`;
+ let html=`<tr><th class="name">이름 / 직급</th>`;
+ for(let d=0;d<cfg.days;d++){
+   const cls=cfg.holidays.includes(d+1)?"holiday":(cfg.dow[d]===0||cfg.dow[d]===6?"weekend":"");
+   html+=`<th class="${cls}">${d+1}<br>${DOW[cfg.dow[d]]}</th>`;
+ }
+ html+=`<th>휴무</th><th>주말·공휴일 근무</th></tr>`;
+ cfg.people.forEach((p,i)=>{
+   html+=`<tr><td class="name"><b>${escapeHtml(p.name)}</b><br><small>${escapeHtml(p.role)}</small></td>`;
+   grid[i].forEach((v,d)=>{
+     const label=v==="work"?$("workLabel").value||"근무":v==="leave"?$("leaveLabel").value||"연차":$("offLabel").value||"휴무";
+     html+=`<td class="cell ${v}" data-i="${i}" data-d="${d}" title="눌러서 변경">${escapeHtml(label)}</td>`;
+   });
+   const off=grid[i].filter(v=>v!=="work").length;
+   const special=grid[i].filter((v,d)=>v==="work"&&(cfg.dow[d]===0||cfg.dow[d]===6||cfg.holidays.includes(d+1))).length;
+   html+=`<td>${off}일</td><td>${special}일</td></tr>`;
+ });
+ html+=`<tr><td class="name"><b>근무 인원</b></td>`;
+ for(let d=0;d<cfg.days;d++) html+=`<td>${grid.filter(r=>r[d]==="work").length}</td>`;
+ html+=`<td></td><td></td></tr>`;
+ $("table").innerHTML=html;
+ document.querySelectorAll("td.cell").forEach(td=>td.onclick=()=>{
+   const i=+td.dataset.i,d=+td.dataset.d;
+   grid[i][d]=grid[i][d]==="work"?"off":"work";render();save();
+ });
+ const problems=[];
+ for(let d=0;d<cfg.days;d++){
+   const workers=grid.filter(r=>r[d]==="work").length;
+   if(workers<cfg.minWorkers) problems.push(`${d+1}일 근무 인원 ${workers}명 (최소 ${cfg.minWorkers}명 부족)`);
+   if(cfg.leaderRule&&!grid.some((r,i)=>r[d]==="work"&&isLeader(cfg.people[i].role)))
+     problems.push(`${d+1}일 팀장·부장 근무자 없음`);
+ }
+ cfg.people.forEach((p,i)=>{
+   const off=grid[i].filter(v=>v!=="work").length;
+   if(off!==result.target[i]) problems.push(`${p.name} 휴무 ${off}일 (목표 ${result.target[i]}일)`);
+   let streak=0,max=0;grid[i].forEach(v=>{streak=v==="work"?streak+1:0;max=Math.max(max,streak);});
+   if(max>cfg.maxStreak) problems.push(`${p.name} 최대 연속 근무 ${max}일 (기준 ${cfg.maxStreak}일 초과)`);
+ });
+ const baseNote=`월 휴무 기준 ${cfg.baseOff}일 (주말 ${cfg.weekend}일 + 평일 국가공휴일 ${cfg.weekdayNat}일${cfg.extraCount?` + 옵션 ${cfg.extraCount}일`:""}). `;
+ $("messages").innerHTML=baseNote+(problems.length
+   ?`<span class="warn"><b>확인할 조건 ${problems.length}건</b></span><br>`+problems.map(escapeHtml).join("<br>")
+   :`<span class="good">모든 조건을 만족했습니다.</span> 하루 최소 인원, 직급 조건, 월 휴무 횟수, 연속 근무 기준을 통과했어요.`);
+ $("stats").innerHTML=cfg.people.map((p,i)=>{
+   const work=grid[i].filter(v=>v==="work").length,off=grid[i].length-work;
+   const special=grid[i].filter((v,d)=>v==="work"&&(cfg.dow[d]===0||cfg.dow[d]===6||cfg.holidays.includes(d+1))).length;
+   return `<div class="stat"><b>${escapeHtml(p.name)} · ${escapeHtml(p.role)}</b>근무 ${work}일 · 휴무 ${off}일<br>주말·공휴일 근무 ${special}일</div>`;
+ }).join("");
+}
+function generate(){const btn=$("generate");btn.disabled=true;btn.textContent="생성 중…";setTimeout(()=>{try{generateNow();}finally{btn.disabled=false;btn.textContent="스케줄 자동 생성";}},30);}
+function generateNow(){const cfg=readConfig();if(!cfg.people.length){alert("인원을 한 명 이상 넣어주세요.");return;}
+ const made=generateSchedule(cfg);result={cfg,grid:made.grid,target:made.target};render();save();}
+function save(){try{localStorage.setItem("schedule-prototype",JSON.stringify({cfg:readConfig(),result}));}catch(e){}}
+function downloadCsv(){
+ if(!result){alert("먼저 스케줄을 생성해주세요.");return;}
+ const cfg=result.cfg,rows=[["이름","직급",...Array.from({length:cfg.days},(_,d)=>`${d+1}일(${DOW[cfg.dow[d]]})`)]];
+ cfg.people.forEach((p,i)=>rows.push([p.name,p.role,...result.grid[i].map(v=>v==="work"?$("workLabel").value:v==="leave"?$("leaveLabel").value:$("offLabel").value)]));
+ const csv="\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download=`${cfg.y}-${String(cfg.m).padStart(2,"0")}-schedule.csv`;a.click();URL.revokeObjectURL(a.href);
+}
+$("addPerson").onclick=()=>{addPerson();updateHolidayInfo();};
+$("generate").onclick=generate;
+$("csv").onclick=downloadCsv;
+$("print").onclick=()=>window.print();
+$("reset").onclick=()=>{localStorage.removeItem("schedule-prototype");location.reload();};
+["headColor","offColor","workLabel","offLabel","leaveLabel"].forEach(id=>$(id).addEventListener("input",render));
+$("formatFile").addEventListener("change",e=>{
+ const file=e.target.files[0],img=$("formatPreview");
+ if(file&&file.type.startsWith("image/")){img.src=URL.createObjectURL(file);img.style.display="block";}
+ else img.style.display="none";
+});
+["month","extraHolidays","includeExtra"].forEach(id=>$(id).addEventListener("input",updateHolidayInfo));
+DEFAULTS.forEach(addPerson);
+updateHolidayInfo();
+generate();
+</script>
+</body>
+</html>
