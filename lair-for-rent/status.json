@@ -2,14 +2,14 @@
   "game": "Lair For Rent: I'm Dungeon Boss",
   "workflow_version": 4,
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
-  "stage": 5,
-  "stage_name": "v1.0.1 표시 정리 — 미리보기 라벨·경제형 수입·상태이상 증폭 표기",
-  "status": "v1.0.1 라이브 배포 완료 — QA 재검증 잔여 3건 수정, 미니앱·Pages 동시 반영",
-  "last_updated": "2026-12-14T12:38:00+09:00",
+  "stage": 6,
+  "stage_name": "v1.1 다국어(i18n) — 한국어/영어 언어팩 + 언어 토글",
+  "status": "v1.1 라이브 배포 완료 — KO/EN 전환·전 화면 영문 표시 검증, 미니앱·Pages 동시 반영",
+  "last_updated": "2026-12-14T15:05:00+09:00",
   "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v1.0.1 (2026-12-14, index.html 505,500바이트 / 66파일 / BGM 4곡 포함)",
-  "qa_request": "lair-for-rent/QA_FIXES_v101.md — 이번에 바뀐 4건 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
+  "build": "v1.1 (2026-12-14, index.html 617,093바이트 / 66파일 / BGM 4곡 / 영어 언어팩 내장)",
+  "qa_request": "lair-for-rent/QA_FIXES_v11.md — 언어 토글·영문 표시 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
   "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/함정 매핑/웨이브·보스전/저장 복원/밸런스 수치/표시 문구), Muse = 라이브 빌드 교차 QA",
   "tasks": [
     {
@@ -38,6 +38,20 @@
       "owner": "Muse",
       "status": "waiting",
       "task": "v1.0.1 라이브 빌드 확인 — QA_FIXES_v101.md C장(미리보기 라벨·경제형 수입 수치 일치·증폭 표시 합계·지속 피해 로그·소리 토글 유지) 중심 재확인",
+      "result": ""
+    },
+    {
+      "id": "B-build-v11",
+      "owner": "Pickle",
+      "status": "done",
+      "task": "v1.1 — 한국어/영어 i18n 시스템과 영어 언어팩(전 화면·몬스터 100·보스 14·모험가 36·함정 10·매뉴얼), 타이틀·HUD 언어 토글·localStorage 유지, 미니앱+Pages 동시 배포",
+      "result": "완료 — 타이틀·가챠·오프닝·준비·드로어 7종·상세 시트·웨이브·보스전·결산·엔딩/게임오버·도움말 전부 영문 표시, KO↔EN 즉시 전환 및 새로고침 유지(next language 기본값 포함). 모바일 390×844·데스크톱 1280×800 가로 스크롤 0, 콘솔·네트워크 오류 0, 영문 화면 잔여 한글 0."
+    },
+    {
+      "id": "B-qa-v11",
+      "owner": "Muse",
+      "status": "waiting",
+      "task": "v1.1 라이브 빌드 확인 — QA_FIXES_v11.md C장(언어 토글·새로고침 유지·영문 화면 문구·모바일 레이아웃) 중심 재확인",
       "result": ""
     }
   ],
