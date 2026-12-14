@@ -4,9 +4,9 @@
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
   "stage": 6,
   "stage_name": "v1.1 다국어(i18n) — 한국어/영어 언어팩 + 언어 토글",
-  "status": "v1.1 라이브 배포 완료 — KO/EN 전환·전 화면 영문 표시 검증, 미니앱·Pages 동시 반영",
-  "last_updated": "2026-12-14T15:05:00+09:00",
-  "last_updated_by": "Pickle",
+  "status": "v1.1 재검증 완료 — v1.0.1 표시 3건 PASS, 영어 전환·유지·영문화 PASS, 부분 FAIL 4건(한국어 잔여·띄어쓰기·타이틀 버튼 접힘·지도 중앙 복귀)",
+  "last_updated": "2026-12-14T16:25:00+09:00",
+  "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
   "build": "v1.1 (2026-12-14, index.html 617,093바이트 / 66파일 / BGM 4곡 / 영어 언어팩 내장)",
   "qa_request": "lair-for-rent/QA_FIXES_v11.md — 언어 토글·영문 표시 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
@@ -36,9 +36,9 @@
     {
       "id": "B-qa-next",
       "owner": "Muse",
-      "status": "waiting",
+      "status": "done",
       "task": "v1.0.1 라이브 빌드 확인 — QA_FIXES_v101.md C장(미리보기 라벨·경제형 수입 수치 일치·증폭 표시 합계·지속 피해 로그·소리 토글 유지) 중심 재확인",
-      "result": ""
+      "result": "v1.0.1 표시 3건 PASS — 미리보기 라벨 설치 후 사라짐, 경제형 배율 표기(기본 +15G × 0.62 × Lv.2 1.06 = +10G)와 정산 일치, 증폭 로그 분리 표기 확인. 데미지 숫자 자체 증폭 표식은 없음(참고)."
     },
     {
       "id": "B-build-v11",
@@ -50,9 +50,9 @@
     {
       "id": "B-qa-v11",
       "owner": "Muse",
-      "status": "waiting",
+      "status": "done",
       "task": "v1.1 라이브 빌드 확인 — QA_FIXES_v11.md C장(언어 토글·새로고침 유지·영문 화면 문구·모바일 레이아웃) 중심 재확인",
-      "result": ""
+      "result": "v1.1 재검증 완료 — 즉시 전환·새로고침 유지·몬스터/보스/매뉴얼/도감 영문화 PASS. 부분 FAIL: 영어 상세 한국어 잔여, 띄어쓰기 누락 다수, 타이틀 Start New Lair 버튼 2줄 접힘·Renown 좁음, 지도 맞춤 후 중앙 복귀 불완전. 플레이 흐름 PASS."
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
