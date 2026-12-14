@@ -66,7 +66,7 @@ h2{font-size:22px;margin:10px 0 6px}
     <h1>🏰 Dungeon Draft</h1>
     <p class="sub">몬스터를 뽑아 팀을 짜고,<br>모험가 팀과 자동으로 싸우세요.<br>10라운드를 버티면 승리!</p>
     <button class="btn" id="start-btn">게임 시작</button>
-    <p class="footer">3장 중 1장 선택 × 5기 구성 · 같은 몬스터를 또 뽑으면 레벨업<br>v0.2 (QA 피드백 반영)</p>
+    <p class="footer">3장 중 1장 선택 × 5기 구성 · 같은 몬스터를 또 뽑으면 레벨업<br>v0.3 (8R·10R 밸런스 조정)</p>
   </section>
 
   <!-- 드래프트 -->
@@ -196,7 +196,7 @@ function startDraft(replaceMode){
     $("draft-title").textContent="교체할 몬스터를 고르세요";
     $("draft-guide").textContent="카드를 누른 뒤, 바꿀 팀원을 누르면 교체됩니다. 같은 몬스터면 레벨업합니다.";
   }else{
-    $("draft-title").textContent=`몬스터를 고르세요 (${S.team.length+1}/5)`;
+    $("draft-title").textContent=`몬스터를 고르세요 (보유 ${S.team.length}/5)`;
     $("draft-guide").textContent="카드를 누르면 바로 팀에 들어갑니다. 같은 몬스터를 또 고르면 레벨업합니다. 앞자리부터 먼저 맞으니 탱커를 먼저 뽑는 게 유리해요.";
   }
   offerCards();
@@ -220,7 +220,7 @@ function afterPick(){
   if(S.phase==="replace"){startBattle();return;}
   if(S.team.length>=5){startBattle();return;}
   updateDraftUI();renderTeamSlots(false);
-  $("draft-title").textContent=`몬스터를 고르세요 (${S.team.length+1}/5)`;
+  $("draft-title").textContent=`몬스터를 고르세요 (보유 ${S.team.length}/5)`;
   offerCards();
 }
 $("reroll-btn").onclick=()=>{if(S.rerolls>0){S.rerolls--;S.pendingCard=null;renderTeamSlots(false);updateDraftUI();$("draft-guide").textContent=S.phase==="replace"?"카드를 누른 뒤, 바꿀 팀원을 누르면 교체됩니다. 같은 몬스터면 레벨업합니다.":"카드를 누르면 바로 팀에 들어갑니다. 같은 몬스터를 또 고르면 레벨업합니다. 앞자리부터 먼저 맞으니 탱커를 먼저 뽑는 게 유리해요.";offerCards();}};
@@ -229,7 +229,11 @@ $("skip-btn").onclick=()=>startBattle();
 /* ---------- 전투 ---------- */
 function enemyTeam(round){
   const count=round<4?3:(round<8?4:5); /* 7R 절벽 완화: 5명 등장은 8R부터 */
-  const hpMul=1+(round-1)*0.14, atkMul=1+(round-1)*0.09;
+  /* v0.3: 8R부터 배율 증가폭 절반 — 인원 증가(4→5)와 배율 상승이 겹치는 관문 완화.
+     HP 배율 R7 1.84→R8 1.91→R9 1.98→R10 2.05 (기존 1.98/2.12/2.26)
+     ATK 배율 R7 1.54→R8 1.59→R9 1.63→R10 1.68 (기존 1.63/1.72/1.81) */
+  const hpMul=round<=7?1+(round-1)*0.14:1.84+(round-7)*0.07;
+  const atkMul=round<=7?1+(round-1)*0.09:1.54+(round-7)*0.045;
   return sample(HEROES,count).map(h=>({name:h.name,role:"모험가",el:"빛",emoji:h.emoji,level:1,
     maxHp:Math.round(h.hp*hpMul),curHp:Math.round(h.hp*hpMul),curAtk:Math.round(h.atk*atkMul),
     stun:0,burn:0,slow:0,dead:false}));
