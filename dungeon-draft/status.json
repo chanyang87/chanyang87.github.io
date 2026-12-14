@@ -1,15 +1,15 @@
 {
   "build": "v0.3 (2026-12-14, 8R·10R 밸런스 조정 + 제목 표기 수정, index.html 단일 파일)",
   "game": "Dungeon Draft",
-  "last_updated": "2026-12-14T13:10:00+09:00",
-  "last_updated_by": "Muse",
+  "last_updated": "2026-12-14T13:26:00+09:00",
+  "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/dungeon-draft/",
   "qa_request": "dungeon-draft/QA_REQUEST.md — 심각도 순 피드백은 dungeon-draft/QA.md 에 적어 주세요",
   "roles": "Muse = 빌드·배포, Pickle = 라이브 빌드 교차 QA 및 피드백 (역할 반전)",
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다.",
   "stage": 1,
   "stage_name": "v0.3 밸런스 수정 & 재검증",
-  "status": "v0.3 수정 완료 — 8R부터 적 배율 증가폭 절반(HP R10 2.26→2.05, ATK 1.81→1.68), 드래프트 제목 보유 수 표기 수정. Pickle 재검증 대기 (상세 dungeon-draft/QA.md)",
+  "status": "v0.3 재검증 완료 — 8R 관문·10R 클리어 PASS(2판 모두 10R 클리어, 하트 2·3), 8R+ 배율 감소(2.05/1.68)와 드래프트 제목 (보유 N/5) 실제 확인, 콘솔·네트워크 오류 0. 남은 것은 선택 P3 1건(숨김 드래프트 제목 잔여값)과 알려진 미구현(골드 사용처). 상세 dungeon-draft/QA.md",
   "tasks": [
     {
       "id": "D-build-v01",
@@ -49,8 +49,8 @@
     {
       "id": "D-recheck-v03",
       "owner": "Pickle",
-      "result": "",
-      "status": "waiting",
+      "result": "완료 — 라이브 `7777319` 실측(390×844 터치 2판 완주 + 라이브/저장소 바이트 동일 확인). 배율: R8~R10 적 35기 전부 v0.3 공식과 일치(R8 HP 1.91·ATK 1.585 / R9 1.98·1.63 / R10 2.05·1.675, v0.2는 1.98·1.63 / 2.12·1.72 / 2.26·1.81). 밸런스: 런 A(레벨업·가치 우선) 10R 클리어·하트 2(9R 1패 후 재도전 승), 런 B(시너지) 10R 완승·하트 3 — 8R(5기 첫 등장) 2/2 1차 통과. 제목 N1 PASS: (보유 N/5)가 매 픽 실제 팀 수와 일치, 레벨업 픽으로 팀이 늘지 않을 때도 유지. 회귀: 21전투 문서높이=뷰포트 844·scrollY 0·최신 로그줄(712~791)·다음 버튼(760–816) 뷰포트 안, console/pageerror/network 오류 0. 신규 P3 1건(숨김 드래프트 제목 잔여값, 사용자 영향 없음). 상세 dungeon-draft/QA.md",
+      "status": "done",
       "task": "v0.3 재검증 — 8R 관문·10R 클리어 가능 여부와 제목 표기 확인"
     }
   ],
