@@ -81,6 +81,13 @@
       "status": "done",
       "task": "v1.1.1 영어 모드 고용 이력서 한글 잔여 수정 — 채용하기/다시 공고 버튼",
       "result": "완료 — 번역 사전에 채용하기→Hire, 🔄 다시 공고→🔄 Repost job 등 누락 항목 추가(원인: 사전 키가 '>채용하기' 형태라 텍스트 노드와 불일치, 부분 치환으로 Hired하기 발생). 헤드리스 영어/한국어 모드 검증: 영어 화면 한글 0건, 한국어 표기 유지, 페이지 오류 0. itch.io용 고용 스크린샷 재캡처 완료."
+    },
+    {
+      "id": "B-itch-package",
+      "owner": "Pickle",
+      "status": "done",
+      "task": "itch.io HTML5 업로드용 ZIP 패키징·호환성 점검",
+      "result": "downloads/lair-for-rent-itchio-v1.1.1.zip 저장소 downloads/ 및 구글 드라이브(아임더던전보스 폴더) 업로드 완료 (13.73MiB·66파일, index.html md5 220ec27… = Pages 라이브 418f8c9와 동일). 960×640·1280×720·390×844 iframe 실브라우저 검증 통과(오류 0). 권장: itch 임베드 1280×800 이상"
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
