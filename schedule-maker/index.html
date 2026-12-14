@@ -22,6 +22,7 @@ td.name,th.name{text-align:left;padding-left:10px;position:sticky;left:0;backgro
 td.off{background:var(--off);color:#475569}td.leave{background:#fef3c7;color:#92400e}td.cell{cursor:pointer}td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
 th.badDay{background:var(--bad)!important;color:#fff!important}td.badDay{background:#fee2e2;color:var(--bad);font-weight:700}
 td.badCount{background:#fee2e2;color:var(--bad);font-weight:700}td.name.badName{background:#fee2e2}
+td.forced{box-shadow:inset 0 0 0 2px #94a3b8}
 td.streakBad{background:#fff1f2;color:var(--bad);font-weight:700;box-shadow:inset 0 0 0 2px var(--bad)}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;margin-right:8px}
 .badge.ok{background:#dcfce7;color:var(--ok)}.badge.bad{background:#fee2e2;color:var(--bad)}
@@ -60,7 +61,7 @@ td.streakBad{background:#fff1f2;color:var(--bad);font-weight:700;box-shadow:inse
 <div class="person person-head" style="color:var(--mut);font-size:12px"><span>이름</span><span>직급</span><span>월 휴무 (비우면 자동)</span><span>고정 휴일</span><span>필수 휴무일·연차 날짜</span><span>쉬는 패턴</span><span></span></div>
 <div id="people"></div>
 <div class="row"><button id="addPerson">+ 인원 추가</button></div>
-<p class="note">월 휴무를 비워두면 주말+국가공휴일 기준으로 자동 산정합니다. 필수 휴무일은 먼저 고정하고 남은 휴무를 균등하게 채웁니다. 날짜는 쉼표로 적어주세요. 예: 5, 12, 20</p>
+<p class="note">월 휴무를 비워두면 주말+국가공휴일 기준으로 자동 산정합니다. 고정·필수 휴무일을 가장 먼저 반영하고, 하루 최소 인원을 지킨 뒤 남은 휴무를 균등하게 채웁니다. 쉬는 패턴(하루씩/이틀씩)은 성향이라 다른 조건과 겹치면 후순위로 조정됩니다. 어떤 조건에서도 표는 일단 만들어지니, 빨간 날짜만 보고 셀을 눌러 고치시면 됩니다. 날짜는 쉼표로 적어주세요. 예: 5, 12, 20</p>
 </section>
 
 <section class="card noprint">
@@ -152,7 +153,7 @@ function generateSchedule(cfg){
    return Math.max(forced[i].size, Number(p.off||0)+(leaveInOff?0:leaveCount));
  });
  let best=null;
- const trials=people.length>7?6:16;
+ const trials=people.length>7?6:24;
  for(let trial=0;trial<trials;trial++){
    const grid=people.map((p,i)=>Array.from({length:days},(_,d)=>forced[i].get(d)||"work"));
    const offCount=grid.map(r=>r.filter(v=>v!=="work").length);
@@ -173,14 +174,14 @@ function generateSchedule(cfg){
          const leaders=grid.filter((r,j)=>r[d]==="work"&&isLeader(people[j].role)).length;
          let score=rand()*2.2;
          // Keep staffing feasible where possible; allow a violation only as a last resort.
-         if(workers-1<minWorkers) score-=80;
-         if(leaderRule&&isLeader(people[i].role)&&leaders-1<1) score-=80;
+         if(workers-1<minWorkers) score-=1000;
+         if(leaderRule&&isLeader(people[i].role)&&leaders-1<1) score-=1000;
          // Urgency grows as the month runs out and as the work streak grows.
          const left=days-d, still=target[i]-offCount[i];
          score+=still/Math.max(1,left)*7;
          let streak=0; for(let k=d-1;k>=0&&grid[i][k]==="work";k--) streak++;
-         score+=Math.min(streak,maxStreak)*1.15;
-         if(streak>=maxStreak) score+=18;
+         score+=Math.min(streak,maxStreak)*3;
+         if(streak>=maxStreak) score+=60;
          // Fair weekend/holiday rest: favour people with fewer special days off.
          if(isSpecial(d)){
            const specialOff=grid[i].filter((v,k)=>v!=="work"&&isSpecial(k)).length;
@@ -248,24 +249,29 @@ function improveGrid(grid,cfg,target,isSpecial,forced){
 function isLeader(role){return role==="팀장"||role==="부장";}
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function scoreGrid(grid,cfg,target,isSpecial){
+ // Priority: fixed/required days off (never moved) > daily staffing & leader rule
+ // > monthly days-off target > max work streak > weekend fairness > rest pattern.
+ // The pattern (하루씩/이틀씩 성향) is a preference only: its weight is kept far
+ // below every hard condition so it is dropped first when conditions conflict,
+ // and a schedule table is always produced either way.
  const {days,people,minWorkers,maxStreak,leaderRule}=cfg;let score=0;
  const idealWorkers=(people.length*days-target.reduce((a,b)=>a+b,0))/days;
  for(let d=0;d<days;d++){
    const workers=grid.filter(r=>r[d]==="work").length;
    score+=Math.abs(workers-idealWorkers)*7;
-   if(workers<minWorkers) score+=(minWorkers-workers)*500;
-   if(leaderRule&&!grid.some((r,i)=>r[d]==="work"&&isLeader(people[i].role))) score+=500;
+   if(workers<minWorkers) score+=(minWorkers-workers)*10000;
+   if(leaderRule&&!grid.some((r,i)=>r[d]==="work"&&isLeader(people[i].role))) score+=10000;
  }
  grid.forEach((row,i)=>{
    const off=row.filter(v=>v!=="work").length;
-   score+=Math.abs(off-target[i])*120;
+   score+=Math.abs(off-target[i])*1000;
    let streak=0;
-   row.forEach(v=>{streak=v==="work"?streak+1:0;if(streak>maxStreak)score+=(streak-maxStreak)*45;});
+   row.forEach(v=>{streak=v==="work"?streak+1:0;if(streak>maxStreak)score+=(streak-maxStreak)*100;});
    const pattern=people[i].pattern||"balanced";let run=0;
    const runs=[];row.forEach(v=>{if(v!=="work")run++;else{if(run)runs.push(run);run=0;}});if(run)runs.push(run);
    runs.forEach(r=>{
-     if(pattern==="double"){ if(r===1)score+=16; if(r>2)score+=(r-2)*12; }
-     else if(pattern==="single"){ if(r>1)score+=(r-1)*20; }
+     if(pattern==="double"){ if(r===1)score+=3; if(r>2)score+=(r-2)*2; }
+     else if(pattern==="single"){ if(r>1)score+=(r-1)*4; }
    });
  });
  const specialWork=grid.map(r=>r.filter((v,d)=>v==="work"&&isSpecial(d)).length);
@@ -365,7 +371,7 @@ function render(){
  // --- summary line above the table ---
  const baseNote=`월 휴무 기준 ${cfg.baseOff}일 (주말 ${cfg.weekend}일 + 평일 국가공휴일 ${cfg.weekdayNat}일${cfg.extraCount?` + 옵션 ${cfg.extraCount}일`:""})`;
  $("summary").innerHTML=(problemCount
-   ?`<span class="badge bad">조건 위반 ${problemCount}건</span>표에서 <b style="color:var(--bad)">빨간 날짜</b>를 확인하세요. 자세한 내용은 표 아래에 날짜별로 정리했습니다.`
+   ?`<span class="badge bad">표 완성 · 조건 위반 ${problemCount}건</span>일단 표는 만들었습니다. <b style="color:var(--bad)">빨간 날짜</b>만 확인해서 셀을 눌러 넣고 빼며 고치세요. 자세한 내용은 표 아래에 날짜별로 정리했습니다.`
    :`<span class="badge ok">모든 조건 만족</span>하루 최소 인원, 직급 조건, 월 휴무 횟수, 연속 근무 기준을 통과했어요.`)
    +`<br>${baseNote} · 셀을 눌러 직접 고치면 위반 표시가 바로 바뀝니다.`;
 
@@ -380,11 +386,16 @@ function render(){
  html+=`<th>휴무</th><th>주말·공휴일 근무</th></tr>`;
  cfg.people.forEach((p,i)=>{
    const badName=personProblems.has(i)?" badName":"";
+   const forcedDays=new Set(parseDays(p.leave,cfg.days).map(d=>d-1));
+   if(p.fixed!==""&&p.fixed!=null)for(let d=0;d<cfg.days;d++)
+     if(cfg.dow[d]===Number(p.fixed))forcedDays.add(d);
    html+=`<tr><td class="name${badName}"><b>${escapeHtml(p.name)}</b><br><small>${escapeHtml(p.role)}</small></td>`;
    grid[i].forEach((v,d)=>{
      const label=v==="work"?$("workLabel").value||"근무":v==="leave"?$("leaveLabel").value||"연차":$("offLabel").value||"휴무";
      const streakCls=streakBadCells.has(i+","+d)?" streakBad":"";
-     html+=`<td class="cell ${v}${streakCls}" data-i="${i}" data-d="${d}" title="눌러서 변경">${escapeHtml(label)}</td>`;
+     const forcedCls=forcedDays.has(d)&&v!=="work"?" forced":"";
+     const title=forcedCls?"고정·필수 휴무 (우선 반영됨) · 눌러서 변경":"눌러서 변경";
+     html+=`<td class="cell ${v}${forcedCls}${streakCls}" data-i="${i}" data-d="${d}" title="${title}">${escapeHtml(label)}</td>`;
    });
    const off=grid[i].filter(v=>v!=="work").length;
    const offCls=off!==result.target[i]?"badCount":"";
@@ -422,6 +433,22 @@ function render(){
    });
    detail+=`</ul>`;
  }
+ // Rest pattern is a preference, never a violation: note it only when it had
+ // to give way to fixed days off / staffing / monthly target.
+ const patternNotes=[];
+ cfg.people.forEach((p,i)=>{
+   if(p.pattern!=="double"&&p.pattern!=="single")return;
+   const runs=[];let run=0;
+   grid[i].forEach(v=>{if(v!=="work")run++;else{if(run)runs.push(run);run=0;}});
+   if(run)runs.push(run);
+   const offDays=runs.reduce((a,b)=>a+b,0);
+   if(offDays<4)return;
+   const matched=runs.filter(r=>p.pattern==="double"?r>=2:r===1).reduce((a,b)=>a+b,0);
+   if(matched/offDays<0.6)
+     patternNotes.push(`${p.name} (${p.pattern==="double"?"이틀씩 몰아서":"하루씩 자주"})`);
+ });
+ if(patternNotes.length)
+   detail+=`<h3>쉬는 패턴(성향) 안내</h3><p style="margin:0;line-height:1.65">${patternNotes.map(escapeHtml).join(", ")} — 고정 휴무와 하루 최소 인원을 먼저 지키느라 성향은 후순위로 조정됐습니다. 표에서 셀을 눌러 원하는 대로 옮기셔도 됩니다.</p>`;
  if(!problemCount&&!infeasible.length)
    detail+=`<span class="good">부족한 날이 없습니다.</span> 이 표 그대로 쓰셔도 됩니다.`;
  $("messages").innerHTML=detail;
@@ -433,8 +460,32 @@ function render(){
  }).join("");
 }
 function generate(){const btn=$("generate");btn.disabled=true;btn.textContent="생성 중…";setTimeout(()=>{try{generateNow();}finally{btn.disabled=false;btn.textContent="스케줄 자동 생성";}},30);}
-function generateNow(){const cfg=readConfig();if(!cfg.people.length){alert("인원을 한 명 이상 넣어주세요.");return;}
- const made=generateSchedule(cfg);result={cfg,grid:made.grid,target:made.target};render();save();}
+function fallbackGrid(cfg){
+ // Last resort so a table always appears: fixed/required days off kept, rest work.
+ const grid=cfg.people.map(p=>{
+   const row=Array(cfg.days).fill("work");
+   parseDays(p.leave,cfg.days).forEach(d=>row[d-1]="leave");
+   if(p.fixed!==""&&p.fixed!=null)for(let d=0;d<cfg.days;d++)
+     if(cfg.dow[d]===Number(p.fixed)&&row[d]==="work")row[d]="off";
+   return row;
+ });
+ const target=grid.map(r=>r.filter(v=>v!=="work").length);
+ return {grid,target};
+}
+function generateNow(){
+ let cfg;
+ try{cfg=readConfig();}catch(e){alert("입력값을 확인해주세요.");return;}
+ if(!cfg.people.length){alert("인원을 한 명 이상 넣어주세요.");return;}
+ if(!Number.isFinite(cfg.days)||cfg.days<28||cfg.days>31){alert("대상 월을 확인해주세요.");return;}
+ cfg.minWorkers=Math.max(1,cfg.minWorkers||1);
+ cfg.maxStreak=Math.max(1,cfg.maxStreak||6);
+ let made;
+ try{made=generateSchedule(cfg);}
+ catch(e){made=fallbackGrid(cfg);}
+ if(!made||!Array.isArray(made.grid)||made.grid.length!==cfg.people.length
+    ||made.grid.some(r=>!Array.isArray(r)||r.length!==cfg.days))made=fallbackGrid(cfg);
+ result={cfg,grid:made.grid,target:made.target};render();save();
+}
 function rawState(){
  return {v:2,
   month:$("month").value,minWorkers:$("minWorkers").value,maxStreak:$("maxStreak").value,
