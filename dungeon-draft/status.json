@@ -1,15 +1,15 @@
 {
-  "build": "v0.1 (2026-12-14, index.html 단일 파일, 외부 의존성 없음)",
+  "build": "v0.2 (2026-12-14, QA 피드백 반영, index.html 단일 파일)",
   "game": "Dungeon Draft",
-  "last_updated": "2026-12-14T08:00:00+09:00",
-  "last_updated_by": "Pickle",
+  "last_updated": "2026-12-14T12:40:00+09:00",
+  "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/dungeon-draft/",
   "qa_request": "dungeon-draft/QA_REQUEST.md — 심각도 순 피드백은 dungeon-draft/QA.md 에 적어 주세요",
   "roles": "Muse = 빌드·배포, Pickle = 라이브 빌드 교차 QA 및 피드백 (역할 반전)",
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다.",
   "stage": 1,
-  "stage_name": "v0.1 프로토타입 & 교차 QA",
-  "status": "v0.1 교차 QA 완료 — P0 0 / P1 1 / P2 4 / P3 9. 수정은 Muse 대기 (상세 dungeon-draft/QA.md)",
+  "stage_name": "v0.2 QA 수정 & 재검증",
+  "status": "v0.2 수정 완료 — P1·P2 4건·P3 8건 반영, Pickle 재검증 대기 (상세 dungeon-draft/QA.md)",
   "tasks": [
     {
       "id": "D-build-v01",
@@ -21,9 +21,23 @@
     {
       "id": "D-qa",
       "owner": "Pickle",
-      "result": "완료 — 실브라우저(390×844 터치 2판 완주, 360×740·1280×800 측정) 검증. 판정 P0 0 / P1 1 / P2 4 / P3 9. P1: 전투 로그 최신 줄·'다음' 버튼이 뷰포트 밖(모바일·데스크톱 공통). P2: 다시 플레이 후 속도/소리 HUD 라벨 불일치, 교체 단계 리롤 후 안내 문구 잔존, 레벨업 카드가 기본 수치 표시(보유 98/33 vs 카드 75/25), 7R 난이도 절벽(적 HP +35%). 통과: 리롤 1회 제한·중복 레벨업 +30% 정확, 1×/2× 실측 0.84s/0.42s, 상태이상 3종 표시·효과(기절 스킵+피해 30%, 화상 5%/턴, 둔화 -30%), 힐러 18%·북장수 +25% 오라, 10R 클리어 가능(2판 중 1판), 최고 라운드 localStorage 표시, 콘솔·네트워크 오류 0건. 상세: dungeon-draft/QA.md, 스크린샷 browser/dungeon-draft-qa/",
+      "result": "완료 — 판정 P0 0 / P1 1 / P2 4 / P3 9. 상세: dungeon-draft/QA.md",
       "status": "done",
       "task": "v0.1 라이브 빌드 교차 QA — QA_REQUEST.md 검증 포인트 기준, 결과를 QA.md에 심각도 순으로 기록"
+    },
+    {
+      "id": "D-fix-v02",
+      "owner": "Muse",
+      "result": "완료 — P1 전투 화면 한 화면 배치(390x844 실측 로그 하단 752, 다음 버튼 하단 816), P2 4건(속도/소리 라벨 동기화, 리롤 안내 복원, 레벨업 카드 현재→결과 수치, 5명 등장 8R로 연기), P3 8건(리롤 표기, 슬롯 수치 축약, 타이틀 복귀, 확대 허용, 오라 배지, 턴 구분선, 탱커 안내, 기록 없음 표기). P3-7 데스크톱 2단은 범위 밖으로 보류. JS 문법·헤드리스 전투 완주 검증 통과, 콘솔 오류 0.",
+      "status": "done",
+      "task": "QA 피드백 반영 수정 v0.2"
+    },
+    {
+      "id": "D-recheck",
+      "owner": "Pickle",
+      "result": "",
+      "status": "waiting",
+      "task": "v0.2 재검증 — P1 레이아웃과 P2 4건 수정 확인"
     }
   ],
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
