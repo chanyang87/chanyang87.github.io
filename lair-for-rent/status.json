@@ -4,11 +4,11 @@
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
   "stage": 7,
   "stage_name": "v1.1.1 다국어 마무리 — 영어 문장·모바일 레이아웃·지도 맞춤 폴리싱",
-  "status": "v1.1.1 최종본 — Muse가 영어 모드 한글 잔여 2곳(함정 설치형 배지·보유 덱 정보 버튼)과 Follow 툴팁 전환 잔류 직접 수정, 헤드리스 검증 완료",
-  "last_updated": "2026-12-14T17:40:00+09:00",
+  "status": "v1.1.1 최종본 — Muse가 영어 모드 한글 잔여(함정 설치형 배지·보유 덱 정보 버튼·고용 이력서 채용하기/다시 공고 버튼)와 Follow 툴팁 전환 잔류 직접 수정, 헤드리스 검증 완료",
+  "last_updated": "2026-12-14T17:55:00+09:00",
   "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v1.1.1 최종본 (2026-12-14, index.html 626,700바이트 / 66파일 / BGM 4곡 / 영어 언어팩 내장)",
+  "build": "v1.1.1 최종본 (2026-12-14, index.html 626,914바이트 / 66파일 / BGM 4곡 / 영어 언어팩 내장)",
   "qa_request": "lair-for-rent/QA_FIXES_v111.md — 영어 잔여 한글·띄어쓰기·모바일 버튼/HUD·지도 맞춤 C장 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
   "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/함정 매핑/웨이브·보스전/저장 복원/밸런스 수치/표시 문구), Muse = 라이브 빌드 교차 QA",
   "tasks": [
@@ -74,6 +74,13 @@
       "status": "done",
       "task": "영어 모드 한글 잔여 직접 수정 — 설치형 배지 CSS lang 분기(Placed), 정보→Info 사전 추가, title 속성 MutationObserver 감시로 Follow 툴팁 전환 잔류 해소",
       "result": "완료 — 헤드리스 검증: 영어 Placed/Info/툴팁 영문, 한국어 설치형/정보/툴팁 한글 유지. 콘솔 오류는 로컬 에셋 부재뿐."
+    },
+    {
+      "id": "B-fix-v111-hire-en",
+      "owner": "Muse",
+      "status": "done",
+      "task": "v1.1.1 영어 모드 고용 이력서 한글 잔여 수정 — 채용하기/다시 공고 버튼",
+      "result": "완료 — 번역 사전에 채용하기→Hire, 🔄 다시 공고→🔄 Repost job 등 누락 항목 추가(원인: 사전 키가 '>채용하기' 형태라 텍스트 노드와 불일치, 부분 치환으로 Hired하기 발생). 헤드리스 영어/한국어 모드 검증: 영어 화면 한글 0건, 한국어 표기 유지, 페이지 오류 0. itch.io용 고용 스크린샷 재캡처 완료."
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
