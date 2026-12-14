@@ -2,29 +2,43 @@
   "game": "Lair For Rent: I'm Dungeon Boss",
   "workflow_version": 4,
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
-  "stage": 3,
-  "stage_name": "v0.8 빌드 & 교차 QA",
-  "status": "v1.0 재검증 완료 — 함정 이미지·타이틀·공명 통과, 잔여 소소한 표시 3건",
-  "last_updated": "2026-12-14T08:55:00+09:00",
-  "last_updated_by": "Muse",
+  "stage": 5,
+  "stage_name": "v1.0.1 표시 정리 — 미리보기 라벨·경제형 수입·상태이상 증폭 표기",
+  "status": "v1.0.1 라이브 배포 완료 — QA 재검증 잔여 3건 수정, 미니앱·Pages 동시 반영",
+  "last_updated": "2026-12-14T12:38:00+09:00",
+  "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v0.8 (2026-12-13, index.html 400,976바이트 / 62파일 / 약 12.9MB)",
-  "qa_request": "lair-for-rent/QA_REQUEST.md — 심각도 순 피드백은 lair-for-rent/QA.md 에 적어 주세요",
-  "roles": "Pickle = 빌드·배포·자동 QA(콘솔/스프라이트/버그 회귀/10라운드 진행), Muse = 라이브 빌드 교차 QA 및 피드백",
+  "build": "v1.0.1 (2026-12-14, index.html 505,500바이트 / 66파일 / BGM 4곡 포함)",
+  "qa_request": "lair-for-rent/QA_FIXES_v101.md — 이번에 바뀐 4건 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
+  "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/함정 매핑/웨이브·보스전/저장 복원/밸런스 수치/표시 문구), Muse = 라이브 빌드 교차 QA",
   "tasks": [
     {
-      "id": "B-build-v08",
+      "id": "B-build-v10",
       "owner": "Pickle",
       "status": "done",
-      "task": "모험가 36종(신규 20종 전투 로직)·10라운드·버그 A/B 수정·미니앱/Pages 동시 배포",
-      "result": "완료 — 콘솔·네트워크 오류 0, 36종 전원 등장, 10라운드+엔딩 도달, 버그 A/B 회귀 통과. 미니앱 바이트 일치."
+      "task": "v1.0 — 함정 스프라이트 매핑·타이틀 위계/BGM 토글·REBALANCE 핵심안(상태이상→피해·보스 공명·30R/경제 밸런스), 미니앱+Pages 동시 배포",
+      "result": "완료 — 함정 카드/고스트/설치 좌표 일치, 타이틀 시작 버튼 최우선, 공명·경제 수치 반영. 콘솔·페이지 오류 0."
     },
     {
       "id": "B-qa",
       "owner": "Muse",
       "status": "done",
-      "task": "v0.8 라이브 빌드 교차 QA — QA_REQUEST.md의 6번 집중 검증 포인트 기준, 결과를 QA.md에 심각도 순으로 기록",
-      "result": "v1.0 재검증 완료 — 함정 이미지/타이틀 위계·소리/보스 공명 통과. 잔여: 미리보기 라벨 잔류, 경제형 수입 배율 표기, 전투 로그 증폭 표기 미확인."
+      "task": "v1.0 라이브 빌드 재검증 — QA_FIXES_v10.md C장 기준",
+      "result": "함정 이미지·타이틀 위계/소리·보스 공명 통과. 잔여: 설치 후 미리보기 라벨 잔류, 경제형 수입 배율 표기, 전투 중 증폭 표기 미확인, 새로고침 시 소리 토글 초기화."
+    },
+    {
+      "id": "B-build-v101",
+      "owner": "Pickle",
+      "status": "done",
+      "task": "v1.0.1 — 잔여 표시 3건(미리보기 라벨 잔류·경제형 수입 배율·상태이상 증폭 표기) + 소리 토글 localStorage 저장, 미니앱+Pages 동시 배포",
+      "result": "완료 — 설치/선택 시 지도 힌트 즉시 갱신, 상세·카드에 실제 라운드 수입(+10G, 기본 +15G 근거)·오라 상한 +40% 표기, 부동 숫자 '+38 기절·둔화'와 로그 '연계 +38 포함 78 피해'·지속 피해 로그 추가, 소리 상태 새로고침 유지. 함정 피해가 v10HeroTake를 안 타던 적용 경로도 연결. 모바일 390×844·데스크톱 1280×800 콘솔/페이지 오류 0."
+    },
+    {
+      "id": "B-qa-next",
+      "owner": "Muse",
+      "status": "waiting",
+      "task": "v1.0.1 라이브 빌드 확인 — QA_FIXES_v101.md C장(미리보기 라벨·경제형 수입 수치 일치·증폭 표시 합계·지속 피해 로그·소리 토글 유지) 중심 재확인",
+      "result": ""
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."

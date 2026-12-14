@@ -266,6 +266,9 @@ img{user-select:none;-webkit-user-drag:none;image-rendering:pixelated}
   animation:dmgup .9s ease-out forwards;text-shadow:0 2px 0 #000,0 0 4px #000;z-index:9;white-space:nowrap;
   margin-left:-8px}
 .dmg.vs-mon{color:#ffe08a}.dmg.vs-hero{color:#ff8f91}.dmg.heal{color:#8ef0b0}
+/* v1.0.1 — 상태이상 연계 증폭분은 주 피해 숫자와 구분되는 색으로 따로 띄운다 */
+.dmg.amp{color:#ffb347;font-size:11px;text-shadow:0 1px 2px #000,0 0 8px #ff8a0099}
+.dmg.dot{color:#c9a6ff}
 @keyframes dmgup{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-8px) scale(1.15)}
 100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
 .wave-banner{position:absolute;left:0;right:0;top:24%;text-align:center;z-index:15;pointer-events:none;opacity:0}
@@ -1673,7 +1676,7 @@ a.kofi{text-decoration:none;display:flex}
       <button class="title-snd" id="btnTitleSound" title="배경음 켜기/끄기">🔊 소리 켜짐</button>
       <div class="title-note" id="titleNote"><b style="color:#ffe3a6">본편 · 3챕터 30라운드</b><br>던전을 넓히고, 사거리를 계산해 몬스터를 배치하라.<br>마지막에 남는 건 나의 보스방이다.</div>
       <div class="title-rec" id="titleRec"></div>
-      <div class="title-ver">리어 포 렌트 : 아엠 던전보스 · v1.0</div>
+      <div class="title-ver">리어 포 렌트 : 아엠 던전보스 · v1.0.1</div>
     </div>
   </section>
 
@@ -1911,6 +1914,23 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 /* ---------- 사운드 ---------- */
 let AC = window.AudioContext || window.webkitAudioContext || null;
 let ac = null, muted = false;
+/* v1.0.1 — 소리 설정은 localStorage에 남긴다. 새로고침해도 타이틀 토글이 '꺼짐'을 유지한다.
+   (BGM과 효과음은 지금 한 토글로 함께 켜고 끄지만, 나중에 나뉘어도 되도록 키를 둘로 둔다) */
+const SOUND_BGM_KEY = 'bgmMuted', SOUND_SFX_KEY = 'sfxMuted';
+function soundLoad(){
+  try{
+    const b = localStorage.getItem(SOUND_BGM_KEY), f = localStorage.getItem(SOUND_SFX_KEY);
+    if (b === null && f === null) return;
+    muted = b === '1' || (b === null && f === '1');
+  }catch(e){}
+}
+function soundSave(){
+  try{
+    localStorage.setItem(SOUND_BGM_KEY, muted ? '1' : '0');
+    localStorage.setItem(SOUND_SFX_KEY, muted ? '1' : '0');
+  }catch(e){}
+}
+soundLoad();
 function tone(f, dur = .08, type = 'square', vol = .05, to = null){
   if (!AC || muted) return;
   try{
@@ -3342,18 +3362,23 @@ function goldSpend(cost){
 function isPreviewAt(x, y){
   return !!(S.preview && S.preview.x === x && S.preview.y === y);
 }
+/* 지도 아래 힌트 줄 — 미리보기/설치/선택 안내를 한 곳에서 갈아 끼운다 (v1.0.1) */
+function mapHintSet(txt, cta){
+  const mh = $('#mapHint');
+  if (!mh) return;
+  mh.textContent = txt;
+  mh.classList.toggle('cta', !!cta);
+}
 /* 모바일 1번째 탭: 소환하지 않고 고스트+사거리만 보여준다 */
 function previewAt(x, y){
   S.previewMode = 'tap';
   /* 첫 탭에서 반드시 '미리보기 상태'로 들어간다 — 두 번째 탭이 확정이 된다 */
   S.preview = { x, y };
   showPreview(x, y);
-  const mh = $('#mapHint');
-  if (mh) mh.classList.add('cta');
   if (S.moveMon){
     const msg = `한 번 더 탭하면 이 칸으로 이동 (0G)`;
     refreshHint(`<b>${MONSTERS[S.moveMon.type].name}</b> 이동 미리보기 · ${msg}`);
-    if (mh) mh.textContent = `👻 미리보기 · 한 번 더 탭 → 이동 0G`;
+    mapHintSet(`👻 미리보기 · 한 번 더 탭 → 이동 0G`, true);
     return;
   }
   const sm = selectedMon();
@@ -3366,7 +3391,7 @@ function previewAt(x, y){
   const msg = `한 번 더 탭하면 ${verb} (${cost}G)`;
   refreshHint(`<b>${name}</b> 배치 미리보기 · ${msg}`);
   /* 지도 바로 아래 힌트는 모바일에서 항상 보이는 위치 — 여기에도 같은 안내 */
-  if (mh) mh.textContent = `👻 ${name} 미리보기 · ${S.previewMode === 'hover' ? '클릭하면' : '한 번 더 탭 →'} ${verb} ${cost}G · 사거리 ${range}칸`;
+  mapHintSet(`👻 ${name} 미리보기 · ${S.previewMode === 'hover' ? '클릭하면' : '한 번 더 탭 →'} ${verb} ${cost}G · 사거리 ${range}칸`, true);
 }
 function previewAnchor(){
   const { w: vw, h: vh } = viewSize();
@@ -4161,8 +4186,7 @@ function onCell(x, y){
     const mel = (tileEls.get(K(x, y)) || {})._mon;
     if (mel){ mel.classList.add('summoned'); setTimeout(() => mel.classList.remove('summoned'), 560); }
     if (cost) goldSpend(cost);
-    const mh = $('#mapHint');
-    if (mh){ mh.classList.add('cta'); mh.textContent = hire ? `✅ ${MONSTERS[type].name} 배치 완료 (채용)` : `✅ ${MONSTERS[type].name} 소환 완료 · −${cost}G`; }
+    mapHintSet(hire ? `✅ ${MONSTERS[type].name} 배치 완료 (채용)` : `✅ ${MONSTERS[type].name} 소환 완료 · −${cost}G`, true);
     renderSubTools();
     return;
   }
@@ -4186,6 +4210,8 @@ function onCell(x, y){
     summonFx(x, y, t.type);
     goldSpend(cost);
     toast(`🪤 <b>${TRAPS[t.type].name}</b> 설치 완료 · −${cost}G`);
+    /* 설치가 끝나면 '미리보기 — 한 번 더 탭' 안내는 반드시 거둔다 (v1.0.1) */
+    mapHintSet(`✅ ${TRAPS[t.type].name} 설치 완료 · −${cost}G`, true);
     return;
   }
   /* inspect */
@@ -4858,7 +4884,10 @@ async function runHero(h){
       if (h.poison > 0) h.poison--;
       if (h.burn > 0) h.burn--;
       const dealt = hurtHero(h, dt.dmg);
-      fxAt(h.x, h.y, '−' + dealt, 'vs-hero');
+      const stName = [h.burn > 0 ? '화상' : '', h.poison > 0 ? '중독' : ''].filter(Boolean).join('·');
+      const stIcon = (h.burn > 0 ? '🔥' : '') + (h.poison > 0 ? '☠' : '');
+      fxAt(h.x, h.y, `${stIcon}−${dealt}`, 'dot');
+      logDot(`${stIcon || '☠'} <b>${h.name}</b> ${stName} 지속 피해 <b>${dealt}</b>`);
       if (dt.burst){
         const bd = hurtHero(h, dt.burst);
         fxAt(h.x, h.y, '☠−' + bd, 'vs-hero');
@@ -4956,7 +4985,7 @@ async function stepTrap(h, c){
   dmg = v10HeroTake(h, dmg, 'trap');
   h.hp -= dmg;
   heroHpBar(h);
-  fxAt(h.x, h.y, '−' + dmg, 'vs-hero');
+  fxDamage(h, dmg, 'vs-hero');
   /* 화염 함정 — 24 피해 + 화상 (v0.9까지는 수치만 있고 화상이 안 붙었다) */
   if (c.trap.type === 'fire'){
     const bt = 2 + v10StTier();
@@ -5001,7 +5030,7 @@ async function fight(h, m){
     dmg = v10HeroTake(h, dmg, 'melee');       // 기절 중이면 +30%
     if (h.guard > 0) dmg = hurtHero(h, dmg); else { h.hp -= dmg; heroHpBar(h); }
     if (S.boss && S.boss.id === 'succubus') h.debuff = Math.min(h.debuff || 1, .9);
-    fxAt(h.x, h.y, '−' + dmg, 'vs-hero');
+    fxDamage(h, dmg, 'vs-hero');
     if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 250); }
     SFX.hit();
     if (h.hp <= 0){ killHero(h); return false; }
@@ -5302,7 +5331,7 @@ async function triggerFieldTrap(h, t){
   h.stun = Math.max(h.stun || 0, 1);
   h.slow = Math.max(h.slow || 0, 2);            // 둔화 2스텝 — 이동이 느려지고 함정에 더 맞는다
   applyElStatus(h, (MONSTERS[t.owner] || {}).el);           // 발목이 묶여 한 턴 둔화
-  fxAt(h.x, h.y, '−' + td, 'vs-hero');
+  fxDamage(h, td, 'vs-hero');
   if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 300); }
   SFX.crit();
   logLine(`🪤 <b>${h.name}</b>이(가) 임시 덫을 밟음 — ${td} 피해·둔화`);
@@ -5314,7 +5343,7 @@ async function triggerFieldTrap(h, t){
 function strikeHero(m, h){
   const dmg = v10HeroTake(h, monAtk(m) + rint(0, 2), 'melee');
   h.hp -= dmg; heroHpBar(h);
-  fxAt(h.x, h.y, '−' + dmg, 'vs-hero');
+  fxDamage(h, dmg, 'vs-hero');
   if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 240); }
   if (m.actor){ m.actor.classList.add('hit'); setTimeout(() => m.actor && m.actor.classList.remove('hit'), 300); }
   SFX.hit();
@@ -6401,9 +6430,10 @@ function fireAt(m, tgt){
   setTimeout(() => {
     if (!tgt.alive || S.phase !== 'wave') return;
     const dealt = v10HeroTake(tgt, dmg, 'shot');
+    const hInf = v10HitInfo || {};
     tgt.hp -= dealt;
     heroHpBar(tgt);
-    fxAt(tgt.x, tgt.y, '−' + dealt, 'vs-hero');
+    fxDamage(tgt, dealt, 'vs-hero');
     if (tgt.el){
       tgt.el.classList.add('hit');
       setTimeout(() => tgt.el && tgt.el.classList.remove('hit'), 240);
@@ -6411,7 +6441,7 @@ function fireAt(m, tgt){
     if (def.root) tgt.stun = Math.max(tgt.stun || 0, def.root);
     if (def.debuff) tgt.debuff = Math.min(tgt.debuff || 1, def.debuff);
     if (S.relics.plague) tgt.poison = Math.max(tgt.poison || 0, 2);
-    if (dmg >= 10) logSkirmish(`⚔ <b>${def.name || '몬스터'}</b> → <b>${tgt.name}</b> ${dealt} 피해`);
+    if (dmg >= 10) logSkirmish(`⚔ <b>${def.name || '몬스터'}</b> → <b>${tgt.name}</b> ${dealt} 피해${hInf.bonus > 0 ? ` <span style="color:#ffb347">(+${hInf.bonus} ${(hInf.tags || []).join('·')} 연계)</span>` : ''}`);
     applyElStatus(tgt, m.el);
     /* 빛 속성 — 때리면서 아군 몬스터를 회복시킨다 */
     if (m.el === 'light'){
@@ -6659,15 +6689,20 @@ function openMonsterDrawer(){
   }));
   $$('#monGrid [data-mon]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.mon;
-    S.buyMon = k; S.buyHire = null; S.tool = 'monster'; S.preview = null;
+    S.buyMon = k; S.buyHire = null; S.tool = 'monster';
+    /* 다른 카드를 골랐다면 떠 있던 미리보기·힌트 문구도 새 카드 기준으로 갈아 끼운다 (v1.0.1) */
+    clearPreview();
     closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
+    mapHintSet(`👹 ${MONSTERS[k].name} 선택 · ${monCost(k, S.buyEl)}G — 빈 길을 탭하면 미리보기, 한 번 더 탭하면 소환`);
     toast(`${MONSTERS[k].name} ${elBadge(S.buyEl || MONSTERS[k].el, true)} — 빈 길을 두 번 탭`);
   }));
   $$('[data-hire]').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.hire;
-    S.buyHire = i; S.buyMon = null; S.tool = 'monster'; S.preview = null;
+    S.buyHire = i; S.buyMon = null; S.tool = 'monster';
+    clearPreview();
     closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
     const hd = S.hired[i], hdef = MONSTERS[hd.type], hEl = hd.el || hdef.el;
+    mapHintSet(`🎫 ${hdef.name} 배치 대기 — 빈 길을 탭하면 미리보기, 한 번 더 탭하면 0G 소환`);
     toast(`${hdef.name} ${elBadge(hEl, true)} 배치 대기 — 빈 길을 두 번 탭`);
   }));
 }
@@ -6689,8 +6724,10 @@ function openTrapDrawer(){
       함께 속성 상태이상이 붙고, 같은 칸에 덫이 겹치지 않습니다. 덫 태엽 크랭크 유물로 쿨타임을 절반으로 줄일 수 있습니다.</p>`, false);
   $$('[data-trap]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.trap;
-    S.buyTrap = k; S.buyMon = null; S.buyHire = null; S.tool = 'trap'; S.preview = null;
+    S.buyTrap = k; S.buyMon = null; S.buyHire = null; S.tool = 'trap';
+    clearPreview();
     closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
+    mapHintSet(`🪤 ${TRAPS[k].name} 선택 · ${trapCost(k)}G — 빈 길을 탭하면 미리보기, 한 번 더 탭하면 설치`);
     toast(`${TRAPS[k].name} — 빈 길을 두 번 탭해 설치`);
   }));
 }
@@ -7156,8 +7193,10 @@ async function stepTrap(h, c){
   let dmg = def.dmg;
   if (S.boss && S.boss.trapDmgMul) dmg = Math.round(dmg * S.boss.trapDmgMul);
   if (S.relics.trap) dmg = Math.round(dmg * 1.4);
+  /* v1.0.1 — 기절 중 +30%·둔화 중 +50%가 실제로 붙는 경로에서 계산되고, 증폭분이 숫자로 보인다 */
+  dmg = v10HeroTake(h, dmg, 'trap');
   dmg = hurtHero(h, dmg);
-  fxAt(h.x, h.y, '−' + dmg, 'vs-hero');
+  fxDamage(h, dmg, 'vs-hero');
   if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 300); }
   SFX.hit();
   if (h.hp <= 0){ killHero(h); return; }
@@ -7183,10 +7222,11 @@ async function triggerFieldTrap(h, t){
   if (el && el._ftrap) el._ftrap.classList.add('used');
   S.ftraps = S.ftraps.filter(x => x !== t);
   trapBurst(t.x, t.y, 'spike');
-  const dealt = hurtHero(h, t.dmg);
+  /* v1.0.1 — 둔화 중이면 장판 피해 +50%, 기절 중이면 +30%까지 같은 경로에서 계산 */
+  const dealt = hurtHero(h, v10HeroTake(h, t.dmg, 'ftrap'));
   h.stun = Math.max(h.stun || 0, 1);
   applyElStatus(h, (MONSTERS[t.owner] || {}).el);
-  fxAt(h.x, h.y, '−' + dealt, 'vs-hero');
+  fxDamage(h, dealt, 'vs-hero');
   if (h.el){ h.el.classList.add('hit'); setTimeout(() => h.el && h.el.classList.remove('hit'), 300); }
   SFX.crit();
   logLine(`🪤 <b>${h.name}</b>이(가) ${(MONSTERS[t.owner] || {}).name || '덫꾼'}의 덫을 밟음 — ${dealt} 피해·둔화`);
@@ -7405,6 +7445,7 @@ document.addEventListener('visibilitychange', () => {
 });
 function toggleSound(){
   muted = !muted;
+  soundSave();
   const b = $('#btnSound');
   if (b) b.textContent = muted ? '🔇' : '🔊';
   if (muted) bgmPauseAll();
@@ -7728,6 +7769,14 @@ function fxAt(x, y, text, cls){
   setTimeout(() => d.remove(), 1000);
 }
 let v9LogT = 0;
+/* 지속 피해는 매 스텝 오르므로 1초에 한 줄까지만 — 교전 로그와 따로 센다 (v1.0.1) */
+let v101DotLogT = 0;
+function logDot(t){
+  const n = Date.now();
+  if (n - v101DotLogT < 1000) return;
+  v101DotLogT = n;
+  logLine(t);
+}
 function logSkirmish(t){
   const n = Date.now();
   if (n - v9LogT < 1000) return;
@@ -8406,6 +8455,10 @@ function showMonsterInfo(m){
       <span style="font-size:11px;line-height:1.5;color:#d2c7e8">${def.roleDesc || ''}</span>
     </p>
     <p style="font-size:11px;color:#ffe3a6">✨ ${def.ability || ''}</p>
+    ${def.income ? `<p style="font-size:11px;line-height:1.5;color:#ffe3a6">💰 ${v10EconText(m)}
+      <span style="display:block;font-size:10px;color:#9a8cb8">경제형은 전투 대신 라운드마다 골드를 법니다 · 살아 있어야 결산에 들어갑니다</span></p>` : ''}
+    ${def.aura ? `<p style="font-size:11px;line-height:1.5;color:#bfe3ff">🌀 오라 — 인접 아군 공격 <b>+${Math.round((def.aura - 1) * 100)}%</b>
+      <span style="display:block;font-size:10px;color:#9a8cb8">같은 이름의 오라는 가장 강한 하나만 적용 · 여러 종류를 겹쳐도 합산 상한은 <b>최대 +40%</b></span></p>` : ''}
     ${(m.traits && m.traits.length) ? `<p style="font-size:11px;line-height:1.5">
       ${m.traits.map(t => `<span class="rtag" style="margin-right:4px">${t.name}</span>${t.desc}`).join('<br>')}
     </p>` : ''}
@@ -8500,11 +8553,13 @@ function openMonsterDrawer(){
     const d = MONSTERS[h.type];
     const e = h.el || d.el;
     const st = monStatParts(h.type, e, h.traits || []);
+    /* 경제형은 사거리 대신 실제 라운드 수입을 카드에 보여 준다 (v1.0.1) */
+    const ecH = d.income ? v10EconCalc(d.income, 2, false) : null;
     return `<button class="mcard ${S.buyHire === i ? 'on' : ''}" data-hire="${i}">
       <span class="elb sm el-${e}">${elDef(e).icon}</span>
       <span class="mv">${monSpr(h.type, null, e)}</span>
       <span class="nm"><span title="${d.name}">${d.name}</span><b>0G</b></span>
-      <span class="st"><i>⚔${st.atk}</i><i>♥${st.hp}</i><i class="r">◎${st.range}</i></span>
+      <span class="st"><i>⚔${st.atk}</i><i>♥${st.hp}</i>${ecH ? `<i class="r">💰+${ecH.gain}G</i>` : `<i class="r">◎${st.range}</i>`}</span>
     </button>`;
   }).join('');
   const cards = Object.keys(MONSTERS).filter(k => S.drawerCat === 'all' || MONSTERS[k].cat === S.drawerCat).map(k => {
@@ -8513,11 +8568,12 @@ function openMonsterDrawer(){
     const cost = monCost(k, S.buyEl);
     const st = monStatParts(k, e, []);
     const dA = st.atk - m.atk, dH = st.hp - m.hp;
+    const ecM = m.income ? v10EconCalc(m.income, 2, false) : null;
     return `<button class="mcard ${S.buyMon === k ? 'on' : ''} ${S.gold < cost ? 'poor' : ''}" data-mon="${k}">
       <span class="elb sm el-${e}">${elDef(e).icon}</span>
       <span class="mv">${monSpr(k, null, e)}</span>
       <span class="nm"><span title="${m.name}">${m.name}</span><b>${cost}G</b></span>
-      <span class="st"><i>⚔${st.atk}${dA ? `<span class="plus">+${dA}</span>` : ''}</i><i>♥${st.hp}${dH ? `<span class="plus">+${dH}</span>` : ''}</i><i class="r">◎${st.range}</i></span>
+      <span class="st"><i>⚔${st.atk}${dA ? `<span class="plus">+${dA}</span>` : ''}</i><i>♥${st.hp}${dH ? `<span class="plus">+${dH}</span>` : ''}</i>${ecM ? `<i class="r" title="기본 +${m.income}G × 경제 ${V10.econ.mul} × Lv.2 ${ecM.lvF} = +${ecM.gain}G">💰+${ecM.gain}G</i>` : `<i class="r">◎${st.range}</i>`}</span>
       <span class="tier">${m.tier}T</span>
     </button>`;
   }).join('');
@@ -8545,15 +8601,20 @@ function openMonsterDrawer(){
   }));
   $$('#monGrid [data-mon]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.mon;
-    S.buyMon = k; S.buyHire = null; S.tool = 'monster'; S.preview = null;
+    S.buyMon = k; S.buyHire = null; S.tool = 'monster';
+    /* 다른 카드를 골랐다면 떠 있던 미리보기·힌트 문구도 새 카드 기준으로 갈아 끼운다 (v1.0.1) */
+    clearPreview();
     closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
+    mapHintSet(`👹 ${MONSTERS[k].name} 선택 · ${monCost(k, S.buyEl)}G — 빈 길을 탭하면 미리보기, 한 번 더 탭하면 소환`);
     toast(`${MONSTERS[k].name} ${elBadge(S.buyEl || MONSTERS[k].el, true)} — 빈 길을 두 번 탭`);
   }));
   $$('[data-hire]').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.hire;
-    S.buyHire = i; S.buyMon = null; S.tool = 'monster'; S.preview = null;
+    S.buyHire = i; S.buyMon = null; S.tool = 'monster';
+    clearPreview();
     closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
     const hd = S.hired[i], hdef = MONSTERS[hd.type], hEl = hd.el || hdef.el;
+    mapHintSet(`🎫 ${hdef.name} 배치 대기 — 빈 길을 탭하면 미리보기, 한 번 더 탭하면 0G 소환`);
     toast(`${hdef.name} ${elBadge(hEl, true)} 배치 대기 — 빈 길을 두 번 탭`);
   }));
 }
@@ -8575,8 +8636,10 @@ function openTrapDrawer(){
       함께 속성 상태이상이 붙고, 같은 칸에 덫이 겹치지 않습니다. 덫 태엽 크랭크 유물로 쿨타임을 절반으로 줄일 수 있습니다.</p>`, false);
   $$('[data-trap]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.trap;
-    S.buyTrap = k; S.buyMon = null; S.buyHire = null; S.tool = 'trap'; S.preview = null;
+    S.buyTrap = k; S.buyMon = null; S.buyHire = null; S.tool = 'trap';
+    clearPreview();
     closeModal(); renderFoot(); renderAll(); updateStartbar(); refreshHint();
+    mapHintSet(`🪤 ${TRAPS[k].name} 선택 · ${trapCost(k)}G — 빈 길을 탭하면 미리보기, 한 번 더 탭하면 설치`);
     toast(`${TRAPS[k].name} — 빈 길을 한 번 탭하면 미리보기, 한 번 더 탭하면 설치`);
   }));
 }
@@ -8837,14 +8900,30 @@ function v10HeroMul(h){ return v10WeakEls().includes(h.hel) ? V10.res.weakMul : 
 function v10PartyHasWeak(){ return (S.heroes || []).some(h => h.alive && v10WeakEls().includes(h.hel)); }
 function v10StCredit(n){ if (n > 0) S.stDmg = (S.stDmg || 0) + n; }
 /* 모험가가 받는 피해 — 기절 중이면 +30%, 둔화 중 함정·장판은 +50% */
+/* v1.0.1 — 늘어난 몫(bonus)과 그 원인(tags)을 밖에서도 볼 수 있게 남긴다 */
+let v10HitInfo = { bonus: 0, tags: [], kind: '' };
 function v10HeroTake(h, dmg, kind){
   let d = dmg, bonus = 0;
-  if ((h.stun || 0) > 0){ const add = d * V10.st.stunTaken; d += add; bonus += add; }
+  const tags = [];
+  if ((h.stun || 0) > 0){ const add = d * V10.st.stunTaken; d += add; bonus += add; tags.push('기절'); }
   if (kind === 'trap' || kind === 'ftrap'){
-    if ((h.slow || 0) > 0){ const add = d * V10.st.slowTrap; d += add; bonus += add; }
+    if ((h.slow || 0) > 0){ const add = d * V10.st.slowTrap; d += add; bonus += add; tags.push('둔화'); }
   }
   v10StCredit(bonus);
-  return Math.max(1, Math.round(d));
+  const out = Math.max(1, Math.round(d));
+  const shown = out - Math.max(1, Math.round(dmg));
+  v10HitInfo = { bonus: shown > 0 ? shown : 0, tags, kind: kind || '' };
+  return out;
+}
+/* 상태이상 연계로 늘어난 몫은 주 피해 숫자와 따로 띄우고 로그에도 한 줄 남긴다 */
+function fxDamage(h, dealt, cls){
+  fxAt(h.x, h.y, '−' + dealt, cls || 'vs-hero');
+  const inf = v10HitInfo || {};
+  if (inf.bonus > 0){
+    const tag = (inf.tags || []).join('·') || '연계';
+    setTimeout(() => fxAt(h.x, h.y - .3, `+${inf.bonus} ${tag}`, 'amp'), 120);
+    logLine(`⚡ <b>${h.name}</b> — ${tag} 연계 <b>+${inf.bonus}</b> 포함 <b>${dealt}</b> 피해`);
+  }
 }
 /* 지속 피해 — 최대 HP 비례 성분을 넣어 후반에도 가치가 유지된다 */
 function v10DotDamage(h){
@@ -8865,6 +8944,26 @@ function v10DotTick(h){
   return { dmg, burst };
 }
 /* 경제형 수입 — 라운드당, 레벨 성장 상한 +60%, 6기째부터 50% */
+function v10EconCalc(base, lv, over){
+  const lvF = 1 + Math.min(V10.econ.lvlCap, (Math.max(1, lv) - 1) * V10.econ.lvlPer);
+  const gain = base * V10.econ.mul * lvF * (over ? V10.econ.overMul : 1);
+  return { base, lv: Math.max(1, lv), lvF: +lvF.toFixed(2), over: !!over, gain: Math.round(gain) };
+}
+/* 배치된 경제형 한 기의 '다음 결산' 예상 — 결산은 레벨업 뒤에 계산하므로 레벨+1로 본다 */
+function v10EconOne(m){
+  if (!m || !MONSTERS[m.type] || !MONSTERS[m.type].income) return null;
+  const list = (S.monsters || []).filter(x => x.alive && MONSTERS[x.type] && MONSTERS[x.type].income);
+  const idx = list.indexOf(m);
+  return v10EconCalc(MONSTERS[m.type].income, (m.lvl || 1) + 1, idx >= V10.econ.softCap);
+}
+/* 상세 시트·카드 공용 문구 — 기본값과 실제 적용값을 함께 보여 준다 (v1.0.1) */
+function v10EconText(m){
+  const e = v10EconOne(m);
+  if (!e) return '';
+  const factors = [`기본 +${e.base}G`, `경제 계수 ×${V10.econ.mul}`, `Lv.${e.lv} ×${e.lvF}`];
+  if (e.over) factors.push('6기째부터 ×0.5');
+  return `실제 라운드 수입 <b>≈ +${e.gain}G</b> <span style="color:#9a8cb8">(${factors.join(' · ')})</span>`;
+}
 function v10EconIncome(){
   const list = (S.monsters || []).filter(m => m.alive && MONSTERS[m.type] && MONSTERS[m.type].income);
   let total = 0;
