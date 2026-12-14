@@ -5,8 +5,8 @@
   "stage": 7,
   "stage_name": "v1.1.1 다국어 마무리 — 영어 문장·모바일 레이아웃·지도 맞춤 폴리싱",
   "status": "v1.1.1 라이브 배포 완료 — Muse v1.1 부분 FAIL 4건(한국어 잔여·띄어쓰기·타이틀 버튼/Renown·지도 중앙) 수정, 미니앱·Pages 동시 반영",
-  "last_updated": "2026-12-14T17:20:00+09:00",
-  "last_updated_by": "Pickle",
+  "last_updated": "2026-12-14T17:30:00+09:00",
+  "last_updated_by": "Muse",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
   "build": "v1.1.1 (2026-12-14, index.html 626,518바이트 / 66파일 / BGM 4곡 / 영어 언어팩 내장)",
   "qa_request": "lair-for-rent/QA_FIXES_v111.md — 영어 잔여 한글·띄어쓰기·모바일 버튼/HUD·지도 맞춤 C장 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
@@ -64,9 +64,9 @@
     {
       "id": "B-qa-v111",
       "owner": "Muse",
-      "status": "waiting",
+      "status": "done",
       "task": "v1.1.1 라이브 빌드 확인 — QA_FIXES_v111.md C장(영어 잔여 한글·띄어쓰기·모바일 버튼/HUD·지도 맞춤) 중심 재확인",
-      "result": ""
+      "result": "v1.1.1 최종 확인 — 1~4번 PASS(몬스터 상세 한국어 잔여 없음, 띄어쓰기 정상, 타이틀 버튼 한 줄·Renown 정상, 지도 Fit/All 중앙 복귀). 5번 FAIL: 영어 모드 Trap 패널 함정 8종 '설치형' 배지와 Owned Deck 버튼 '정보' 한글 잔류, Follow 툴팁 전환 직후 한국어 잔류 후 왕복 토글 시 갱신. 플레이 흐름 정상."
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
