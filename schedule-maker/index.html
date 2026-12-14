@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>근무 스케줄표 자동 생성</title>
 <style>
-:root{--head:#334155;--off:#e2e8f0;--ink:#17202b;--mut:#64748b;--line:#dbe2ea;--accent:#2563eb;--bad:#dc2626;--ok:#15803d}
+:root{--head:#334155;--head-ink:#fff;--off:#e2e8f0;--off-ink:#475569;--weekend-bg:#eef2f7;--summary-bg:#f1f5f9;--leave-bg:#fef3c7;--ink:#17202b;--mut:#64748b;--line:#dbe2ea;--accent:#2563eb;--bad:#dc2626;--ok:#15803d}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f6f8fa}
 main{max-width:1180px;margin:auto;padding:22px 16px 60px}h1{font-size:26px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 18px;line-height:1.55}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}h2{font-size:17px;margin:0 0 12px}
@@ -17,14 +17,14 @@ button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:1
 .primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .note{font-size:13px;color:var(--mut);line-height:1.6}.warn{color:var(--bad)}.good{color:var(--ok);font-weight:700}
 .scroll{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;min-width:900px;width:100%;font-size:13px}
-th,td{border:1px solid var(--line);padding:6px 4px;text-align:center;white-space:nowrap}th{background:var(--head);color:#fff}
+th,td{border:1px solid var(--line);padding:6px 4px;text-align:center;white-space:nowrap}th{background:var(--head);color:var(--head-ink)}
 td.name,th.name{text-align:left;padding-left:10px;position:sticky;left:0;background:#fff;z-index:1}th.name{background:var(--head)}
-td.off{background:var(--off);color:#475569}td.leave{background:#fef3c7;color:#92400e}td.cell{cursor:pointer}td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
+td.off{background:var(--off);color:var(--off-ink)}td.leave{background:var(--leave-bg);color:#92400e}td.cell{cursor:pointer}td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px}
 th.badDay{background:var(--bad)!important;color:#fff!important}td.badDay{background:#fee2e2;color:var(--bad);font-weight:700}
 td.badCount{background:#fee2e2;color:var(--bad);font-weight:700}td.name.badName{background:#fee2e2}th.badName{background:var(--bad)!important}
 table.transposed{min-width:0}table.transposed td.date,table.transposed th.date{text-align:left;padding-left:10px;position:sticky;left:0;background:#fff;z-index:1;min-width:74px}
 table.transposed th.date{background:var(--head)}table.transposed td.date.badDay{background:#fee2e2}
-table.transposed tr.summary td{background:#f1f5f9;font-weight:700}table.transposed tr.summary td.date{background:#e8edf3}
+table.transposed tr.summary td{background:var(--summary-bg);font-weight:700}table.transposed tr.summary td.date{background:var(--summary-bg);filter:brightness(.97)}
 td.forced{box-shadow:inset 0 0 0 2px #94a3b8}
 td.streakBad{background:#fff1f2;color:var(--bad);font-weight:700;box-shadow:inset 0 0 0 2px var(--bad)}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;margin-right:8px}
@@ -36,6 +36,13 @@ td.streakBad{background:#fff1f2;color:var(--bad);font-weight:700;box-shadow:inse
 .weekend{color:#fca5a5}.holiday{color:#fde68a}td.date .weekend{color:#dc2626}td.date .holiday{color:#b45309}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .stat{border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.55}.stat b{display:block}
 #formatPreview{max-width:100%;max-height:260px;border:1px solid var(--line);border-radius:10px;display:none;margin-top:10px}
+tr.weekend-row td{background:var(--weekend-bg)}tr.weekend-row td.off{background:var(--off)}tr.weekend-row td.leave{background:var(--leave-bg)}
+tr.weekend-row td.badDay{background:#fee2e2}td.memo{text-align:left;min-width:110px;background:#fff;color:var(--ink)}
+textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;width:100%;min-height:74px;resize:vertical}
+#recogPanel{border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px;margin-top:12px}
+#recogPanel h3{margin:0 0 8px;font-size:15px}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.swatch{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.swatch i{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:inline-block}
 @media(max-width:760px){table.transposed{min-width:0}.person{grid-template-columns:1fr 1fr}.person .del{grid-column:span 2}.person-head{display:none!important}.person .f>span{display:block}main{padding:16px 10px 50px}h1{font-size:22px}table{min-width:760px;font-size:12px}th,td{padding:5px 2px}td.name,th.name{min-width:78px;max-width:96px;padding-left:6px;white-space:normal;word-break:keep-all}}
 @media print{body{background:#fff}.noprint{display:none!important}main{max-width:none;padding:0}.card{border:0;padding:0}table{min-width:0;font-size:10px}}
 </style>
@@ -46,18 +53,44 @@ td.streakBad{background:#fff1f2;color:var(--bad);font-weight:700;box-shadow:inse
 <p class="sub">스케줄 근무용 월간 근무표입니다. 월 휴무는 그달 주말 일수 + 평일에 걸린 국가공휴일(설·추석·대체공휴일 포함)로 자동 산정합니다. 셀을 눌러 직접 고칠 수 있고, 조건이 어긋나면 아래에 바로 알려줍니다.</p>
 
 <section class="card noprint">
-<h2>1. 기존 양식 첨부·맞추기</h2>
+<h2>1. 기존 양식 첨부 → 자동 인식</h2>
+<p class="note" style="margin-top:0">쓰시던 스케줄표 이미지나 PDF를 올리면, 브라우저 안에서 표 구조(행·열·방향)와 색상(머리글·주말·휴무·합계 칸)을 분석해 아래 근무표 디자인을 그 양식대로 맞춥니다. 파일은 서버로 전송되지 않습니다.</p>
 <div class="grid">
 <label>기존 스케줄표 이미지/PDF<input id="formatFile" type="file" accept="image/*,.pdf"></label>
+<label>표 방향<select id="tableOrientation"><option value="dateRows" selected>날짜가 행 ↓ · 이름이 열</option><option value="nameRows">이름이 행 · 날짜가 열 →</option></select></label>
+</div>
+<img id="formatPreview" alt="기존 양식 미리보기">
+<p class="note" id="formatStatus">아직 양식을 올리지 않았습니다. 표 부분만 잘라서 올리면 더 정확합니다.</p>
+<div id="recogPanel" hidden>
+<h3>인식 결과 — 확인하고 고친 뒤 적용하세요</h3>
+<div id="recogSummary" class="note"></div>
+<div class="swatches" id="recogSwatches"></div>
+<div class="grid">
+<label>머리글 색상<input id="rHead" type="color"></label>
+<label>휴무 칸 색상<input id="rOff" type="color"></label>
+<label>주말·공휴일 줄 색상<input id="rWeekend" type="color"></label>
+<label>합계 칸 색상<input id="rSummary" type="color"></label>
+<label>휴무 글자 색상<input id="rOffInk" type="color"></label>
+<label>인원 이름 (한 줄에 한 명)<textarea id="rNames" placeholder="이름을 한 줄에 하나씩"></textarea></label>
+<label>추가 업무 칸 제목 (쉼표로 구분)<input id="rExtra" placeholder="예: 브루잉, 장비관리"></label>
+<label>근무 표기<input id="rWork" maxlength="4"></label>
+<label>휴무 표기<input id="rOffLabel" maxlength="4"></label>
+<label>연차 표기<input id="rLeave" maxlength="4"></label>
+</div>
+<div class="row"><button class="primary" id="applyRecog" type="button">이 양식대로 적용</button></div>
+<p class="note">색상과 표 방향은 올리자마자 미리 반영했습니다. 이름·추가 칸은 위에서 확인한 뒤 적용 버튼을 눌러야 인원에 반영됩니다. 이름 자동 읽기는 브라우저가 글자 인식을 지원할 때만 되며, 안 되면 인원 수만 추정하니 이름을 직접 고쳐주세요.</p>
+</div>
+<h3 style="font-size:14px;margin:16px 0 8px">직접 맞추기</h3>
+<div class="grid">
 <label>표 머리 색상<input id="headColor" type="color" value="#334155"></label>
 <label>휴무 칸 색상<input id="offColor" type="color" value="#e2e8f0"></label>
+<label>주말·공휴일 줄 색상<input id="weekendColor" type="color" value="#eef2f7"></label>
+<label>합계 칸 색상<input id="summaryColor" type="color" value="#f1f5f9"></label>
+<label>휴무 글자 색상<input id="offInkColor" type="color" value="#475569"></label>
 <label>근무 표기<input id="workLabel" value="근무" maxlength="4"></label>
 <label>휴무 표기<input id="offLabel" value="휴무" maxlength="4"></label>
 <label>연차 표기<input id="leaveLabel" value="연차" maxlength="4"></label>
-<label>표 방향<select id="tableOrientation"><option value="dateRows" selected>날짜가 행 ↓ · 이름이 열 (양식과 같음)</option><option value="nameRows">이름이 행 · 날짜가 열 →</option></select></label>
 </div>
-<img id="formatPreview" alt="기존 양식 미리보기">
-<p class="note">양식을 먼저 올려두고 보면서 색상·표기·표 방향을 맞추는 단계입니다. 기본 표 방향은 양식처럼 날짜가 행으로 내려가고 이름이 열에 옵니다. 이미지/PDF에서 표 구조를 자동으로 읽는 기능은 정확도 확인이 필요해서 2차로 분리했습니다.</p>
 </section>
 
 <section class="card noprint">
@@ -111,6 +144,9 @@ const DEFAULTS=[
  {name:"정사원",role:"팀원",off:"",fixed:"",leave:"20,21",pattern:"double"}
 ];
 let result=null;
+let extraColTitles=[];
+let memoValues={};
+let recog=null;
 
 function parseDays(text,days){return [...new Set(String(text||"").split(/[,\s]+/).map(Number).filter(n=>n>=1&&n<=days))];}
 function monthInfo(value){const [y,m]=value.split("-").map(Number);const days=new Date(y,m,0).getDate();
@@ -320,8 +356,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function render(){
  if(!result)return;
  const cfg=result.cfg,grid=result.grid;
- document.documentElement.style.setProperty("--head",$("headColor").value);
- document.documentElement.style.setProperty("--off",$("offColor").value);
+ applyDesign();
  $("resultTitle").textContent=`${cfg.y}년 ${cfg.m}월 근무표`;
 
  // --- collect violations first so the table itself can show them ---
@@ -405,17 +440,23 @@ function render(){
    cfg.people.forEach((p,i)=>{
      html+=`<th class="${personProblems.has(i)?"badName":""}"><b>${escapeHtml(p.name)}</b><br><small>${escapeHtml(p.role)}</small></th>`;
    });
-   html+=`<th>근무 인원<br><small>최소 ${cfg.minWorkers}명</small></th></tr>`;
+   html+=`<th>근무 인원<br><small>최소 ${cfg.minWorkers}명</small></th>`;
+   extraColTitles.forEach(t=>{html+=`<th>${escapeHtml(t)}</th>`;});
+   html+=`</tr>`;
    for(let d=0;d<cfg.days;d++){
      const bad=dayProblems.has(d);
      const dayCls=cfg.holidays.includes(d+1)?"holiday":(cfg.dow[d]===0||cfg.dow[d]===6?"weekend":"");
      const title=bad?` title="${escapeHtml(dayProblems.get(d).join(" / "))}"`:"";
-     html+=`<tr><td class="date${bad?" badDay":""}"${title}><b>${cfg.m}월 ${d+1}일</b> <span class="${bad?"":dayCls}">${DOW[cfg.dow[d]]}</span></td>`;
+     const wknd=(cfg.dow[d]===0||cfg.dow[d]===6||cfg.holidays.includes(d+1))?" weekend-row":"";
+     html+=`<tr class="${wknd.trim()}"><td class="date${bad?" badDay":""}"${title}><b>${cfg.m}월 ${d+1}일</b> <span class="${bad?"":dayCls}">${DOW[cfg.dow[d]]}</span></td>`;
      cfg.people.forEach((p,i)=>{html+=personCell(i,d);});
-     html+=`<td class="${bad?"badDay":""}"${title}>${workersByDay[d]}명</td></tr>`;
+     html+=`<td class="${bad?"badDay":""}"${title}>${workersByDay[d]}명</td>`;
+     extraColTitles.forEach((t,k)=>{html+=`<td class="memo" contenteditable="true" data-memo="${d},${k}">${escapeHtml(memoValues[d+","+k]||"")}</td>`;});
+     html+=`</tr>`;
    }
    const summaryRow=(label,fn,badFn)=>`<tr class="summary"><td class="date">${label}</td>`+
-     cfg.people.map((p,i)=>`<td class="${badFn&&badFn(i)?"badCount":""}">${fn(i)}</td>`).join("")+`<td></td></tr>`;
+     cfg.people.map((p,i)=>`<td class="${badFn&&badFn(i)?"badCount":""}">${fn(i)}</td>`).join("")+`<td></td>`+
+     extraColTitles.map(()=>`<td></td>`).join("")+`</tr>`;
    html+=summaryRow("근무",i=>`${cfg.days-offOf(i)}일`);
    html+=summaryRow("휴무",i=>`${offOf(i)}일`,i=>offOf(i)!==result.target[i]);
    html+=summaryRow("주말·공휴일 근무",i=>`${specialOf(i)}일`);
@@ -525,6 +566,8 @@ function rawState(){
   extraHolidays:$("extraHolidays").value,includeExtra:$("includeExtra").checked,
   leaderRule:$("leaderRule").checked,leaveInOff:$("leaveInOff").checked,
   headColor:$("headColor").value,offColor:$("offColor").value,
+  weekendColor:$("weekendColor").value,summaryColor:$("summaryColor").value,offInkColor:$("offInkColor").value,
+  extraColTitles,memoValues,
   workLabel:$("workLabel").value,offLabel:$("offLabel").value,leaveLabel:$("leaveLabel").value,
   tableOrientation:$("tableOrientation").value,
   people:[...document.querySelectorAll(".person[data-person]")].map(row=>({
@@ -551,6 +594,11 @@ function restore(){
  $("leaderRule").checked=s.leaderRule!==false;$("leaveInOff").checked=s.leaveInOff!==false;
  if(s.headColor)$("headColor").value=s.headColor;
  if(s.offColor)$("offColor").value=s.offColor;
+ if(s.weekendColor)$("weekendColor").value=s.weekendColor;
+ if(s.summaryColor)$("summaryColor").value=s.summaryColor;
+ if(s.offInkColor)$("offInkColor").value=s.offInkColor;
+ if(Array.isArray(s.extraColTitles))extraColTitles=s.extraColTitles;
+ if(s.memoValues&&typeof s.memoValues==="object")memoValues=s.memoValues;
  if(s.workLabel)$("workLabel").value=s.workLabel;
  if(s.offLabel)$("offLabel").value=s.offLabel;
  if(s.leaveLabel)$("leaveLabel").value=s.leaveLabel;
@@ -570,18 +618,20 @@ function downloadCsv(){
  if(($("tableOrientation")?.value||"dateRows")==="dateRows"){
    // Same direction as the on-screen table and the user's form:
    // dates down the rows, names across the columns, totals at the bottom.
-   rows=[["날짜","요일",...cfg.people.map(p=>p.name),"근무 인원"],
-         ["","직급",...cfg.people.map(p=>p.role),""]];
+   rows=[["날짜","요일",...cfg.people.map(p=>p.name),"근무 인원",...extraColTitles],
+         ["","직급",...cfg.people.map(p=>p.role),"",...extraColTitles.map(()=>"")]];
    for(let d=0;d<cfg.days;d++){
      const workers=result.grid.filter(r=>r[d]==="work").length;
      rows.push([`${cfg.m}월 ${d+1}일`,DOW[cfg.dow[d]],
-       ...cfg.people.map((p,i)=>label(result.grid[i][d])),workers]);
+       ...cfg.people.map((p,i)=>label(result.grid[i][d])),workers,
+       ...extraColTitles.map((t,k)=>memoValues[d+","+k]||"")]);
    }
    const offOf=i=>result.grid[i].filter(v=>v!=="work").length;
    const specialOf=i=>result.grid[i].filter((v,d)=>v==="work"&&(cfg.dow[d]===0||cfg.dow[d]===6||cfg.holidays.includes(d+1))).length;
-   rows.push(["근무","",...cfg.people.map((p,i)=>cfg.days-offOf(i)),""]);
-   rows.push(["휴무","",...cfg.people.map((p,i)=>offOf(i)),""]);
-   rows.push(["주말·공휴일 근무","",...cfg.people.map((p,i)=>specialOf(i)),""]);
+   const pad=extraColTitles.map(()=>"");
+   rows.push(["근무","",...cfg.people.map((p,i)=>cfg.days-offOf(i)),"",...pad]);
+   rows.push(["휴무","",...cfg.people.map((p,i)=>offOf(i)),"",...pad]);
+   rows.push(["주말·공휴일 근무","",...cfg.people.map((p,i)=>specialOf(i)),"",...pad]);
  }else{
    rows=[["이름","직급",...Array.from({length:cfg.days},(_,d)=>`${d+1}일(${DOW[cfg.dow[d]]})`)]];
    cfg.people.forEach((p,i)=>rows.push([p.name,p.role,...result.grid[i].map(label)]));
@@ -595,16 +645,266 @@ $("generate").onclick=generate;
 $("csv").onclick=downloadCsv;
 $("print").onclick=()=>window.print();
 $("reset").onclick=()=>{localStorage.removeItem("schedule-prototype");location.reload();};
-["headColor","offColor","workLabel","offLabel","leaveLabel","tableOrientation"].forEach(id=>$(id).addEventListener("input",render));
-$("tableOrientation").addEventListener("change",()=>{render();save();});
-$("formatFile").addEventListener("change",e=>{
- const file=e.target.files[0],img=$("formatPreview");
- if(file&&file.type.startsWith("image/")){img.src=URL.createObjectURL(file);img.style.display="block";}
- else img.style.display="none";
+["headColor","offColor","weekendColor","summaryColor","offInkColor","workLabel","offLabel","leaveLabel","tableOrientation"].forEach(id=>$(id).addEventListener("input",()=>{applyDesign();render();}));
+$("table").addEventListener("input",e=>{
+ const td=e.target.closest("td.memo");if(!td)return;
+ memoValues[td.dataset.memo]=td.textContent.trim();
 });
+$("tableOrientation").addEventListener("change",()=>{render();save();});
+$("formatFile").addEventListener("change",onFormatFile);
 ["month","extraHolidays","includeExtra"].forEach(id=>$(id).addEventListener("input",updateHolidayInfo));
 document.addEventListener("input",e=>{if(e.target.id!=="formatFile")save();});
 document.addEventListener("change",e=>{if(e.target.id!=="formatFile")save();});
+/* ===== 기존 양식 자동 인식 (브라우저 내 처리, 서버 전송 없음) ===== */
+function hexOf(r,g,b){return "#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");}
+function lumOf(hex){const n=parseInt(hex.slice(1),16);return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255;}
+function applyDesign(){
+ const root=document.documentElement.style;
+ root.setProperty("--head",$("headColor").value);
+ root.setProperty("--head-ink",lumOf($("headColor").value)>0.62?"#17202b":"#ffffff");
+ root.setProperty("--off",$("offColor").value);
+ root.setProperty("--off-ink",$("offInkColor").value);
+ root.setProperty("--weekend-bg",$("weekendColor").value);
+ root.setProperty("--summary-bg",$("summaryColor").value);
+}
+function loadScript(src){return new Promise((res,rej)=>{
+ const el=document.createElement("script");el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el);});}
+async function pdfFirstPageCanvas(file){
+ if(!window.pdfjsLib){
+   await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+   window.pdfjsLib.GlobalWorkerOptions.workerSrc=
+     "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ }
+ const doc=await window.pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+ const page=await doc.getPage(1);
+ const base=page.getViewport({scale:1});
+ const vp=page.getViewport({scale:Math.min(2.2,1500/base.width)});
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);
+ await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
+ return canvas;
+}
+async function fileToCanvas(file){
+ if(file.type==="application/pdf"||/\.pdf$/i.test(file.name))return pdfFirstPageCanvas(file);
+ let bmp;
+ try{bmp=await createImageBitmap(file);}
+ catch(e){
+   bmp=await new Promise((res,rej)=>{const img=new Image();
+     img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(file);});
+ }
+ const scale=Math.min(1,1500/bmp.width);
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.max(1,Math.round(bmp.width*scale));
+ canvas.height=Math.max(1,Math.round(bmp.height*scale));
+ canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);
+ return canvas;
+}
+function findLines(proj,thr,minGap){
+ // Contiguous runs above threshold -> one line at the run's peak.
+ const lines=[];let i=0;
+ while(i<proj.length){
+   if(proj[i]<=thr){i++;continue;}
+   let j=i,peak=i;
+   while(j<proj.length&&proj[j]>thr){if(proj[j]>proj[peak])peak=j;j++;}
+   if(!lines.length||peak-lines[lines.length-1]>=minGap)lines.push(peak);
+   else if(proj[peak]>proj[lines[lines.length-1]])lines[lines.length-1]=peak;
+   i=j;
+ }
+ return lines;
+}
+function analyzeCanvas(canvas){
+ const W=canvas.width,H=canvas.height;
+ const data=canvas.getContext("2d").getImageData(0,0,W,H).data;
+ const px=(x,y)=>{const o=(y*W+x)*4;return[data[o],data[o+1],data[o+2]];};
+ // Bounding box of non-white content (the table itself).
+ let x0=W,y0=H,x1=0,y1=0,nonWhite=0,total=0;
+ for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){
+   const[r,g,b]=px(x,y);total++;
+   if(Math.min(r,g,b)<238||Math.max(r,g,b)-Math.min(r,g,b)>28){
+     nonWhite++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+ }
+ if(nonWhite/total>0.92||x1<=x0||y1<=y0){x0=0;y0=0;x1=W-1;y1=H-1;}
+ const bw=x1-x0+1,bh=y1-y0+1;
+ // Grid lines: long runs of gray/dark pixels.
+ const rowProj=new Float32Array(bh),colProj=new Float32Array(bw);
+ for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){
+   const[r,g,b]=px(x0+x,y0+y);
+   const lum=0.299*r+0.587*g+0.114*b,sat=Math.max(r,g,b)-Math.min(r,g,b);
+   if(lum>=105&&lum<=218&&sat<75){rowProj[y]++;colProj[x]++;} // gridlines only, not text/dark header fill
+ }
+ for(let y=0;y<bh;y++)rowProj[y]/=bw;
+ for(let x=0;x<bw;x++)colProj[x]/=bh;
+ let rowLines=findLines(rowProj,0.5,7),colLines=findLines(colProj,0.55,7);
+ if(rowLines.length<4)rowLines=findLines(rowProj,0.3,7);
+ if(colLines.length<3)colLines=findLines(colProj,0.38,7);
+ // Drop spurious lines from left-aligned text (creates a sliver column/row).
+ const dropSlivers=(lines,minW)=>{const out=[lines[0]];
+   for(let i=1;i<lines.length;i++){if(lines[i]-out[out.length-1]>=minW||i===lines.length-1)out.push(lines[i]);}
+   return out;};
+ if(rowLines.length>2)rowLines=dropSlivers(rowLines,9);
+ if(colLines.length>2)colLines=dropSlivers(colLines,16);
+ const rows=Math.max(0,rowLines.length-1),cols=Math.max(0,colLines.length-1);
+ const colWidths=[];for(let i=1;i<colLines.length;i++)colWidths.push(colLines[i]-colLines[i-1]);
+ const rowHeights=[];for(let i=1;i<rowLines.length;i++)rowHeights.push(rowLines[i]-rowLines[i-1]);
+
+ // Colour histogram (16-step buckets), whole table + top/bottom bands.
+ const hist=new Map(),topHist=new Map(),botHist=new Map();
+ let redSum=[0,0,0],redCount=0,pixCount=0;
+ const addHist=(map,r,g,b)=>{const k=(r>>4)+","+(g>>4)+","+(b>>4);
+   const e=map.get(k)||{n:0,r:0,g:0,b:0};e.n++;e.r+=r;e.g+=g;e.b+=b;map.set(k,e);};
+ for(let y=0;y<bh;y+=2)for(let x=0;x<bw;x+=2){
+   const[r,g,b]=px(x0+x,y0+y);pixCount++;
+   addHist(hist,r,g,b);
+   const headBottom=rowLines.length>1?rowLines[1]:bh*0.08;
+   const sumTop=rowLines.length>5?rowLines[rowLines.length-5]:bh*0.84;
+   if(y<headBottom)addHist(topHist,r,g,b);
+   if(y>sumTop)addHist(botHist,r,g,b);
+   if(r>135&&r-g>52&&r-b>38&&g<165){redCount++;redSum[0]+=r;redSum[1]+=g;redSum[2]+=b;}
+ }
+ const entries=map=>[...map.values()].map(e=>({n:e.n,r:e.r/e.n,g:e.g/e.n,b:e.b/e.n,
+   lum:0.299*e.r/e.n+0.587*e.g/e.n+0.114*e.b/e.n,
+   sat:Math.max(e.r,e.g,e.b)/e.n-Math.min(e.r,e.g,e.b)/e.n})).sort((a,b2)=>b2.n-a.n);
+ const isWhite=e=>e.r>243&&e.g>243&&e.b>243;
+ const light=entries(hist).filter(e=>!isWhite(e)&&e.lum>200&&e.lum<240&&e.sat<95&&(e.sat>10||e.lum>212));
+ const topTotal=[...topHist.values()].reduce((n,e)=>n+e.n,0);
+ const botTotal=[...botHist.values()].reduce((n,e)=>n+e.n,0);
+ const headEntry=entries(topHist).find(e=>!isWhite(e)&&e.lum<238&&e.sat<130&&e.n>topTotal*0.03);
+ const summaryEntry=entries(botHist).find(e=>!isWhite(e)&&e.lum>170&&e.lum<248&&e.sat<68&&e.r>=e.g-4&&e.r-e.b>10&&e.n>botTotal*0.03)
+   ||light.find(e=>e.r-e.b>14);
+ const weekendEntry=light.find(e=>e.b>=e.r-6&&(!summaryEntry||Math.abs(e.r-summaryEntry.r)+Math.abs(e.b-summaryEntry.b)>18));
+ const farFrom=(e,o)=>!o||Math.abs(e.r-o.r)+Math.abs(e.g-o.g)+Math.abs(e.b-o.b)>36;
+ const offEntry=light.find(e=>farFrom(e,weekendEntry)&&farFrom(e,summaryEntry)&&farFrom(e,headEntry));
+ const colors={
+   head:headEntry?hexOf(headEntry.r,headEntry.g,headEntry.b):"#e8edf3",
+   weekend:weekendEntry?hexOf(weekendEntry.r,weekendEntry.g,weekendEntry.b):"#eef2f7",
+   off:offEntry?hexOf(offEntry.r,offEntry.g,offEntry.b):"#e2e8f0",
+   summary:summaryEntry?hexOf(summaryEntry.r,summaryEntry.g,summaryEntry.b):"#f1f5f9",
+   offInk:redCount/pixCount>0.0015?hexOf(redSum[0]/redCount,redSum[1]/redCount,redSum[2]/redCount):"#475569"
+ };
+ // Orientation + people estimate from grid shape.
+ let orientation=null,peopleEst=null,extraEst=0;
+ if(rows>=16&&cols>=3&&cols<=22){
+   orientation="dateRows";
+   const sorted=[...colWidths].sort((a,b)=>a-b);
+   const median=sorted[Math.floor(sorted.length/2)]||0;
+   let extra=0;
+   for(let i=colWidths.length-1;i>=2&&extra<4;i--){
+     if(median&&colWidths[i]>median*1.75)extra++;else break;
+   }
+   extraEst=extra;
+   peopleEst=Math.max(1,Math.min(20,cols-2-extra));
+ }else if(cols>=16&&rows>=3&&rows<=22){
+   orientation="nameRows";
+   peopleEst=Math.max(1,Math.min(20,rows-1));
+ }
+ return {rows,cols,colWidths,rowHeights,colors,orientation,peopleEst,extraEst,
+   bbox:{x0,y0,bw,bh},redRatio:redCount/pixCount};
+}
+async function tryReadText(canvas,analysis){
+ // Native browser text detection when available (no server, no cost).
+ if(!("TextDetector" in window))return null;
+ try{
+   const blocks=await new window.TextDetector().detect(canvas);
+   const texts=blocks.map(b=>({t:(b.rawValue||"").trim(),box:b.boundingBox})).filter(x=>x.t);
+   if(!texts.length)return null;
+   const stop=new Set(["근무","휴무","연차","날짜","이름","직급","요일","합계","근무표","스케줄","오전","오후","마감","오프","월","화","수","목","금","토","일"]);
+   const labelCounts={};
+   texts.forEach(({t})=>t.split(/\s+/).forEach(w=>{labelCounts[w]=(labelCounts[w]||0)+1;}));
+   const offLabel=["휴무","오프","휴일"].find(w=>labelCounts[w]>=2)||null;
+   const leaveLabel=labelCounts["연차"]>=1?"연차":null;
+   const workLabel=["근무","오전","오후","마감","출근"].filter(w=>labelCounts[w]).sort((a,b)=>labelCounts[b]-labelCounts[a])[0]||null;
+   // Header band texts, left to right: names (+ extra column titles).
+   const {y0,bh}=analysis.bbox;
+   const header=texts.filter(x=>x.box&&x.box.y<y0+bh*0.12)
+     .sort((a,b)=>a.box.x-b.box.x)
+     .flatMap(x=>x.t.split(/\s+/)).filter(w=>/^[가-힣]{2,5}$/.test(w)&&!stop.has(w));
+   let names=[...new Set(header)],extraTitles=[];
+   if(analysis.extraEst>0&&names.length>analysis.extraEst){
+     extraTitles=names.slice(-analysis.extraEst);names=names.slice(0,-analysis.extraEst);
+   }
+   if(names.length<2||names.length>20)names=[];
+   return {names,extraTitles,offLabel,leaveLabel,workLabel};
+ }catch(e){return null;}
+}
+function currentPeopleRaw(){
+ return [...document.querySelectorAll(".person[data-person]")].map(row=>({
+  name:row.querySelector(".p-name").value,role:row.querySelector(".p-role").value,
+  off:row.querySelector(".p-off").value,fixed:row.querySelector(".p-fixed").value,
+  leave:row.querySelector(".p-leave").value,pattern:row.querySelector(".p-pattern").value}));
+}
+async function onFormatFile(e){
+ const file=e.target.files[0];if(!file)return;
+ const img=$("formatPreview"),status=$("formatStatus");
+ status.textContent="양식을 분석하는 중입니다…";
+ try{
+   const canvas=await fileToCanvas(file);
+   img.src=canvas.toDataURL("image/png");img.style.display="block";
+   const a=analyzeCanvas(canvas);
+   const text=await tryReadText(canvas,a);
+   recog={...a,text};
+   // Design (colours + orientation) applies immediately so the effect is visible.
+   $("headColor").value=a.colors.head;$("offColor").value=a.colors.off;
+   $("weekendColor").value=a.colors.weekend;$("summaryColor").value=a.colors.summary;
+   $("offInkColor").value=a.colors.offInk;
+   if(a.orientation)$("tableOrientation").value=a.orientation;
+   if(a.extraEst>0&&!extraColTitles.length)
+     extraColTitles=Array.from({length:a.extraEst},(_,i)=>"업무"+(i+1));
+   if(text&&text.extraTitles.length)extraColTitles=text.extraTitles;
+   if(text&&text.offLabel)$("offLabel").value=text.offLabel;
+   if(text&&text.leaveLabel)$("leaveLabel").value=text.leaveLabel;
+   applyDesign();render();save();
+   // Confirmation panel.
+   $("rHead").value=a.colors.head;$("rOff").value=a.colors.off;
+   $("rWeekend").value=a.colors.weekend;$("rSummary").value=a.colors.summary;
+   $("rOffInk").value=a.colors.offInk;
+   $("rWork").value=$("workLabel").value;$("rOffLabel").value=$("offLabel").value;
+   $("rLeave").value=$("leaveLabel").value;
+   $("rExtra").value=extraColTitles.join(", ");
+   const cur=currentPeopleRaw().map(p=>p.name).filter(Boolean);
+   let names=(text&&text.names.length)?text.names:cur.slice();
+   if(a.peopleEst){
+     while(names.length<a.peopleEst)names.push("직원"+(names.length+1));
+     names=names.slice(0,Math.max(a.peopleEst,(text&&text.names.length)||0));
+   }
+   $("rNames").value=names.join("\n");
+   const orientText=a.orientation==="dateRows"?"날짜가 행 ↓ · 이름이 열":
+     a.orientation==="nameRows"?"이름이 행 · 날짜가 열 →":"방향 추정 실패 (현재 설정 유지)";
+   $("recogSummary").innerHTML=
+     `표 <b>${a.rows}행 × ${a.cols}열</b>로 읽었습니다. 방향: <b>${orientText}</b>`+
+     (a.peopleEst?` · 인원 약 <b>${a.peopleEst}명</b>`:"")+
+     (a.extraEst?` · 오른쪽 추가 업무 칸 약 <b>${a.extraEst}개</b>`:"")+
+     `<br>이름 자동 읽기: ${text&&text.names.length?`<b>${text.names.length}명 읽음</b> (${escapeHtml(text.names.join(", "))})`:"이 브라우저에서는 지원되지 않아 인원 수만 추정했습니다. 이름을 직접 고쳐주세요."}`;
+   $("recogSwatches").innerHTML=[["머리글",a.colors.head],["휴무 칸",a.colors.off],
+     ["주말 줄",a.colors.weekend],["합계 칸",a.colors.summary],["휴무 글자",a.colors.offInk]]
+     .map(([t,c])=>`<span class="swatch"><i style="background:${c}"></i>${t} ${c}</span>`).join("");
+   $("recogPanel").hidden=false;
+   status.innerHTML=`<span class="good">인식 완료.</span> 아래 근무표 색상과 방향을 양식대로 맞췄습니다. 이름과 추가 칸은 인식 결과에서 확인 후 적용해주세요.`;
+ }catch(err){
+   console.error(err);
+   status.innerHTML=`<span class="warn">양식을 읽지 못했습니다.</span> 이미지 파일로 다시 올려보세요. PDF는 인터넷 연결이 있어야 읽을 수 있습니다.`;
+ }
+}
+$("applyRecog").onclick=()=>{
+ $("headColor").value=$("rHead").value;$("offColor").value=$("rOff").value;
+ $("weekendColor").value=$("rWeekend").value;$("summaryColor").value=$("rSummary").value;
+ $("offInkColor").value=$("rOffInk").value;
+ $("workLabel").value=$("rWork").value||"근무";
+ $("offLabel").value=$("rOffLabel").value||"휴무";
+ $("leaveLabel").value=$("rLeave").value||"연차";
+ extraColTitles=$("rExtra").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,6);
+ const names=$("rNames").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,30);
+ if(names.length){
+   const prev=currentPeopleRaw();
+   $("people").innerHTML="";
+   names.forEach((name,i)=>addPerson({...prev[i],name,
+     role:(prev[i]&&prev[i].role)||"팀원",off:(prev[i]&&prev[i].off)??"",
+     fixed:(prev[i]&&prev[i].fixed)??"",leave:(prev[i]&&prev[i].leave)||"",
+     pattern:(prev[i]&&prev[i].pattern)||"balanced"}));
+   updateHolidayInfo();
+ }
+ applyDesign();generate();
+ $("formatStatus").innerHTML=`<span class="good">적용 완료.</span> 양식 디자인과 인원 ${names.length}명을 반영해 스케줄을 다시 만들었습니다.`;
+};
 if(!restore()){DEFAULTS.forEach(addPerson);updateHolidayInfo();generate();}
 </script>
 </body>
