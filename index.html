@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0a14">
-<title>찬양의 미니 웹게임 아케이드 · 쿵짝 리듬 북치기 · 딱! 그 시간 · 전생 박물관 · One-Minute Boss Parry</title>
-<meta name="description" content="설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 포털. 2버튼 리듬 게임 '쿵짝 리듬 북치기', 매일 바뀌는 목표 시간에 멈추는 '딱! 그 시간', 생년월일로 160점의 전생을 소환하는 '전생 박물관', 60초 보스 패리 'One-Minute Boss Parry'와 게임별 공략 가이드를 만나 보세요.">
+<title>찬양의 미니 웹게임 아케이드 · 쿵짝 리듬 북치기 · 딱! 그 시간 · 전생 박물관 · One-Minute Boss Parry · Lair For Rent</title>
+<meta name="description" content="설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 포털. 2버튼 리듬 게임 '쿵짝 리듬 북치기', 매일 바뀌는 목표 시간에 멈추는 '딱! 그 시간', 생년월일로 160점의 전생을 소환하는 '전생 박물관', 60초 보스 패리 'One-Minute Boss Parry', 보스를 뽑아 던전을 짓는 디펜스 'Lair For Rent: 아엠 던전보스'와 게임별 공략 가이드를 만나 보세요.">
 <meta name="author" content="찬양">
 <link rel="canonical" href="https://chanyang87.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="찬양의 미니 웹게임 아케이드">
 <meta property="og:title" content="찬양의 미니 웹게임 아케이드">
-<meta property="og:description" content="설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 포털. 쿵짝 리듬 북치기, 딱! 그 시간, 전생 박물관, One-Minute Boss Parry를 지금 플레이해 보세요.">
+<meta property="og:description" content="설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 포털. 쿵짝 리듬 북치기, 딱! 그 시간, 전생 박물관, One-Minute Boss Parry, Lair For Rent: 아엠 던전보스를 지금 플레이해 보세요.">
 <meta property="og:url" content="https://chanyang87.github.io/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="찬양의 미니 웹게임 아케이드">
@@ -25,7 +25,7 @@
   "name": "찬양의 미니 웹게임 아케이드",
   "url": "https://chanyang87.github.io/",
   "inLanguage": "ko",
-  "description": "설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 포털. 네 개의 미니 게임과 게임별 공략 가이드를 제공합니다.",
+  "description": "설치도 로그인도 없이 브라우저에서 바로 즐기는 무료 미니 웹게임 포털. 다섯 개의 미니 게임과 게임별 공략 가이드를 제공합니다.",
   "hasPart": [{
     "@type": "VideoGame",
     "name": "쿵짝 리듬 북치기",
@@ -64,6 +64,16 @@
     "applicationCategory": "Game",
     "operatingSystem": "웹 브라우저 (모바일·PC)",
     "inLanguage": ["en"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }, {
+    "@type": "VideoGame",
+    "name": "Lair For Rent: 아엠 던전보스",
+    "url": "https://chanyang87.github.io/lair-for-rent/",
+    "genre": "던전 디펜스 · 타워 디펜스",
+    "gamePlatform": "웹 브라우저",
+    "applicationCategory": "Game",
+    "operatingSystem": "웹 브라우저 (모바일·PC)",
+    "inLanguage": ["ko", "en"],
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
   }]
 }
@@ -269,6 +279,14 @@
     box-shadow:0 0 14px rgba(255,77,157,.6);
   }
   .art.neon .sec{ position:absolute; right:20px; top:16px; font-family:ui-monospace,Menlo,monospace; font-size:12px; font-weight:800; letter-spacing:.14em; color:#9fd7ff; }
+  .art.lair{
+    background:
+      radial-gradient(110% 90% at 50% 0%, #2e2244 0%, #1a1329 50%, #0a0713 100%);
+  }
+  .art.lair img{
+    width:86%; height:auto; display:block;
+    filter:drop-shadow(0 12px 26px rgba(0,0,0,.62));
+  }
   @keyframes parryPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
   @media (prefers-reduced-motion: reduce){ .art.neon .blade{animation:none} }
 
@@ -448,7 +466,7 @@
       <h1>찬양의 <span class="grad">미니 웹게임 아케이드</span></h1>
       <p class="lead">
         브라우저만 있으면 바로 즐기는 작은 게임 공간입니다.
-        두 개의 북으로 노래를 따라가는 <strong>쿵짝 리듬 북치기</strong>, 오늘의 목표 시간에 시계를 딱 멈추는 <strong>딱! 그 시간</strong>, 생년월일로 160점의 전생을 소환하는 <strong>전생 박물관</strong>, 60초 안에 보스를 받아치는 <strong>One-Minute Boss Parry</strong> — 넷 다 설치도, 회원가입도, 결제도 필요 없습니다.
+        두 개의 북으로 노래를 따라가는 <strong>쿵짝 리듬 북치기</strong>, 오늘의 목표 시간에 시계를 딱 멈추는 <strong>딱! 그 시간</strong>, 생년월일로 160점의 전생을 소환하는 <strong>전생 박물관</strong>, 60초 안에 보스를 받아치는 <strong>One-Minute Boss Parry</strong>, 보스를 뽑아 던전을 짓고 모험가 30라운드를 막는 <strong>Lair For Rent: 아엠 던전보스</strong> — 다섯 개 모두 설치도, 회원가입도, 결제도 필요 없습니다.
       </p>
       <div class="cta-row" style="max-width:720px;margin-left:auto;margin-right:auto">
         <a class="btn btn-primary" href="https://chanyang87.github.io/rhythm-drum/" target="_blank" rel="noopener">
@@ -463,6 +481,9 @@
         <a class="btn btn-ghost" href="./one-minute-boss-parry/">
           ⚔️ One-Minute Boss Parry 바로 플레이
         </a>
+        <a class="btn btn-ghost" href="./lair-for-rent/">
+          👑 Lair For Rent 바로 플레이
+        </a>
       </div>
     </div>
   </div>
@@ -473,7 +494,7 @@
       <div class="sec-head">
         <span class="eyebrow">Play now</span>
         <h2>지금 플레이할 수 있는 게임</h2>
-        <p>한 판에 10초에서 1분 남짓, 짬날 때 손가락만으로 즐기는 게임입니다. 지금은 네 개가 준비되어 있습니다.</p>
+        <p>한 판에 10초에서 1분 남짓, 짬날 때 손가락만으로 즐기는 게임입니다. 지금은 다섯 개가 준비되어 있습니다.</p>
       </div>
 
       <article class="game-card">
@@ -582,6 +603,30 @@
           <span class="hp"><span></span></span>
         </div>
       </article>
+
+      <article class="game-card">
+        <div>
+          <h2>👑 Lair For Rent: 아엠 던전보스</h2>
+          <p class="sub">보스를 뽑아 던전을 넓히고, 몬스터와 함정으로 모험가 30라운드를 막아내는 던전 디펜스</p>
+          <ul class="tag-row">
+            <li class="tag">던전 디펜스</li>
+            <li class="tag">보스 가챠</li>
+            <li class="tag">30라운드 + 무한 모드</li>
+            <li class="tag">한/영 지원</li>
+          </ul>
+          <ul class="mini-stats">
+            <li><b>3챕터</b>30라운드</li>
+            <li><b>100종</b>몬스터 · 보스 14종</li>
+            <li><b>자동 저장</b>이어하기</li>
+          </ul>
+          <a class="btn btn-primary" href="./lair-for-rent/" style="background:linear-gradient(135deg,#ffdd93,#e8b755 55%,#c58f2c);box-shadow:0 10px 30px rgba(232,183,85,.32)">
+            바로 플레이하기 →
+          </a>
+        </div>
+        <div class="art lair">
+          <img src="./lair-for-rent/assets/logo_title.webp" alt="Lair For Rent: I'm Dungeon Boss 픽셀아트 로고" width="760" height="484" loading="lazy">
+        </div>
+      </article>
     </div>
   </section>
 
@@ -672,6 +717,25 @@
           되어 있지만, 조작은 탭과 스페이스 키뿐입니다.
         </p>
       </div>
+
+      <div class="sec-head" style="margin-top:44px">
+        <span class="eyebrow">Fifth game</span>
+        <h2>👑 Lair For Rent: 아엠 던전보스란?</h2>
+      </div>
+      <div class="prose">
+        <p>
+          <strong>Lair For Rent: 아엠 던전보스</strong>는 용사들이 몰려오는 던전을 물려받은 보스가 되어,
+          <strong>무료 보스 가챠</strong>로 이번 판의 보스를 뽑고 5×5 던전을 넓혀 가는 던전 디펜스입니다.
+          방을 짓고 몬스터를 배치하면 속성과 사거리에 따라 공격이 들어가고, 함정을 깔고 몬스터를 더 불러
+          길을 막으면서 모험가의 웨이브를 버팁니다. 마지막에 보스방이 남아 있으면 승리입니다.
+        </p>
+        <p>
+          본편은 <strong>3챕터 30라운드</strong>이고, 한 번 끝낸 뒤에는 무한 모드로 이어집니다.
+          몬스터 100종·보스 14종·모험가 36종·함정 10종이 들어 있고, 라운드마다 자동 저장되어
+          창을 닫아도 이어서 할 수 있습니다. 화면은 한국어와 영어를 모두 지원하며, 휴대폰 세로 화면과
+          PC 가로 화면 모두에 맞춰 배치됩니다. 같은 최종본(v1.1.1)을 itch.io에도 올려 두었습니다.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -724,7 +788,7 @@
       <div class="sec-head">
         <span class="eyebrow">How to play</span>
         <h2>조작법과 난이도</h2>
-        <p>네 게임 모두 버튼은 하나에서 두 개뿐입니다. 게임별 조작과 판정 기준을 먼저 확인해 보세요.</p>
+        <p>다섯 게임 모두 조작은 버튼 몇 개와 탭·드래그가 전부입니다. 게임별 조작과 판정 기준을 먼저 확인해 보세요.</p>
       </div>
 
       <div class="table-wrap" style="margin-bottom:18px">
@@ -737,6 +801,7 @@
             <tr><td>⏱️ 딱! 그 시간</td><td>화면 버튼 터치</td><td><span class="kbd">Space</span> · <span class="kbd">Enter</span></td><td>0.001초 단위 오차, 0.005초 이내 완벽</td></tr>
             <tr><td>🏛️ 전생 박물관</td><td>생년월일·국적 선택</td><td>입력·클릭</td><td>판정 없음 (해시로 결과 결정)</td></tr>
             <tr><td>⚔️ One-Minute Boss Parry</td><td>화면 탭</td><td><span class="kbd">Space</span> · <span class="kbd">Enter</span></td><td>PERFECT ±50ms · GOOD ±110ms</td></tr>
+            <tr><td>👑 Lair For Rent: 아엠 던전보스</td><td>탭·드래그로 짓기와 배치</td><td>마우스 클릭·드래그</td><td>판정 없음 (라운드를 버티면 보스방 승리)</td></tr>
           </tbody>
         </table>
       </div>
@@ -854,6 +919,11 @@
       </div>
       <ol class="timeline">
         <li>
+          <time datetime="2026-12-16">2026. 12. 16</time>
+          <b>다섯 번째 게임 'Lair For Rent: 아엠 던전보스'를 홈에 연결</b>
+          <p>보스를 뽑아 던전을 짓고 모험가 웨이브를 막는 던전 디펜스를 <a href="./lair-for-rent/">/lair-for-rent/</a>에 최종본(v1.1.1)으로 올리고, 홈 화면과 <a href="/sitemap.xml">사이트맵</a>에 더했습니다. 한국어·영어 전환과 자동 저장이 들어 있습니다.</p>
+        </li>
+        <li>
           <time datetime="2026-12-13">2026. 12. 13</time>
           <b>사이트 구조 정비와 가이드 5편 추가</b>
           <p>소개·개인정보처리방침·문의를 각각 <a href="/about/">/about/</a>, <a href="/privacy/">/privacy/</a>, <a href="/contact/">/contact/</a>로 나누고, 전생 박물관 도감·딱! 그 시간·보스 패리·리듬 북치기·개발 노트까지 다섯 편의 가이드를 <a href="/guides/">/guides/</a>에 새로 썼습니다. 사이트맵과 크롤러 규칙도 함께 정리했습니다.</p>
@@ -903,7 +973,7 @@
       <details>
         <summary>게임이 몇 개인가요? 어떻게 다른가요?</summary>
         <div class="body">
-          <p><strong>쿵짝 리듬 북치기</strong>는 노래에 맞춰 두 개의 북을 두드리는 리듬 게임, <strong>딱! 그 시간</strong>은 숫자가 올라가는 시계를 목표 시간에 멈추는 타이밍 게임, <strong>전생 박물관</strong>은 생년월일로 160점의 전생을 소환해 모으는 수집형 테스트, <strong>One-Minute Boss Parry</strong>는 60초 동안 보스의 공격을 받아치는 타이밍 액션입니다. 넷 다 설치 없이 브라우저에서 바로 하고, 기록은 내 브라우저에만 저장됩니다.</p>
+          <p><strong>쿵짝 리듬 북치기</strong>는 노래에 맞춰 두 개의 북을 두드리는 리듬 게임, <strong>딱! 그 시간</strong>은 숫자가 올라가는 시계를 목표 시간에 멈추는 타이밍 게임, <strong>전생 박물관</strong>은 생년월일로 160점의 전생을 소환해 모으는 수집형 테스트, <strong>One-Minute Boss Parry</strong>는 60초 동안 보스의 공격을 받아치는 타이밍 액션, <strong>Lair For Rent: 아엠 던전보스</strong>는 보스를 뽑아 던전을 짓고 모험가 30라운드를 막는 던전 디펜스입니다. 다섯 개 모두 설치 없이 브라우저에서 바로 하고, 기록은 내 브라우저에만 저장됩니다.</p>
         </div>
       </details>
       <details>
@@ -981,7 +1051,7 @@
         </p>
         <p>
           코드는 <a href="https://github.com/chanyang87" target="_blank" rel="noopener">github.com/chanyang87</a>에
-          공개되어 있습니다. 이 사이트와 두 번째·세 번째·네 번째 게임은
+          공개되어 있습니다. 이 사이트와 두 번째부터 다섯 번째 게임까지는
           <a href="https://github.com/chanyang87/chanyang87.github.io" target="_blank" rel="noopener">chanyang87/chanyang87.github.io</a>,
           첫 번째 게임은
           <a href="https://github.com/chanyang87/rhythm-drum" target="_blank" rel="noopener">chanyang87/rhythm-drum</a>입니다.
@@ -1035,6 +1105,7 @@
           <li><a href="https://chanyang87.github.io/stop-on-time/">⏱️ 딱! 그 시간</a></li>
           <li><a href="./past-life/">🏛️ 전생 박물관</a></li>
           <li><a href="./one-minute-boss-parry/">⚔️ One-Minute Boss Parry</a></li>
+          <li><a href="./lair-for-rent/">👑 Lair For Rent: 아엠 던전보스</a></li>
         </ul>
         <h2 style="margin-top:18px">가이드</h2>
         <ul>
