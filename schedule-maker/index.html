@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>근무 스케줄표 자동 생성</title>
+<title>근무 스케줄표 자동 생성 | 병원·카페·공장·경비 교대근무표 만들기</title>
+<meta name="description" content="병원 3교대, 요양보호, 카페·음식점, 공장 교대, 보안·경비, 마트·물류 근무표를 무료로 자동 생성하세요. 개인별 필수 휴무와 직급 조건을 반영하고, 기존 엑셀 양식 이미지/PDF를 올리면 표 디자인을 맞춰줍니다. 엑셀(CSV) 다운로드와 인쇄 지원.">
+<meta name="keywords" content="근무표 만들기,스케줄표,교대근무표,병원 근무표,3교대 근무표,요양보호사 근무표,카페 근무표,공장 교대근무표,경비 근무표,근무 스케줄 자동 생성">
+<link rel="canonical" href="https://chanyang87.github.io/schedule-maker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="근무 스케줄표 자동 생성 | 직군별 교대근무표 만들기">
+<meta property="og:description" content="직군 프리셋을 고르고 필수 휴무만 적으면 월간 근무표가 자동으로 만들어집니다. 기존 양식 인식, 엑셀 다운로드, 인쇄 지원.">
+<meta property="og:url" content="https://chanyang87.github.io/schedule-maker/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"근무 스케줄표 자동 생성","url":"https://chanyang87.github.io/schedule-maker/","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"병원·카페·공장·경비 등 직군별 교대근무표를 개인별 휴무 조건에 맞춰 자동 생성하는 무료 웹 도구"}
+</script>
 <style>
 :root{--head:#334155;--head-ink:#fff;--off:#e2e8f0;--off-ink:#475569;--weekend-bg:#eef2f7;--summary-bg:#f1f5f9;--leave-bg:#fef3c7;--ink:#17202b;--mut:#64748b;--line:#dbe2ea;--accent:#2563eb;--bad:#dc2626;--ok:#15803d}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f6f8fa}
@@ -43,6 +54,13 @@ textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radiu
 #recogPanel h3{margin:0 0 8px;font-size:15px}.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .swatch{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
 .swatch i{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);display:inline-block}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:10px 0}
+.preset{text-align:left;line-height:1.45}.preset b{display:block;font-size:14px}.preset span{font-size:12px;color:var(--mut)}
+.preset.active{border-color:var(--accent);background:#eff6ff}
+.faq details{border-top:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--mut);line-height:1.65;margin:8px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.6}.step b{display:block;margin-bottom:4px}
 @media(max-width:760px){table.transposed{min-width:0}.person{grid-template-columns:1fr 1fr}.person .del{grid-column:span 2}.person-head{display:none!important}.person .f>span{display:block}main{padding:16px 10px 50px}h1{font-size:22px}table{min-width:760px;font-size:12px}th,td{padding:5px 2px}td.name,th.name{min-width:78px;max-width:96px;padding-left:6px;white-space:normal;word-break:keep-all}}
 @media print{body{background:#fff}.noprint{display:none!important}main{max-width:none;padding:0}.card{border:0;padding:0}table{min-width:0;font-size:10px}}
 </style>
@@ -50,7 +68,7 @@ textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radiu
 <body>
 <main>
 <h1>근무 스케줄표 자동 생성</h1>
-<p class="sub">스케줄 근무용 월간 근무표입니다. 월 휴무는 그달 주말 일수 + 평일에 걸린 국가공휴일(설·추석·대체공휴일 포함)로 자동 산정합니다. 셀을 눌러 직접 고칠 수 있고, 조건이 어긋나면 아래에 바로 알려줍니다.</p>
+<p class="sub">병원 3교대·요양보호, 카페·음식점, 공장 교대, 보안·경비, 마트·물류까지 직군별 월간 근무표를 만드는 무료 도구입니다. 스케줄 근무용 월간 근무표입니다. 월 휴무는 그달 주말 일수 + 평일에 걸린 국가공휴일(설·추석·대체공휴일 포함)로 자동 산정합니다. 셀을 눌러 직접 고칠 수 있고, 조건이 어긋나면 아래에 바로 알려줍니다.</p>
 
 <section class="card noprint">
 <h2>1. 기존 양식 첨부 → 자동 인식</h2>
@@ -94,6 +112,13 @@ textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radiu
 </section>
 
 <section class="card noprint">
+<h2>직군 프리셋으로 시작하기</h2>
+<p class="note" style="margin-top:0">직군을 고르면 인원 구성, 하루 최소 근무 인원, 최대 연속 근무일, 추가 업무 칸이 기본값으로 채워집니다. 이름과 필수 휴무일만 바꾸면 바로 생성할 수 있습니다. 프리셋을 누르면 현재 인원 목록이 교체되니, 작성 중이던 내용이 있으면 먼저 확인하세요.</p>
+<div class="presets" id="presets"></div>
+<p class="note" id="presetStatus">아직 프리셋을 고르지 않았습니다. 직접 입력해도 됩니다.</p>
+</section>
+
+<section class="card noprint">
 <h2>2. 기본 조건</h2>
 <div class="grid">
 <label>대상 월<input id="month" type="month" value="2027-01"></label>
@@ -129,6 +154,25 @@ textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radiu
 <div id="messages" class="note"></div>
 <h2 style="margin-top:18px">인원별 통계</h2>
 <div id="stats" class="stats"></div>
+</section>
+<section class="card noprint">
+<h2>사용법</h2>
+<div class="steps">
+<div class="step"><b>1. 양식 또는 프리셋 고르기</b>쓰시던 근무표 이미지/PDF를 올리면 표 디자인을 맞추고, 처음이면 직군 프리셋으로 시작하세요.</div>
+<div class="step"><b>2. 조건과 필수 휴무 적기</b>대상 월, 하루 최소 인원, 각자의 필수 휴무일·연차와 쉬는 패턴을 입력하세요.</div>
+<div class="step"><b>3. 생성하고 고치기</b>자동 생성 후 셀을 눌러 직접 수정할 수 있습니다. 조건이 어긋난 날짜는 빨갛게 표시됩니다.</div>
+<div class="step"><b>4. 내려받기</b>엑셀(CSV)로 내려받거나 인쇄/PDF로 저장해 공유하세요.</div>
+</div>
+</section>
+
+<section class="card noprint faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>병원 3교대 근무표도 만들 수 있나요?</summary><p>병원·요양 프리셋으로 인원과 최소 근무 인원 기본값을 채울 수 있습니다. 이 도구는 날짜별 근무·휴무 배분이 중심이라, 데이·이브닝·나이트 같은 시간대 구분은 근무 표기와 추가 업무 칸(인수인계 등)으로 적어 쓰는 방식을 권장합니다.</p></details>
+<details><summary>월 휴무 개수는 어떻게 정해지나요?</summary><p>그달 주말 일수와 평일에 걸린 국가공휴일(설·추석·대체공휴일 포함)을 합쳐 자동 산정합니다. 창립일·임시공휴일은 선택해서 포함할 수 있고, 인원별로 월 휴무를 직접 지정할 수도 있습니다.</p></details>
+<details><summary>각자 쉬고 싶은 날을 먼저 반영할 수 있나요?</summary><p>네. 필수 휴무일·연차 날짜와 고정 휴일을 가장 먼저 반영한 뒤, 하루 최소 인원을 지키면서 남은 휴무를 균등하게 채웁니다.</p></details>
+<details><summary>조건이 서로 겹쳐서 표가 안 나오면 어떻게 되나요?</summary><p>표는 어떤 조건에서도 일단 만들어집니다. 최소 인원이 부족한 날짜와 연속 근무 초과 칸이 빨갛게 표시되고, 아래에 부족한 인원 수가 숫자로 나옵니다. 그 부분만 셀을 눌러 고치시면 됩니다.</p></details>
+<details><summary>기존 엑셀 근무표 양식을 그대로 쓸 수 있나요?</summary><p>근무표 이미지나 PDF를 올리면 표 방향과 색상을 분석해 디자인을 맞춥니다. 이름 자동 읽기는 브라우저가 글자 인식을 지원할 때만 되며, 안 되면 인원 수만 추정하니 이름을 직접 확인해 주세요. 파일은 서버로 전송되지 않습니다.</p></details>
+<details><summary>만든 근무표는 어떻게 공유하나요?</summary><p>엑셀(CSV) 내려받기로 파일로 저장하거나, 인쇄/PDF 저장으로 출력할 수 있습니다. 입력 내용은 이 브라우저에 저장되어 새로고침해도 유지됩니다.</p></details>
 </section>
 </main>
 
@@ -640,6 +684,40 @@ function downloadCsv(){
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
  a.download=`${cfg.y}-${String(cfg.m).padStart(2,"0")}-schedule.csv`;a.click();URL.revokeObjectURL(a.href);
 }
+
+/* ===== 직군 프리셋 (프로젝트 Muse#1) ===== */
+const PRESETS=[
+ {id:"hospital",label:"병원·요양 3교대",desc:"8명 · 최소 4명 · 연속 6일",minWorkers:4,maxStreak:6,leaderRule:true,extra:["인수인계"],
+  people:[["수간호사","팀장","double"],["책임간호사","팀장","single"],["간호사2","팀원","balanced"],["간호사3","팀원","double"],["간호사4","팀원","single"],["요양보호사1","팀원","balanced"],["요양보호사2","팀원","double"],["요양보호사3","팀원","single"]]},
+ {id:"cafe",label:"카페·음식점",desc:"6명 · 최소 3명 · 연속 6일",minWorkers:3,maxStreak:6,leaderRule:true,extra:["브루잉","마감"],
+  people:[["점장","팀장","double"],["부점장","팀장","single"],["바리스타2","팀원","balanced"],["알바1","팀원","single"],["알바2","팀원","balanced"],["알바3","팀원","single"]]},
+ {id:"factory",label:"공장 교대",desc:"10명 · 최소 5명 · 연속 6일",minWorkers:5,maxStreak:6,leaderRule:true,extra:["설비점검"],
+  people:[["반장","팀장","double"],["부반장","팀장","balanced"],["작업자2","팀원","single"],["작업자3","팀원","double"],["작업자4","팀원","balanced"],["작업자5","팀원","single"],["작업자6","팀원","double"],["작업자7","팀원","balanced"],["작업자8","팀원","single"],["작업자9","팀원","balanced"]]},
+ {id:"security",label:"보안·경비",desc:"6명 · 최소 3명 · 연속 5일",minWorkers:3,maxStreak:5,leaderRule:true,extra:["순찰"],
+  people:[["팀장","팀장","double"],["부팀장","팀장","double"],["경비2","팀원","double"],["경비3","팀원","single"],["경비4","팀원","double"],["경비5","팀원","single"]]},
+ {id:"mart",label:"마트·편의점",desc:"7명 · 최소 3명 · 연속 6일",minWorkers:3,maxStreak:6,leaderRule:true,extra:["발주"],
+  people:[["점장","팀장","double"],["부점장","팀장","single"],["직원2","팀원","balanced"],["직원3","팀원","double"],["알바1","팀원","single"],["알바2","팀원","balanced"],["알바3","팀원","single"]]},
+ {id:"logistics",label:"물류·창고",desc:"8명 · 최소 4명 · 연속 6일",minWorkers:4,maxStreak:6,leaderRule:true,extra:["출고"],
+  people:[["팀장","팀장","double"],["부팀장","팀장","balanced"],["작업자2","팀원","single"],["작업자3","팀원","double"],["작업자4","팀원","balanced"],["작업자5","팀원","single"],["작업자6","팀원","double"],["작업자7","팀원","balanced"]]}
+];
+function applyPreset(preset){
+ if(!confirm(preset.label+" 프리셋을 적용하면 현재 인원 목록이 교체됩니다. 계속할까요?"))return;
+ $("people").innerHTML="";
+ preset.people.forEach(([name,role,pattern])=>addPerson({name,role,off:"",fixed:"",leave:"",pattern}));
+ $("minWorkers").value=preset.minWorkers;
+ $("maxStreak").value=preset.maxStreak;
+ $("leaderRule").checked=preset.leaderRule;
+ extraColTitles=[...preset.extra];memoValues={};
+ document.querySelectorAll(".preset").forEach(b=>b.classList.toggle("active",b.dataset.preset===preset.id));
+ $("presetStatus").textContent=preset.label+" 프리셋을 적용했습니다. 이름과 필수 휴무일을 바꾼 뒤 자동 생성을 눌러주세요.";
+ updateHolidayInfo();generate();save();
+}
+PRESETS.forEach(preset=>{
+ const b=document.createElement("button");b.type="button";b.className="preset";b.dataset.preset=preset.id;
+ b.innerHTML="<b>"+preset.label+"</b><span>"+preset.desc+"</span>";
+ b.onclick=()=>applyPreset(preset);
+ $("presets").appendChild(b);
+});
 $("addPerson").onclick=()=>{addPerson();updateHolidayInfo();save();};
 $("generate").onclick=generate;
 $("csv").onclick=downloadCsv;
