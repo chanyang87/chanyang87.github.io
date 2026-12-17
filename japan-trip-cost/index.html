@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일본 여행 경비 계산기 | 부부 2인 온천·렌터카 여행 예산</title>
+<meta name="description" content="부부 2인 일본 온천·소도시 여행 경비를 도시, 기간, 숙소 등급, 렌터카 여부로 계산합니다. 후쿠오카·유후인, 오사카·교토, 오키나와, 도쿄, 나고야 기준값 기반 추정 계산기.">
+<link rel="canonical" href="https://chanyang87.github.io/japan-trip-cost/">
+<meta property="og:title" content="일본 여행 경비 계산기 | 부부 2인 온천 여행 예산">
+<meta property="og:description" content="도시·기간·숙소만 고르면 총경비와 항목별 내역이 나옵니다. 기준값 기반 추정입니다.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"일본 여행 경비 계산기","applicationCategory":"TravelApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:#f6f3ee;color:#26221d;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;margin:8px 0 4px}.sub{color:#6b6257;margin:0 0 18px}
+.card{background:#fff;border:1px solid #e5ded2;border-radius:14px;padding:18px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:14px 0 6px}label:first-child{margin-top:0}
+select,input[type=number]{width:100%;padding:11px;border:1px solid #cfc6b8;border-radius:9px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.total{font-size:34px;font-weight:800;color:#b3541e}.per{color:#6b6257}
+table{width:100%;border-collapse:collapse;margin-top:12px}td{padding:8px 4px;border-bottom:1px solid #eee5d8}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#6b6257;background:#faf6ef;border-radius:9px;padding:10px 12px}
+button{background:#b3541e;color:#fff;border:0;border-radius:9px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;margin-right:8px}
+a.btn{display:inline-block;background:#fff;color:#b3541e;border:1px solid #b3541e;border-radius:9px;padding:11px 15px;text-decoration:none;font-weight:700}
+h2{font-size:20px;margin:26px 0 8px}details{background:#fff;border:1px solid #e5ded2;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>일본 여행 경비 계산기</h1>
+<p class="sub">부부 2인 온천·소도시 여행 기준. 도시·기간·숙소만 고르면 총경비와 항목별 내역이 나옵니다.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="city">도시 / 권역</label>
+<select id="city">
+<option value="fukuoka">후쿠오카 + 유후인·벳푸</option>
+<option value="osaka">오사카 · 교토</option>
+<option value="okinawa">오키나와</option>
+<option value="tokyo">도쿄</option>
+<option value="nagoya">나고야</option>
+</select></div>
+<div><label for="nights">기간</label>
+<select id="nights">
+<option value="2">2박 3일</option><option value="3" selected>3박 4일</option>
+<option value="4">4박 5일</option><option value="5">5박 6일</option>
+</select></div>
+<div><label for="stay">숙소 등급 (2인 1실)</label>
+<select id="stay">
+<option value="business">비즈니스호텔</option>
+<option value="mix" selected>료칸 1박 + 호텔 나머지</option>
+<option value="ryokan">료칸 (조·석식 포함)</option>
+</select></div>
+<div><label for="move">이동</label>
+<select id="move">
+<option value="public">대중교통</option>
+<option value="rental" selected>렌터카 (전 기간)</option>
+</select></div>
+<div><label for="food">식비 스타일 (1인 1일)</label>
+<select id="food">
+<option value="save">절약</option>
+<option value="normal" selected>보통</option>
+<option value="eat">먹거리 중심</option>
+</select></div>
+<div><label for="rate">환율 (1엔 = 원)</label>
+<input type="number" id="rate" value="9.2" step="0.1" min="1"></div>
+<div><label for="air">항공료 2인 합계 (원, 선택)</label>
+<input type="number" id="air" value="0" step="10000" min="0" placeholder="찾은 항공료를 넣으면 합산됩니다"></div>
+<div><label for="shop">쇼핑 예산 (원, 선택)</label>
+<input type="number" id="shop" value="100000" step="10000" min="0"></div>
+</div>
+</div>
+
+<div class="card" aria-live="polite">
+<div class="per">예상 총경비 (2인)</div>
+<div class="total" id="total">-</div>
+<div class="per" id="per">-</div>
+<table id="rows"></table>
+<p class="note">기준값 기반 추정입니다. 숙소·식비·이동 단가는 권역별 평균 가정을 쓴 값이라 실제 예약가와 다를 수 있습니다. 항공료는 변동이 커서 직접 입력한 값만 합산합니다. 환율은 화면에서 수정할 수 있습니다.</p>
+<p><button id="cardBtn" type="button">예산 카드 이미지 저장</button>
+<a class="btn" href="https://ko-fi.com/cracker87" target="_blank" rel="noopener">도움이 됐다면 후원</a></p>
+</div>
+
+<h2>이렇게 계산합니다</h2>
+<p>숙소는 2인 1실 1박 기준(비즈니스호텔 약 9,000엔, 조·석식 포함 료칸 약 32,000엔)에 권역별 배율을 적용합니다. 식비는 1인 1일 절약 4,000엔, 보통 7,000엔, 먹거리 중심 11,000엔입니다. 렌터카는 1일 약 10,000엔(차량+유류·주차), 대중교통은 1인 1일 약 1,000엔, 입장료·잡비는 1인 1일 약 1,500엔으로 잡았습니다. 전부 가정값이며 실제 가격을 보장하지 않습니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>일본 여행 경비는 2인 기준 얼마 잡으면 되나요?</summary><p>3박 4일, 료칸 1박 포함, 렌터카 기준이면 항공 제외 약 110만~150만 원 구간이 나오는 경우가 많습니다. 도시와 숙소 등급에 따라 달라지니 위 계산기로 조건을 바꿔 보세요. 기준값 추정입니다.</p></details>
+<details><summary>료칸은 몇 박이 적당한가요?</summary><p>조·석식 포함 료칸은 1박 비용이 호텔의 3배 안팎이라, 전체 일정 중 1박만 료칸으로 잡는 방식이 예산과 만족도의 균형이 좋습니다.</p></details>
+<details><summary>오키나와와 소도시 온천 중 어디가 비싼가요?</summary><p>총액은 비슷한 경우가 많습니다. 오키나와는 항공료가, 온천 소도시는 료칸 등급이 총액을 좌우합니다.</p></details>
+<details><summary>환율은 실시간인가요?</summary><p>아니요. 기본값 1엔=9.2원을 넣었고 직접 수정할 수 있습니다. 실시간 환율이 아닙니다.</p></details>
+<details><summary>항공료는 왜 직접 입력하나요?</summary><p>항공료는 날짜와 예약 시점에 따라 변동이 커서 고정값으로 넣으면 오히려 오해를 줍니다. 찾은 항공료를 넣으면 총액에 합산됩니다.</p></details>
+
+<p class="note">이 페이지는 예산 가늠용 도구입니다. 실제 예약 전에는 숙소·항공·렌터카 가격을 예약처에서 확인하세요.</p>
+</div>
+<canvas id="cv" width="1080" height="1080" style="display:none"></canvas>
+<script>
+const CITY={fukuoka:{name:"후쿠오카+유후인·벳푸",mul:1.0},osaka:{name:"오사카·교토",mul:1.05},okinawa:{name:"오키나와",mul:1.1},tokyo:{name:"도쿄",mul:1.2},nagoya:{name:"나고야",mul:1.0}};
+const FOOD={save:4000,normal:7000,eat:11000};
+const fmt=n=>Math.round(n).toLocaleString("ko-KR")+"원";
+let last=null;
+function calc(){
+  const city=CITY[document.getElementById("city").value];
+  const nights=+document.getElementById("nights").value, days=nights+1;
+  const stay=document.getElementById("stay").value;
+  const move=document.getElementById("move").value;
+  const food=FOOD[document.getElementById("food").value];
+  const rate=Math.max(1,+document.getElementById("rate").value||9.2);
+  const air=Math.max(0,+document.getElementById("air").value||0);
+  const shop=Math.max(0,+document.getElementById("shop").value||0);
+  const hotel=9000*city.mul, ryokan=32000*city.mul;
+  let stayJpy=0, ryokanNights=0;
+  if(stay==="business")stayJpy=hotel*nights;
+  else if(stay==="ryokan"){stayJpy=ryokan*nights;ryokanNights=nights;}
+  else{stayJpy=ryokan+hotel*(nights-1);ryokanNights=1;}
+  // 료칸 조·석식 포함일 식비 절반으로 가정
+  const foodJpy=food*2*(days-ryokanNights)+food*2*ryokanNights*0.5;
+  const moveJpy=move==="rental"?10000*days:1000*2*days;
+  const etcJpy=1500*2*days;
+  const rows=[
+    ["숙소 ("+nights+"박)",stayJpy*rate],
+    ["식비 (2인 "+days+"일)",foodJpy*rate],
+    [move==="rental"?"렌터카·유류·주차":"대중교통",moveJpy*rate],
+    ["입장료·잡비",etcJpy*rate],
+    ["쇼핑",shop],
+  ];
+  if(air>0)rows.push(["항공료 (입력값)",air]);
+  const total=rows.reduce((s,r)=>s+r[1],0);
+  document.getElementById("total").textContent=fmt(total);
+  document.getElementById("per").textContent="1인당 약 "+fmt(total/2)+" · "+city.name+" "+nights+"박 "+days+"일"+(air>0?" · 항공 포함":" · 항공 제외");
+  document.getElementById("rows").innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+fmt(r[1])+"</td></tr>").join("");
+  last={total,city:city.name,nights,days,air};
+}
+document.querySelectorAll("select,input").forEach(el=>el.addEventListener("input",calc));
+calc();
+document.getElementById("cardBtn").addEventListener("click",()=>{
+  const c=document.getElementById("cv"),x=c.getContext("2d");
+  x.fillStyle="#f6f3ee";x.fillRect(0,0,1080,1080);
+  x.fillStyle="#b3541e";x.fillRect(0,0,1080,180);
+  x.fillStyle="#fff";x.font="bold 54px sans-serif";x.textAlign="center";
+  x.fillText("일본 여행 예산",540,115);
+  x.fillStyle="#26221d";x.font="44px sans-serif";
+  x.fillText(last.city+" · "+last.nights+"박 "+last.days+"일 · 2인",540,340);
+  x.font="bold 96px sans-serif";x.fillStyle="#b3541e";
+  x.fillText(fmt(last.total),540,520);
+  x.fillStyle="#6b6257";x.font="36px sans-serif";
+  x.fillText("1인당 약 "+fmt(last.total/2)+(last.air>0?" · 항공 포함":" · 항공 제외"),540,620);
+  x.font="30px sans-serif";x.fillText("기준값 기반 추정 · 실제 예약가와 다를 수 있음",540,940);
+  const a=document.createElement("a");a.download="japan-trip-budget.png";a.href=c.toDataURL("image/png");a.click();
+});
+</script>
+</body>
+</html>
