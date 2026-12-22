@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주휴수당·알바 월급 계산기 | 요일별 근무 패턴으로 계산</title>
+<meta name="description" content="요일별 근무시간을 넣으면 주휴수당, 주급, 월 환산 급여가 바로 나옵니다. 2026년 최저시급 10,320원과 2027년 10,700원 비교, 주 15시간 경계까지 확인하세요.">
+<link rel="canonical" href="https://chanyang87.github.io/weekly-holiday-pay/">
+<meta property="og:title" content="주휴수당·알바 월급 계산기">
+<meta property="og:description" content="요일별 근무 패턴으로 주휴수당과 월급을 계산하고, 2027년 최저시급으로 얼마 오르는지 비교하세요.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#22271f;--sub:#68705f;--accent:#2f6b4f;--soft:#e7f0e9;--warn:#9a5b13;--warnbg:#fdf3e3;--line:#e2e6dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:28px;line-height:1.3;margin:8px 0}h2{font-size:20px;margin:30px 0 10px}
+.lead{color:var(--sub)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 8px 24px rgba(40,60,45,.05)}
+.badge{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.presets button,.wagebtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.presets button:active,.wagebtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
+@media(max-width:560px){.days{grid-template-columns:repeat(4,1fr)}}
+.day label{display:block;text-align:center;font-weight:700;font-size:14px;margin-bottom:5px}
+.day input{width:100%;padding:11px 4px;border:1px solid var(--line);border-radius:12px;font-size:17px;text-align:center;background:#fff}
+.day.off label{color:var(--sub)}
+label.big{display:block;font-weight:700;margin:16px 0 6px}
+.wagerow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wagerow input{width:150px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:17px}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.result{background:var(--soft);border-radius:16px;padding:18px;margin-top:18px}
+.big{font-size:34px;font-weight:800;color:var(--accent);line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.grid div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(47,107,79,.14);padding:6px 0}
+.grid b{white-space:nowrap}
+.notice{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600}
+.small{font-size:13px;color:var(--sub)}a{color:var(--accent)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:700;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"주휴수당·알바 월급 계산기","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko"}</script>
+</head>
+<body><main>
+<p class="badge">프로젝트 Muse#1 자산 4호 · 배포 전 미리보기</p>
+<h1>내 근무 패턴이면 주휴수당이 얼마일까요?</h1>
+<p class="lead">요일마다 일하는 시간을 넣으면 주휴수당과 월 환산 급여가 바로 나옵니다. 2027년 최저시급 10,700원이 적용되면 같은 패턴으로 얼마가 오르는지도 같이 보여줍니다.</p>
+
+<section class="card">
+<div class="presets" aria-label="근무 패턴 예시">
+<button type="button" data-preset="5,5,5,5,0,0,0">카페 주 4일 · 5시간</button>
+<button type="button" data-preset="8,0,8,0,8,0,0">주 3일 · 8시간</button>
+<button type="button" data-preset="0,0,0,0,0,7,7">주말 주 2일 · 7시간</button>
+<button type="button" data-preset="8,8,8,8,8,0,0">주 5일 · 8시간</button>
+</div>
+<div class="days" id="days"></div>
+<label class="big" for="wage">시급 (원)</label>
+<div class="wagerow">
+<input id="wage" type="number" min="0" step="10" value="10700">
+<button type="button" class="wagebtn" data-wage="10320">2026 최저 10,320원</button>
+<button type="button" class="wagebtn on" data-wage="10700">2027 최저 10,700원</button>
+</div>
+<label class="check"><input type="checkbox" id="absent"> 이번 주에 결근한 날이 있어요</label>
+
+<div class="result" aria-live="polite">
+<div>월 환산 급여 (주휴 포함)</div>
+<div class="big" id="monthly">-</div>
+<div class="grid">
+<div><span>주 소정근로시간</span><b id="weekHours">-</b></div>
+<div><span>주휴시간</span><b id="holHours">-</b></div>
+<div><span>1주 주휴수당</span><b id="holPay">-</b></div>
+<div><span>주급 합계</span><b id="weekly">-</b></div>
+<div><span>월 환산 시간</span><b id="monthHours">-</b></div>
+<div><span>2026→2027 최저시급 월 차이</span><b id="diff">-</b></div>
+</div>
+<div class="notice" id="notice" hidden></div>
+</div>
+<p class="small">계산 방식: 주휴시간 = 주 소정근로시간 ÷ 40 × 8 (최대 8시간), 월 환산 시간 = (주 시간 + 주휴시간) × 365 ÷ 7 ÷ 12를 시간 단위로 반올림합니다. 주 40시간·2027년 최저시급이면 월 209시간 × 10,700원 = 2,236,300원으로 고용노동부 고시 월 환산액과 같습니다.</p>
+</section>
+
+<section class="card">
+<h2>주휴수당 받는 조건 세 가지</h2>
+<table>
+<tr><th>조건</th><th>기준</th></tr>
+<tr><td>주 15시간 이상</td><td>근로계약서에 정한 소정근로시간 기준, 주마다 다르면 4주 평균</td></tr>
+<tr><td>그 주 개근</td><td>일하기로 한 날을 결근 없이 출근. 지각·조퇴는 결근이 아닙니다</td></tr>
+<tr><td>그 주 근로관계 유지</td><td>입사·퇴사하는 주도 그 주 7일 동안 소속돼 있으면 발생합니다</td></tr>
+</table>
+<p class="small">근거: 근로기준법 제55조, 제18조 제3항, 같은 법 시행령 제30조. 2027년 최저임금 시간급 10,700원은 고용노동부 고시 제2026-60호로 2027년 1월 1일부터 적용됩니다. <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" rel="noopener">고용노동부 보도자료</a></p>
+</section>
+
+<section class="card">
+<h2>자주 헷갈리는 것</h2>
+<details><summary>주 14시간이면 정말 주휴수당이 없나요?</summary><p>네. 4주 평균 주 소정근로시간이 15시간 미만이면 주휴수당이 발생하지 않습니다. 위 계산기에 패턴을 넣어 보면 15시간 경계에서 얼마가 붙는지 바로 확인할 수 있습니다.</p></details>
+<details><summary>주 40시간 넘게 일하면 주휴수당도 늘어나나요?</summary><p>주휴시간은 8시간이 상한입니다. 40시간을 넘는 부분은 연장근로로 따로 계산합니다.</p></details>
+<details><summary>월 환산 급여가 실제 월급과 다를 수 있나요?</summary><p>월 환산은 한 해를 12개월로 나눈 평균이라, 실제 달의 주 수와 근무일 배치에 따라 그달 급여는 조금씩 다릅니다. 계약서의 급여 산정 방식이 우선합니다.</p></details>
+<details><summary>근무표 자체를 짜야 한다면?</summary><p>휴무 배분과 직급 조건까지 반영하는 <a href="https://chanyang87.github.io/schedule-maker/">근무 스케줄표 만들기</a>를 같이 쓰면 패턴을 정한 뒤 주휴수당을 확인할 수 있습니다.</p></details>
+</section>
+
+<p class="small">이 계산기는 일반적인 정보 제공용이며, 개별 근로계약과 사업장 규정에 따라 실제 금액이 달라질 수 있습니다.</p>
+</main>
+<script>
+const dayNames=["월","화","수","목","금","토","일"];
+const daysEl=document.getElementById("days");
+dayNames.forEach((d,i)=>{
+  const wrap=document.createElement("div");wrap.className="day";
+  wrap.innerHTML=`<label for="d${i}">${d}</label><input id="d${i}" type="number" min="0" max="16" step="0.5" value="${[5,5,5,5,0,0,0][i]}">`;
+  daysEl.appendChild(wrap);
+});
+const won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
+const fmtH=h=>(Math.round(h*10)/10).toLocaleString("ko-KR")+"시간";
+function calc(hours,wage,absent){
+  const hol=(!absent&&hours>=15)?Math.min(hours,40)/40*8:0;
+  const monthHours=Math.round((hours+hol)*365/7/12);
+  return{hol,holPay:hol*wage,weekly:(hours+hol)*wage,monthHours,monthly:monthHours*wage};
+}
+function update(){
+  const hours=[...daysEl.querySelectorAll("input")].reduce((s,el)=>s+(parseFloat(el.value)||0),0);
+  [...daysEl.children].forEach((wrap,i)=>wrap.classList.toggle("off",!(parseFloat(wrap.querySelector("input").value)>0)));
+  const wage=parseFloat(document.getElementById("wage").value)||0;
+  const absent=document.getElementById("absent").checked;
+  const r=calc(hours,wage,absent);
+  document.getElementById("monthly").textContent=won(r.monthly);
+  document.getElementById("weekHours").textContent=fmtH(hours);
+  document.getElementById("holHours").textContent=fmtH(r.hol);
+  document.getElementById("holPay").textContent=won(r.holPay);
+  document.getElementById("weekly").textContent=won(r.weekly);
+  document.getElementById("monthHours").textContent=r.monthHours.toLocaleString("ko-KR")+"시간";
+  const d=calc(hours,10700,absent).monthly-calc(hours,10320,absent).monthly;
+  document.getElementById("diff").textContent=(d>0?"+":"")+won(d);
+  const notice=document.getElementById("notice");
+  if(absent&&hours>=15){
+    notice.hidden=false;
+    notice.textContent="결근한 주가 표시돼 있어 이 주 주휴수당은 0원으로 계산했어요. 결근이 없는 주에는 주휴수당 "+won(calc(hours,wage,false).holPay)+"이 붙습니다.";
+  }else if(hours>0&&hours<15){
+    const need=15-hours, at15=calc(15,wage,false);
+    notice.hidden=false;
+    notice.textContent="주 15시간 미만이라 주휴수당이 없어요. 주 "+fmtH(need)+"만 더 일해 15시간이 되면 주휴수당 "+won(at15.holPay)+"(주 1회)이 새로 붙습니다.";
+  }else if(hours>40){
+    notice.hidden=false;
+    notice.textContent="주 40시간을 넘는 "+fmtH(hours-40)+"은 주휴시간에 더해지지 않아요. 연장근로수당은 따로 확인하세요.";
+  }else notice.hidden=true;
+}
+document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click",()=>{
+  btn.dataset.preset.split(",").forEach((v,i)=>document.getElementById("d"+i).value=v);
+  update();
+}));
+document.querySelectorAll("[data-wage]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.getElementById("wage").value=btn.dataset.wage;
+  document.querySelectorAll("[data-wage]").forEach(b=>b.classList.toggle("on",b===btn));
+  update();
+}));
+document.addEventListener("input",e=>{
+  if(e.target.id==="wage")document.querySelectorAll("[data-wage]").forEach(b=>b.classList.toggle("on",b.dataset.wage===e.target.value));
+  update();
+});
+update();
+</script>
+</body>
+</html>
