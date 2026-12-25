@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 공휴일·연차 붙이기 계산기 | 연차 며칠로 며칠 쉬나</title>
+<meta name="description" content="2027년 공휴일과 대체공휴일 7일을 한눈에 보고, 연차 1~3일을 어디에 붙이면 가장 길게 쉬는지 바로 확인하세요. 추석 연차 2일로 9일, 설·5월 연차 3일로 9일.">
+<link rel="canonical" href="https://chanyang87.github.io/holidays-2027/">
+<meta property="og:title" content="2027년 공휴일·연차 붙이기 계산기">
+<meta property="og:description" content="연차 1~3일을 어디에 붙이면 가장 길게 쉬는지, 2027년 공휴일 기준으로 바로 확인하세요.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#22271f;--sub:#68705f;--accent:#2f6b4f;--soft:#e7f0e9;--red:#b3402e;--line:#e2e6dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:28px;line-height:1.3;margin:8px 0}h2{font-size:20px;margin:30px 0 10px}
+.lead{color:var(--sub)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 8px 24px rgba(40,60,45,.05)}
+.badge{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--accent)}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 0;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.plan{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.plan.best{border-color:var(--accent);background:var(--soft)}
+.plan .days{font-size:22px;font-weight:800;color:var(--accent)}
+.plan .when{font-weight:700}
+.plan .leave{color:var(--sub);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--sub);font-size:13px}
+td.d{white-space:nowrap;font-weight:700}
+.sub{color:var(--red);font-weight:700;font-size:13px}
+.note{color:var(--sub);font-size:14px}
+.links a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--accent);font-weight:700;text-decoration:none}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer}
+footer{color:var(--sub);font-size:13px;margin-top:36px}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">2027년 · 대체공휴일 7일</span>
+<h1>2027년 공휴일, 연차 어디에 붙이면 제일 길게 쉬나요?</h1>
+<p class="lead">쓸 수 있는 연차 일수를 고르면, 2027년 공휴일에 붙여 가장 길게 쉬는 조합부터 보여드려요. 토·일요일과 공휴일 기준이며, 회사·직종에 따라 실제 쉬는 날은 다를 수 있어요.</p>
+
+<div class="card">
+<div class="tabs" role="tablist">
+<button data-n="1">연차 1일</button>
+<button data-n="2" class="on">연차 2일</button>
+<button data-n="3">연차 3일</button>
+</div>
+<div id="plans"></div>
+<p class="note">연차 날짜는 공휴일 앞뒤 평일만 골랐어요. 임시공휴일이 지정되면 조합이 달라질 수 있어요.</p>
+</div>
+
+<h2>2027년 공휴일 전체</h2>
+<div class="card">
+<table>
+<tr><th>날짜</th><th>공휴일</th><th>이어서 쉬는 날</th></tr>
+<tr><td class="d">1/1 (금)</td><td>1월 1일</td><td>1/1~1/3, 3일</td></tr>
+<tr><td class="d">2/6~2/8</td><td>설 연휴 (설날 2/7 일)</td><td>2/6~2/9, 4일</td></tr>
+<tr><td class="d">2/9 (화)</td><td>대체공휴일 <span class="sub">설날</span></td><td></td></tr>
+<tr><td class="d">3/1 (월)</td><td>3·1절</td><td>2/27~3/1, 3일</td></tr>
+<tr><td class="d">5/1 (토)</td><td>노동절</td><td>5/1~5/3, 3일</td></tr>
+<tr><td class="d">5/3 (월)</td><td>대체공휴일 <span class="sub">노동절</span></td><td></td></tr>
+<tr><td class="d">5/5 (수)</td><td>어린이날</td><td></td></tr>
+<tr><td class="d">5/13 (목)</td><td>부처님오신날</td><td></td></tr>
+<tr><td class="d">6/6 (일)</td><td>현충일 (대체 없음)</td><td></td></tr>
+<tr><td class="d">7/17 (토)</td><td>제헌절</td><td>7/17~7/19, 3일</td></tr>
+<tr><td class="d">7/19 (월)</td><td>대체공휴일 <span class="sub">제헌절</span></td><td></td></tr>
+<tr><td class="d">8/15 (일)</td><td>광복절</td><td>8/14~8/16, 3일</td></tr>
+<tr><td class="d">8/16 (월)</td><td>대체공휴일 <span class="sub">광복절</span></td><td></td></tr>
+<tr><td class="d">9/14~9/16</td><td>추석 연휴 (추석 9/15 수)</td><td>9/14~9/16, 3일</td></tr>
+<tr><td class="d">10/3 (일)</td><td>개천절</td><td>10/2~10/4, 3일</td></tr>
+<tr><td class="d">10/4 (월)</td><td>대체공휴일 <span class="sub">개천절</span></td><td></td></tr>
+<tr><td class="d">10/9 (토)</td><td>한글날</td><td>10/9~10/11, 3일</td></tr>
+<tr><td class="d">10/11 (월)</td><td>대체공휴일 <span class="sub">한글날</span></td><td></td></tr>
+<tr><td class="d">12/25 (토)</td><td>기독탄신일(성탄절)</td><td>12/25~12/27, 3일</td></tr>
+<tr><td class="d">12/27 (월)</td><td>대체공휴일 <span class="sub">기독탄신일</span></td><td></td></tr>
+</table>
+<p class="note">2027년 공휴일은 날짜 기준 24일(대체공휴일 7일 포함)이고, 주말과 겹친 날을 빼면 평일에 쉬는 공휴일은 15일이에요. 3일 이상 연휴는 10번입니다.</p>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>연차 2일로 가장 길게 쉬는 때는 언제인가요?</summary>
+<p>추석이에요. 9/13(월)과 9/17(금) 이틀을 쓰면 9/11(토)~9/19(일) 9일을 이어서 쉽니다.</p></details>
+<details><summary>현충일은 일요일인데 왜 대체공휴일이 없나요?</summary>
+<p>1월 1일과 현충일은 대체공휴일 대상이 아니에요. 그래서 2027년 6/6(일) 현충일 다음 날인 6/7(월)은 평일입니다.</p></details>
+<details><summary>노동절과 제헌절도 공휴일인가요?</summary>
+<p>네. 2026년 법 개정으로 노동절(5/1)과 제헌절(7/17)이 공휴일에 포함됐고, 주말과 겹치면 대체공휴일이 생겨요. 다만 민간 사업장 적용은 회사 규정을 확인하세요.</p></details>
+<details><summary>설날 연차 3일이면 며칠 쉬나요?</summary>
+<p>2/10(수)~2/12(금) 사흘을 쓰면 설 연휴부터 주말까지 2/6(토)~2/14(일) 9일을 쉽니다.</p></details>
+
+<h2>같이 보면 좋은 도구</h2>
+<div class="card links">
+<a href="https://chanyang87.github.io/schedule-maker/">근무 스케줄표 만들기 →</a>
+<a href="https://chanyang87.github.io/weekly-holiday-pay/">주휴수당·알바 월급 계산기 →</a>
+<a href="https://chanyang87.github.io/japan-trip-cost/">일본 여행 경비 계산기 →</a>
+</div>
+
+<footer>기준: 우주항공청 「2027년 월력요항」(2026-06-29 발표)과 관공서의 공휴일에 관한 규정. 임시공휴일은 아직 지정된 것이 없어 반영하지 않았어요. 실제 휴무는 회사·학교 안내가 기준입니다.</footer>
+</main>
+<script>
+var PLANS={
+1:[
+ {days:6,when:"9/11(토) ~ 9/16(목) 또는 9/14(화) ~ 9/19(일)",leave:"연차 9/13(월) 또는 9/17(금) · 추석 앞뒤",best:true},
+ {days:5,when:"2/5(금) ~ 2/9(화)",leave:"연차 2/5(금) · 설 연휴 앞"},
+ {days:5,when:"5/1(토) ~ 5/5(수)",leave:"연차 5/4(화) · 노동절 대체공휴일과 어린이날 사이"},
+ {days:4,when:"5/13(목) ~ 5/16(일)",leave:"연차 5/14(금) · 부처님오신날 뒤"},
+ {days:4,when:"12/24(금) ~ 12/27(월)",leave:"연차 12/24(금) · 성탄절 연휴 앞"}
+],
+2:[
+ {days:9,when:"9/11(토) ~ 9/19(일)",leave:"연차 9/13(월)·9/17(금) · 추석 앞뒤",best:true},
+ {days:6,when:"2/6(토) ~ 2/11(목)",leave:"연차 2/10(수)·2/11(목) · 설 연휴 뒤"},
+ {days:6,when:"5/1(토) ~ 5/6(목)",leave:"연차 5/4(화)·5/6(목) · 어린이날 앞뒤"},
+ {days:5,when:"10/7(목) ~ 10/11(월)",leave:"연차 10/7(목)·10/8(금) · 한글날 연휴 앞"}
+],
+3:[
+ {days:9,when:"2/6(토) ~ 2/14(일)",leave:"연차 2/10(수)~2/12(금) · 설 연휴 뒤",best:true},
+ {days:9,when:"5/1(토) ~ 5/9(일)",leave:"연차 5/4(화)·5/6(목)·5/7(금) · 노동절~어린이날"},
+ {days:9,when:"9/11(토) ~ 9/19(일)",leave:"연차 9/13(월)·9/17(금)만으로 9일 · 하루는 아껴도 돼요"}
+]};
+function render(n){
+ var html="";
+ PLANS[n].forEach(function(p){
+  html+='<div class="plan'+(p.best?' best':'')+'"><span class="days">'+p.days+'일</span> <span class="when">'+p.when+'</span><div class="leave">'+p.leave+'</div></div>';
+ });
+ document.getElementById('plans').innerHTML=html;
+ document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.n===n)});
+}
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){render(+b.dataset.n)})});
+render(2);
+</script>
+</body>
+</html>
