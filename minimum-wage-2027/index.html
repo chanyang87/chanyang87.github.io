@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027년 최저임금 계산기 | 시급 10,700원, 내 월급은 얼마</title>
+<meta name="description" content="2027년 최저시급 10,700원 기준 주 근로시간별 주휴수당 포함 월급을 계산합니다. 주 40시간 월 2,236,300원.">
+<style>body{font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f6f7f9;color:#1c2430}main{max-width:640px;margin:0 auto;padding:24px 16px 48px}h1{font-size:24px;line-height:1.35}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}label{display:block;font-size:14px;color:#556;margin:12px 0 4px}input{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:1px solid #ccd;border-radius:8px}.big{font-size:30px;font-weight:700}.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef}.small{font-size:13px;color:#667;line-height:1.6}a{color:#2563eb}</style></head>
+<body><main>
+<h1>2027년 최저임금 계산기</h1>
+<p>2027년 1월 1일부터 최저시급은 <b>10,700원</b>입니다. 2026년 10,320원보다 380원(3.7%) 올랐고, 주 40시간·월 209시간 기준 월급은 <b>2,236,300원</b>이에요.</p>
+<div class="card">
+<label>시급 (원)</label><input id="wage" type="number" value="10700" min="0">
+<label>주 근로시간 (시간)</label><input id="hours" type="number" value="40" min="0" max="80">
+<p class="small">주 15시간 이상이면 주휴수당이 붙어요. 주휴시간은 주 근로시간에 비례해 최대 8시간까지 계산합니다.</p>
+<div class="row"><span>주휴시간</span><b id="rest">8시간</b></div>
+<div class="row"><span>주급 (주휴 포함)</span><b id="weekly"></b></div>
+<div class="row"><span>월 환산 시간</span><b id="mhours"></b></div>
+<p>월급 (세전)</p><p class="big" id="monthly"></p>
+<p class="small" id="diff"></p>
+</div>
+<div class="card"><h2 style="font-size:18px">알아둘 것</h2>
+<p class="small">· 적용은 지급일이 아니라 근무일 기준이에요. 12월에 일한 몫은 10,320원, 1월 1일부터 일한 몫은 10,700원이 기준입니다.<br>
+· 수습 3개월 이내이고 1년 이상 계약이면 10% 감액한 9,630원까지 가능합니다. 단순노무직 등 예외가 있어요.<br>
+· 월 환산은 주 40시간 = 209시간을 기준으로 비례 계산한 참고값이며, 실제 급여는 사업장 산정 방식과 공제에 따라 달라집니다.<br>
+· 근거: 고용노동부 고시 제2026-60호 (2026.8.5.)</p></div>
+<div class="card"><p class="small">함께 보면 좋아요<br>
+<a href="../weekly-holiday-pay/">주휴수당·알바 월급 계산기</a> · <a href="../holidays-2027/">2027년 공휴일·연차 붙이기</a> · <a href="../schedule-maker/">근무 스케줄표 만들기</a></p></div>
+</main><script>
+const f=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){const w=+document.getElementById('wage').value||0,h=+document.getElementById('hours').value||0;
+const rest=h>=15?Math.min(h,40)/40*8:0, mh=(h+rest)/48*209;
+document.getElementById('rest').textContent=rest.toFixed(rest%1?1:0)+'시간';
+document.getElementById('weekly').textContent=f((h+rest)*w);
+document.getElementById('mhours').textContent=mh.toFixed(1)+'시간';
+document.getElementById('monthly').textContent=f(mh*w);
+document.getElementById('diff').textContent=w===10700?('2026년 시급 10,320원 기준보다 월 '+f(mh*380)+' 많아요.'):'';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
