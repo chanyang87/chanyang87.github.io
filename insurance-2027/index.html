@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027년 4대보험 계산기 | 월급에서 얼마 빠지나, 2026년과 비교</title>
+<meta name="description" content="2027년 국민연금 10%, 건강보험 7.19% 동결, 장기요양 인상 기준 근로자 부담 4대보험 공제액을 월급별로 계산하고 2026년과 비교합니다.">
+<style>body{font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f6f7f9;color:#1c2430}main{max-width:640px;margin:0 auto;padding:24px 16px 48px}h1{font-size:24px;line-height:1.35}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}label{display:block;font-size:14px;color:#556;margin:12px 0 4px}input{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:1px solid #ccd;border-radius:8px}.big{font-size:30px;font-weight:700}.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef}.small{font-size:13px;color:#667;line-height:1.6}a{color:#2563eb}</style></head>
+<body><main>
+<h1>2027년 4대보험 계산기</h1>
+<p>2027년 1월 급여부터 <b>국민연금이 9.5%에서 10%로</b> 오르고 장기요양보험료도 오릅니다. 건강보험은 7.19%로 동결이에요. 월급이 그대로여도 공제액은 늘어납니다.</p>
+<div class="card">
+<label>월급 (세전, 원)</label><input id="salary" type="number" value="3000000" min="0" step="10000">
+<label>비과세액 (식대 등, 원)</label><input id="taxfree" type="number" value="0" min="0" step="10000">
+<p class="small">근로자 본인 부담만 계산해요. 소득세·지방소득세는 포함하지 않았습니다.</p>
+<div class="row"><span>국민연금 (본인 5.0%)</span><b id="pension"></b></div>
+<div class="row"><span>건강보험 (본인 3.595%)</span><b id="health"></b></div>
+<div class="row"><span>장기요양 (건강보험료의 13.90%)</span><b id="care"></b></div>
+<div class="row"><span>고용보험 (본인 0.9%)</span><b id="employ"></b></div>
+<p>월 공제 합계</p><p class="big" id="total"></p>
+<p class="small" id="diff"></p>
+</div>
+<div class="card"><h2 style="font-size:18px">알아둘 것</h2>
+<p class="small">· 국민연금 10%(본인 5.0%)는 국민연금법 부칙으로 확정돼 2027년 1월분부터 적용돼요. 기준소득월액 상·하한이 있어 고소득 구간은 이 계산보다 적게 나올 수 있습니다.<br>
+· 건강보험 7.19%(본인 3.595%)는 동결 확정, 장기요양은 건강보험료의 13.14%에서 13.90%로 오릅니다.<br>
+· 고용보험 실업급여를 1.8%에서 2.0%(본인 0.9%→1.0%)로 올리는 개정안은 아직 공포 전이라 현행 0.9%로 계산했어요. 공포되면 월급 300만 원 기준 월 3,000원이 더 빠집니다.<br>
+· 실제 급여명세서는 보수월액 신고·정산 방식에 따라 조금 다를 수 있는 참고 계산입니다.</p></div>
+<div class="card"><p class="small">함께 보면 좋아요<br>
+<a href="../minimum-wage-2027/">2027년 최저임금 계산기</a> · <a href="../weekly-holiday-pay/">주휴수당·알바 월급 계산기</a> · <a href="../holidays-2027/">2027년 공휴일·연차 붙이기</a></p></div>
+</main><script>
+const f=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+ const base=Math.max(0,(+document.getElementById('salary').value||0)-(+document.getElementById('taxfree').value||0));
+ const pension=base*0.05, health=base*0.03595, care=health*0.1390, employ=base*0.009;
+ const total=pension+health+care+employ;
+ const total2026=base*0.0475+health+health*0.1314+employ;
+ document.getElementById('pension').textContent=f(pension);
+ document.getElementById('health').textContent=f(health);
+ document.getElementById('care').textContent=f(care);
+ document.getElementById('employ').textContent=f(employ);
+ document.getElementById('total').textContent=f(total);
+ document.getElementById('diff').textContent='2026년 기준 '+f(total2026)+'보다 월 '+f(total-total2026)+', 1년이면 '+f((total-total2026)*12)+' 더 빠집니다.';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
