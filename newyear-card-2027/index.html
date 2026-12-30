@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 붉은 양 신년카드 만들기 · 띠별 운세</title><meta name="description" content="메시지를 넣으면 신년카드 이미지를 만들고, 띠별 2027 운세를 확인합니다.">
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;line-height:1.6}textarea,input,select,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;font-size:16px}canvas{width:100%;border-radius:16px}.box{background:#fff5f5;padding:16px;border-radius:12px}</style></head>
+<body><h1>2027 붉은 양 신년카드</h1>
+<input id="to" placeholder="받는 분 이름" value="소중한 분께">
+<textarea id="msg" rows="3">새해 복 많이 받으세요. 건강하고 따뜻한 한 해 되세요.</textarea>
+<input id="from" placeholder="보내는 분" value="">
+<button onclick="draw()">카드 만들기</button>
+<canvas id="c" width="1080" height="1080"></canvas>
+<button onclick="download()">이미지 저장하기</button>
+<p>저장한 이미지를 카카오톡으로 공유하세요.</p>
+<h2>2027 띠별 운세</h2>
+<select id="zodiac"><option>쥐</option><option>소</option><option>호랑이</option><option>토끼</option><option>용</option><option>뱀</option><option>말</option><option selected>양</option><option>원숭이</option><option>닭</option><option>개</option><option>돼지</option></select>
+<button onclick="fortune()">운세 보기</button><div class="box" id="fout"></div>
+<script>
+const fortunes={쥐:"기회를 잡는 해. 작은 지출을 줄이면 재물이 모입니다.",소:"양과 부딪히기 쉬우니 무리한 확장은 피하세요.",호랑이:"추진력이 살아나는 해. 건강 관리가 중요합니다.",토끼:"삼재 마지막 해. 마무리와 정리에 좋습니다.",용:"인정받는 해. 인간관계에서 기회가 옵니다.",뱀:"차분히 준비하면 하반기 성과가 좋습니다.",말:"양과 잘 맞는 해. 협력에서 이익이 생깁니다.",양:"내 띠의 해. 삼재가 끝나며 새 출발에 좋습니다.",원숭이:"아이디어가 돈이 되는 해. 계약서는 꼼꼼히 보세요.",닭:"꾸준함이 빛나는 해. 저축 습관이 도움이 됩니다.",개:"귀인의 도움이 있는 해. 부탁을 미루지 마세요.",돼지:"삼재 마지막 해. 건강과 지출 관리가 핵심입니다."};
+function draw(){const c=document.getElementById('c'),x=c.getContext('2d');x.fillStyle='#b91c1c';x.fillRect(0,0,1080,1080);x.fillStyle='#fff7ed';x.beginPath();x.arc(540,360,220,0,7);x.fill();x.fillStyle='#7f1d1d';x.font='bold 90px sans-serif';x.textAlign='center';x.fillText('🐑',540,400);x.fillStyle='white';x.font='bold 64px sans-serif';x.fillText('2027 붉은 양의 해',540,680);x.font='42px sans-serif';wrap(document.getElementById('to').value,540,760);wrap(document.getElementById('msg').value,540,830);x.font='36px sans-serif';x.fillText(document.getElementById('from').value,540,1000)}
+function wrap(t,x,y){const words=t.split(' ');let line='',yy=y;const ctx=document.getElementById('c').getContext('2d');for(const w of words){if(ctx.measureText(line+w).width>900){ctx.fillText(line,x,yy);line='';yy+=52}line+=w+' '}ctx.fillText(line,x,yy)}
+function download(){const a=document.createElement('a');a.download='newyear-card-2027.png';a.href=document.getElementById('c').toDataURL();a.click()}
+function fortune(){const z=document.getElementById('zodiac').value;document.getElementById('fout').innerText=z+'띠 2027 운세: '+fortunes[z]}
+draw();fortune();
+</script></body></html>
