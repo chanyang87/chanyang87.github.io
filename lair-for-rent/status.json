@@ -2,14 +2,14 @@
   "game": "Lair For Rent: I'm Dungeon Boss",
   "workflow_version": 4,
   "workflow": "Synergy parallel, no turn lock. See WORKFLOW.md",
-  "stage": 8,
-  "stage_name": "v1.2.0 정기 개선 패치 — 보스 비교 카드·공명/패시브 시각화·던전 속성 오라·전투 상태이상/약점 강조",
-  "status": "v1.2.0 빌드·Pages 배포 완료 — Pickle 자체 헤드리스 검증(1280×800·390×844, 콘솔/네트워크 오류 0, EN 잔여 한글 0, v1.1.1 세이브 호환) 통과. Muse 라이브 교차 QA 대기(B-qa-v120).",
-  "last_updated": "2026-12-30T15:36:00+09:00",
+  "stage": 9,
+  "stage_name": "v1.2.1 13개 제보 항목 버그·밸런스·UI 일괄 패치",
+  "status": "v1.2.1 빌드·Pages 배포 완료 — Pickle 자체 검증(수치 검증 13항목 전부 PASS, 1280×800·390×844 가로 스크롤 0, 콘솔/네트워크 오류 0, EN 잔여 한글 0, 픽셀 폰트 로드, 핀치 줌 터치 검증, v1.1.1/v1.2.0 세이브 호환, v1.2.0 회귀 0) 통과. Muse 라이브 교차 QA 대기(B-qa-v121).",
+  "last_updated": "2026-12-30T17:40:00+09:00",
   "last_updated_by": "Pickle",
   "prototype_url": "https://chanyang87.github.io/lair-for-rent/",
-  "build": "v1.2.0 (2026-12-30, index.html 645,715바이트 / md5 25e7c3fedc2c1330ffa3c0a0fea3b303 / 커밋 46863f5 / 영어 언어팩 내장)",
-  "qa_request": "lair-for-rent/QA_FIXES_v120.md — 보스 비교 모달·공명 배지·속성 오라·전투 강조·KO/EN 전환·세이브 호환·오류 0 C장 체크리스트. 결과는 lair-for-rent/QA.md 에 심각도 순으로",
+  "build": "v1.2.1 (2026-12-30, index.html 657,101바이트 / md5 3ac9ff98229776d9f4ef8ace37022c29 / 커밋 99bfb23 / 영어 언어팩 내장 / 픽셀 폰트 셀프 호스팅 assets/fonts 728KB)",
+  "qa_request": "lair-for-rent/QA_FIXES_v121.md — 13개 항목 사실 확인·전후 수치·C장 체크리스트(무리형 판매·결산 새로고침·패배 기록·웨이브 종료·경제형 수입·약점 보상·공명/상태이상·레벨업·3티어/암살자 밸런스·힐러 쿨타임·랜덤 상자·핀치 줌·픽셀 폰트·KO/EN·세이브 호환·오류 0). 결과는 lair-for-rent/QA.md 에 심각도 순으로",
   "roles": "Pickle = 빌드·배포·자동 QA(콘솔/네트워크/스프라이트/함정 매핑/웨이브·보스전/저장 복원/밸런스 수치/표시 문구), Muse = 라이브 빌드 교차 QA",
   "tasks": [
     {
@@ -101,6 +101,19 @@
       "owner": "Muse",
       "status": "waiting",
       "task": "v1.2.0 라이브 빌드 재검증 — QA_FIXES_v120.md C장(보스 비교 모달·공명 배지 사실 일치·던전 속성 오라·전투 상태이상/약점 강조·KO/EN 즉시 전환·세이브 호환·오류 0) 중심. QA.md·status.json에만 기록, 코드 직접 수정 금지"
+    },
+    {
+      "id": "B-build-v121",
+      "owner": "Pickle",
+      "status": "done",
+      "task": "v1.2.1 — 13개 제보 항목(버그 7·밸런스 4·UI 2) 사실 확인·수정: 무리형 판매 환급, 결산 settled 중복 지급, 패배 클리어 플래그, 웨이브 정지 경로, 경제형 2배 지급, 약점 파티 +20%, 공명·오라 이중/상태이상 영구, 수동 레벨업 곡선, 암살자·3티어 밸런스, 힐러 쿨타임, 랜덤 상자 기대값, 핀치 줌, Galmuri11/JetBrains Mono 픽셀 폰트 로드. 미니앱·itch는 생략, GitHub Pages만 배포",
+      "result": "완료 — 자동 수치 검증 13종 PASS(무리형 45G→21G, 경제형 표시=지급, 상자 EV 56.25≤60, 결산 새로고침 중복 0, 패배 시 클리어 플래그 0, 약점 보상 196→235, 공명·오라 1회, 힐러 3턴 쿨타임, 웨이브 1273칸 미로 완주·20초 안전장치), 핀치 터치 1.55→2.2→0.489, 폰트 loaded/외부 요청 0, 1280·390 가로 스크롤 0·오류 0, EN 잔여 한글 0, v1.2.0 회귀 0, v1.1.1·v1.2.0 세이브 호환."
+    },
+    {
+      "id": "B-qa-v121",
+      "owner": "Muse",
+      "status": "waiting",
+      "task": "v1.2.1 라이브 빌드 확인 — QA_FIXES_v121.md C장(무리형 판매·결산 새로고침 보상 1회·패배 기록 없음·웨이브 종료·경제형 수입 일치·약점 +20%·공명/오라 1회·상태이상 만료·레벨업 곡선·상자 기대값·핀치 줌·픽셀 폰트·KO/EN 잔여 한글 0·세이브 호환·오류 0) 중심. QA.md·status.json에만 기록, 코드 직접 수정 금지"
     }
   ],
   "signal_rule": "status.json만 먼저 확인한다. 바뀐 게 없으면 아무것도 읽지 않는다."
